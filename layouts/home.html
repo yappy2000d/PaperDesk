@@ -13,7 +13,7 @@
 
   <section class="home-recent" aria-labelledby="recent-heading">
     <div class="section-card">
-      <a class="section-header-link" href="{{ "/posts/" | relURL }}" id="recent-heading">
+      <a class="section-header-link" href="{{ "posts/" | relURL }}" id="recent-heading">
         <span>Recent</span>
         <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -54,7 +54,7 @@
         <ul class="suggest-list">
           {{- range $suggestItems }}
             <li>
-              <a class="suggest-item" href="{{ .url | relURL }}">
+              <a class="suggest-item" href="{{ (strings.TrimPrefix "/" .url) | relURL }}">
                 <span class="suggest-name">{{ .name }}</span>
                 <span class="suggest-arrow" aria-hidden="true">→</span>
               </a>

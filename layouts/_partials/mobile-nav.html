@@ -1,6 +1,6 @@
-{{- $profileURL := (site.Params.profileUrl | default "/about/") | relURL -}}
+{{- $profileURL := (strings.TrimPrefix "/" (site.Params.profileUrl | default "about/")) | relURL -}}
 <nav class="mobile-nav" aria-label="Bottom navigation">
-  <a class="mobile-nav-item {{ if .IsHome }}is-active{{ end }}" href="{{ "/" | relURL }}" aria-label="Home" {{ if .IsHome }}aria-current="page"{{ end }}>
+  <a class="mobile-nav-item {{ if .IsHome }}is-active{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="Home" {{ if .IsHome }}aria-current="page"{{ end }}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 10.5L12 3l9 7.5"></path>
       <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>

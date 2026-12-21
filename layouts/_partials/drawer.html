@@ -18,7 +18,7 @@
     {{- if $series }}
       <div class="drawer-group">
         <h3 class="drawer-group-title">
-          <a href="{{ "/series/" | relURL }}">Series</a>
+          <a href="{{ "series/" | relURL }}">Series</a>
         </h3>
         <ul class="drawer-list">
           {{- range $series }}
@@ -31,7 +31,7 @@
     {{- if $categories }}
       <div class="drawer-group">
         <h3 class="drawer-group-title">
-          <a href="{{ "/categories/" | relURL }}">Categories</a>
+          <a href="{{ "categories/" | relURL }}">Categories</a>
         </h3>
         <ul class="drawer-list">
           {{- range $name, $taxonomy := $categories }}
@@ -51,10 +51,10 @@
     <div class="drawer-group">
       <h3 class="drawer-group-title">Pages</h3>
       <ul class="drawer-list">
-        <li><a href="{{ "/posts/" | relURL }}">Posts</a></li>
-        <li><a href="{{ "/series/" | relURL }}">Series</a></li>
-        <li><a href="{{ "/categories/" | relURL }}">Categories</a></li>
-        <li><a href="{{ "/tags/" | relURL }}">Tags</a></li>
+        <li><a href="{{ "posts/" | relURL }}">Posts</a></li>
+        <li><a href="{{ "series/" | relURL }}">Series</a></li>
+        <li><a href="{{ "categories/" | relURL }}">Categories</a></li>
+        <li><a href="{{ "tags/" | relURL }}">Tags</a></li>
       </ul>
     </div>
   </div>

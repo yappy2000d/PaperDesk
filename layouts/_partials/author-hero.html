@@ -4,13 +4,13 @@
 
 {{- $lightBg := $heroLight.color | default "" -}}
 {{- $lightImg := "" -}}
-{{- with $heroLight.image }}{{ $lightImg = printf "url('%s')" (. | relURL) }}{{ end -}}
+{{- with $heroLight.image }}{{ $lightImg = printf "url('%s')" ((strings.TrimPrefix "/" .) | relURL) }}{{ end -}}
 {{- $lightBlur := $heroLight.blur | default "0px" -}}
 {{- $lightFog := $heroLight.fog | default "transparent" -}}
 
 {{- $darkBg := $heroDark.color | default "" -}}
 {{- $darkImg := "" -}}
-{{- with $heroDark.image }}{{ $darkImg = printf "url('%s')" (. | relURL) }}{{ end -}}
+{{- with $heroDark.image }}{{ $darkImg = printf "url('%s')" ((strings.TrimPrefix "/" .) | relURL) }}{{ end -}}
 {{- $darkBlur := $heroDark.blur | default "0px" -}}
 {{- $darkFog := $heroDark.fog | default "transparent" -}}
 
@@ -31,7 +31,7 @@
   <div class="hero-content">
     <div class="hero-avatar">
       {{- with $author.avatar }}
-        <img src="{{ . | relURL }}" alt="{{ $author.name | default site.Title }}" loading="lazy" decoding="async">
+        <img src="{{ (strings.TrimPrefix "/" .) | relURL }}" alt="{{ $author.name | default site.Title }}" loading="lazy" decoding="async">
       {{- else }}
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="32" cy="24" r="11"></circle>
