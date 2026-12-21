@@ -1,0 +1,141 @@
+{{ define "main" }}
+  {{- $content := .Content -}}
+  {{- $postsCfg := site.Params.posts -}}
+  {{- $showCover := true -}}
+  {{- if and $postsCfg (isset $postsCfg "showcover") }}{{ $showCover = $postsCfg.showCover }}{{ end -}}
+  {{- if isset .Params "showcover" }}{{ $showCover = .Params.showCover }}{{ end -}}
+  {{- $cover := cond $showCover (partial "resolve-cover.html" (dict "page" . "maxWidth" 1200)) (dict "src" "" "alt" "" "position" "center") -}}
+  {{- $showToc := true -}}
+  {{- if and $postsCfg (isset $postsCfg "showtoc") }}{{ $showToc = $postsCfg.showToc }}{{ end -}}
+  {{- if isset .Params "showtoc" }}{{ $showToc = .Params.showToc }}{{ end -}}
+
+  {{- $inSeriesFolder := and (eq .Section "series") (ne .CurrentSection .FirstSection) -}}
+  {{- $seriesChapters := slice -}}
+  {{- $prevPost := .NextInSection -}}
+  {{- $nextPost := .PrevInSection -}}
+  {{- if $inSeriesFolder -}}
+    {{- $prevPost = false -}}
+    {{- $nextPost = false -}}
+    {{- $currentPage := . -}}
+    {{- $seriesChapters = .CurrentSection.RegularPages.ByTitle -}}
+    {{- range $idx, $ch := $seriesChapters -}}
+      {{- if eq $ch.RelPermalink $currentPage.RelPermalink -}}
+        {{- if gt $idx 0 -}}
+          {{- $prevPost = index $seriesChapters (sub $idx 1) -}}
+        {{- end -}}
+        {{- if lt (add $idx 1) (len $seriesChapters) -}}
+          {{- $nextPost = index $seriesChapters (add $idx 1) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $hasSeries := $inSeriesFolder -}}
+  {{- $hasCats := .Params.categories -}}
+  {{- $tagTerms := .GetTerms "tags" -}}
+  {{- $hasTags := gt (len $tagTerms) 0 -}}
+
+  {{- $showPostNav := $hasSeries -}}
+  {{- if and $postsCfg (isset $postsCfg "showpostnav") }}{{ $showPostNav = $postsCfg.showPostNav }}{{ end -}}
+  {{- if isset .Params "showpostnav" }}{{ $showPostNav = .Params.showPostNav }}{{ end -}}
+
+  {{- $toc := .TableOfContents -}}
+  {{- $hasToc := and $showToc $toc (gt (len (findRE `<li` $toc)) 0) -}}
+
+  <article class="article-page">
+    {{- with $cover.src }}
+      <div class="article-cover">
+        <img src="{{ . }}" alt="{{ $cover.alt }}" style="object-position: {{ $cover.position }};" loading="lazy" decoding="async">
+      </div>
+    {{- end }}
+
+    <header class="article-header">
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- if $inSeriesFolder }}
+        <div class="article-series-path">
+          <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.LinkTitle }}</a><span class="series-path-sep">/</span><span>{{ .LinkTitle }}</span>
+        </div>
+      {{- end }}
+      <div class="article-date-row">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{- if eq .Section "posts" }}
+          <span class="article-reading-time">{{ .ReadingTime }} min read</span>
+        {{- end }}
+      </div>
+      {{- if $hasCats }}
+        <div class="article-tax-row">
+          {{- range .Params.categories }}
+            <span class="meta-chip">{{ . }}</span>
+          {{- end }}
+        </div>
+      {{- end }}
+    </header>
+
+    {{- if $hasToc }}
+      <details class="article-toc">
+        <summary class="article-toc-summary">TOC</summary>
+        <div class="article-toc-body">
+          {{ $toc }}
+        </div>
+      </details>
+    {{- end }}
+
+    <div class="article-prose">
+      {{ $content }}
+    </div>
+
+    {{- if $hasTags }}
+      <div class="article-tags" aria-label="Post tags">
+        {{- range $tagTerms }}
+          <a class="article-tag-link" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+        {{- end }}
+      </div>
+    {{- end }}
+
+    {{- if and $showPostNav (or $prevPost $nextPost) }}
+      <nav class="article-nav" aria-label="Post navigation">
+        {{- with $prevPost }}
+          <a class="article-nav-card" href="{{ .RelPermalink }}">
+            <span class="article-nav-label">← Previous</span>
+            <span class="article-nav-title">{{ .LinkTitle }}</span>
+          </a>
+        {{- end }}
+        {{- with $nextPost }}
+          <a class="article-nav-card is-next" href="{{ .RelPermalink }}">
+            <span class="article-nav-label">Next →</span>
+            <span class="article-nav-title">{{ .LinkTitle }}</span>
+          </a>
+        {{- end }}
+      </nav>
+    {{- end }}
+
+    {{- if and $inSeriesFolder (gt (len $seriesChapters) 0) }}
+      {{- $currentRel := .RelPermalink -}}
+      <details class="article-toc series-bottom-toc">
+        <summary class="article-toc-summary">Series</summary>
+        <div class="article-toc-body">
+          <a class="series-toc-back" href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.LinkTitle }}</a>
+          <ul>
+            {{- range $seriesChapters }}
+              <li>
+                <a class="{{ if eq .RelPermalink $currentRel }}is-current{{ end }}" href="{{ .RelPermalink }}" {{ if eq .RelPermalink $currentRel }}aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+              </li>
+            {{- end }}
+          </ul>
+        </div>
+      </details>
+    {{- end }}
+  </article>
+
+  <div class="diagram-lightbox" id="diagram-lightbox" hidden aria-hidden="true" inert>
+    <div class="lightbox-toolbar">
+      <button class="lightbox-btn" type="button" data-lightbox-zoom="0" aria-label="Reset zoom">100%</button>
+      <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="Close lightbox">✕</button>
+    </div>
+    <div class="lightbox-stage" data-lightbox-stage></div>
+  </div>
+
+  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite" hidden></div>
+
+  {{ partial "post-scripts.html" . }}
+{{ end }}

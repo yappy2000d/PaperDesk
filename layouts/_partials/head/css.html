@@ -1,0 +1,32 @@
+{{- $codeCfg := site.Params.code -}}
+{{- $lightName := ($codeCfg.syntaxLight | default "github") -}}
+{{- $darkName := ($codeCfg.syntaxDark | default "github-dark") -}}
+
+{{- $bundle := slice -}}
+{{- with resources.Get (printf "css/chroma/%s.css" $lightName) -}}
+  {{- $scopedLight := .Content | replaceRE `(?m)^(\.bg|\.chroma)` `:where(:root:not([data-theme="dark"])) $1` -}}
+  {{- $bundle = $bundle | append (resources.FromString (printf "css/chroma/%s-light-scoped.css" $lightName) $scopedLight) -}}
+{{- end -}}
+{{- with resources.Get (printf "css/chroma/%s.css" $darkName) -}}
+  {{- $scoped := .Content | replaceRE `(?m)^(\.bg|\.chroma)` `:where([data-theme="dark"]) $1` -}}
+  {{- $bundle = $bundle | append (resources.FromString (printf "css/chroma/%s-dark-scoped.css" $darkName) $scoped) -}}
+{{- end -}}
+{{- with resources.Get "css/main.css" -}}
+  {{- $bundle = $bundle | append . -}}
+{{- end -}}
+
+{{- if gt (len $bundle) 0 -}}
+  {{- $opts := dict
+    "minify" (cond hugo.IsDevelopment false true)
+    "sourceMap" (cond hugo.IsDevelopment "linked" "none")
+  -}}
+  {{- with ($bundle | resources.Concat "css/bundle.css" | css.Build $opts) -}}
+    {{- if hugo.IsDevelopment -}}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- else -}}
+      {{- with . | fingerprint -}}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

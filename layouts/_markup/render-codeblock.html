@@ -1,0 +1,27 @@
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- $lang := .Type | default "text" -}}
+{{- $title := or .Attributes.title .Attributes.filename .Attributes.file -}}
+{{- $wrap := .Attributes.wrap | default false -}}
+<div class="code-block{{ if $wrap }} is-wrap{{ end }}">
+  <div class="code-header">
+    <span class="code-meta">
+      <span class="code-lang">{{ $lang }}</span>
+      {{- with $title }}
+        <span class="code-sep" aria-hidden="true">/</span>
+        <span class="code-title">{{ . }}</span>
+      {{- end }}
+    </span>
+    <button class="code-copy" type="button" data-code-copy aria-label="Copy code" title="Copy code">
+      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+      <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </button>
+  </div>
+  <div class="code-body">
+    {{- $result.Wrapped -}}
+  </div>
+</div>

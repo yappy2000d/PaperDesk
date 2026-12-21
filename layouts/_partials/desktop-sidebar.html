@@ -1,0 +1,95 @@
+{{- $author := site.Params.author -}}
+{{- $profileURL := (site.Params.profileUrl | default "/about/") | relURL -}}
+<aside class="desktop-sidebar" id="desktop-sidebar" aria-label="Desktop sidebar">
+  <a class="sidebar-brand" href="{{ "/" | relURL }}" title="{{ $author.name | default site.Title }}">
+    <span class="sidebar-avatar">
+      {{- with $author.avatar }}
+        <img src="{{ . | relURL }}" alt="{{ $author.name | default site.Title }}" loading="lazy" decoding="async">
+      {{- else }}
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="32" cy="24" r="11"></circle>
+          <path d="M14 52c3.5-9.5 10.5-14 18-14s14.5 4.5 18 14"></path>
+        </svg>
+      {{- end }}
+    </span>
+    <span class="sidebar-brand-name">{{ $author.name | default site.Title }}</span>
+  </a>
+
+  <nav class="sidebar-nav" aria-label="Main navigation">
+    <a class="sidebar-link {{ if .IsHome }}is-active{{ end }}" href="{{ "/" | relURL }}" title="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+      <span class="sidebar-label">Home</span>
+    </a>
+
+    <a class="sidebar-link {{ if eq .Section "posts" }}is-active{{ end }}" href="{{ "/posts/" | relURL }}" title="Posts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="8" y1="13" x2="16" y2="13"></line>
+        <line x1="8" y1="17" x2="14" y2="17"></line>
+      </svg>
+      <span class="sidebar-label">Posts</span>
+    </a>
+
+    <a class="sidebar-link {{ if eq .Section "series" }}is-active{{ end }}" href="{{ "/series/" | relURL }}" title="Series">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 3 3 8 12 13 21 8 12 3"></polygon>
+        <polyline points="3 13 12 18 21 13"></polyline>
+        <polyline points="3 18 12 23 21 18"></polyline>
+      </svg>
+      <span class="sidebar-label">Series</span>
+    </a>
+
+    <a class="sidebar-link {{ if eq .Data.Plural "categories" }}is-active{{ end }}" href="{{ "/categories/" | relURL }}" title="Categories">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span class="sidebar-label">Categories</span>
+    </a>
+
+    <a class="sidebar-link {{ if eq .Data.Plural "tags" }}is-active{{ end }}" href="{{ "/tags/" | relURL }}" title="Tags">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+      </svg>
+      <span class="sidebar-label">Tags</span>
+    </a>
+
+    <a class="sidebar-link {{ if eq .RelPermalink $profileURL }}is-active{{ end }}" href="{{ $profileURL }}" title="About">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"></circle>
+        <circle cx="12" cy="9.5" r="3"></circle>
+        <path d="M6.8 18.2c1.2-2.4 3.1-3.5 5.2-3.5s4 1.1 5.2 3.5"></path>
+      </svg>
+      <span class="sidebar-label">About</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="sidebar-link sidebar-action" type="button" aria-label="Toggle color theme" data-theme-toggle title="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span class="sidebar-label">Theme</span>
+    </button>
+
+    <button class="sidebar-link sidebar-action" type="button" aria-label="Pin or collapse sidebar" data-sidebar-pin title="Pin / Collapse">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="7 8 3 12 7 16"></polyline>
+        <polyline points="17 8 21 12 17 16"></polyline>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+      </svg>
+      <span class="sidebar-label">Pin</span>
+    </button>
+  </div>
+</aside>

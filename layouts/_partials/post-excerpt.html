@@ -1,0 +1,21 @@
+{{- $limit := 80 -}}
+{{- if isset site.Params "recentsummarylength" -}}
+  {{- $limit = int site.Params.recentSummaryLength -}}
+{{- end -}}
+{{- if isset .Params "summarylength" -}}
+  {{- $limit = int .Params.summaryLength -}}
+{{- end -}}
+
+{{- $excerpt := "" -}}
+{{- if gt $limit 0 -}}
+  {{- $excerpt = .Description -}}
+  {{- if not $excerpt -}}
+    {{- $plain := .Plain | strings.TrimSpace | replaceRE `\s+` " " -}}
+    {{- if gt (strings.RuneCount $plain) $limit -}}
+      {{- $excerpt = printf "%s..." (strings.Substr $plain 0 $limit) -}}
+    {{- else -}}
+      {{- $excerpt = $plain -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $excerpt -}}

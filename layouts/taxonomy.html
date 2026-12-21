@@ -1,0 +1,89 @@
+{{ define "main" }}
+  <header class="list-header">
+    <h1 class="list-title">
+      <span>{{ .Title }}</span>
+      <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </h1>
+    {{- with .Content }}
+      <div class="list-intro">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  {{- if eq .Data.Plural "tags" -}}
+    {{- $terms := .Data.Terms.Alphabetical -}}
+    {{- if $terms -}}
+      <div class="tag-filter-wrap">
+        <input class="tag-filter-input" type="search" placeholder="Filter tags..." aria-label="Filter tags" data-tag-filter>
+      </div>
+
+      {{- $groups := slice -}}
+      {{- $currentKey := "" -}}
+      {{- $currentItems := slice -}}
+
+      {{- range $terms -}}
+        {{- $ch := strings.Substr .Page.LinkTitle 0 1 | upper -}}
+        {{- $key := "#" -}}
+        {{- if findRE `^[A-Z]$` $ch -}}
+          {{- $key = $ch -}}
+        {{- else if findRE `^[0-9]$` $ch -}}
+          {{- $key = "0-9" -}}
+        {{- end -}}
+        {{- if ne $key $currentKey -}}
+          {{- if $currentKey -}}
+            {{- $groups = $groups | append (dict "key" $currentKey "items" $currentItems) -}}
+          {{- end -}}
+          {{- $currentKey = $key -}}
+          {{- $currentItems = slice . -}}
+        {{- else -}}
+          {{- $currentItems = $currentItems | append . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if $currentKey -}}
+        {{- $groups = $groups | append (dict "key" $currentKey "items" $currentItems) -}}
+      {{- end -}}
+
+      <div class="tag-groups" data-tag-groups>
+        {{- range $groups -}}
+          <section class="section-card tag-group" data-tag-group>
+            <h2 class="tag-group-title">{{ .key }}</h2>
+            <div class="tag-cloud">
+              {{- range .items -}}
+                <a class="tag-pill" href="{{ .Page.RelPermalink }}" data-tag-name="{{ .Page.LinkTitle | lower }}">
+                  <span>#{{ .Page.LinkTitle }}</span>
+                  <span class="tag-pill-count">{{ .Count }}</span>
+                </a>
+              {{- end -}}
+            </div>
+          </section>
+        {{- end -}}
+      </div>
+      <p class="empty-hint" data-tag-empty hidden>No matching tags</p>
+    {{- else -}}
+      <p class="empty-hint">No tags yet</p>
+    {{- end -}}
+
+  {{- else -}}
+    {{- $terms := .Data.Terms.ByCount -}}
+    {{- if $terms -}}
+      <div class="section-card">
+        <ul class="taxonomy-list">
+          {{- range $terms -}}
+            <li>
+              <a class="taxonomy-item" href="{{ .Page.RelPermalink }}">
+                <span class="taxonomy-name">{{ .Page.LinkTitle }}</span>
+                <span class="taxonomy-right">
+                  <span class="taxonomy-count">{{ .Count }}</span>
+                  <span class="suggest-arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          {{- end -}}
+        </ul>
+      </div>
+    {{- else -}}
+      <p class="empty-hint">No items yet</p>
+    {{- end -}}
+  {{- end -}}
+{{ end }}

@@ -1,0 +1,67 @@
+{{ define "main" }}
+  {{- $recentCount := site.Params.recentCount | default 5 -}}
+  {{- $recentSections := site.Params.recentSections | default (slice "posts" "series") -}}
+  {{- $posts := (where site.RegularPages "Section" "in" $recentSections).ByDate.Reverse -}}
+  {{- $defaultSuggest := slice
+    (dict "name" "Browse All Series" "url" "/series/")
+    (dict "name" "Browse All Categories" "url" "/categories/")
+    (dict "name" "Browse All Tags" "url" "/tags/")
+  -}}
+  {{- $suggestItems := site.Params.suggest | default $defaultSuggest -}}
+
+  {{ partial "author-hero.html" . }}
+
+  <section class="home-recent" aria-labelledby="recent-heading">
+    <div class="section-card">
+      <a class="section-header-link" href="{{ "/posts/" | relURL }}" id="recent-heading">
+        <span>Recent</span>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      {{- if $posts }}
+        <ul class="post-list">
+          {{- range first $recentCount $posts }}
+            {{- $excerpt := partial "post-excerpt.html" . -}}
+            <li class="post-item">
+              <a class="post-link" href="{{ .RelPermalink }}">
+                {{ partial "post-series-label.html" . }}
+                <span class="post-title">{{ .LinkTitle }}</span>
+                {{- with $excerpt }}
+                  <p class="post-excerpt">{{ . }}</p>
+                {{- end }}
+                {{ partial "post-meta.html" (dict "page" . "mode" (site.Params.recentMeta | default "priority")) }}
+              </a>
+            </li>
+          {{- end }}
+        </ul>
+      {{- else }}
+        <p class="empty-hint">No posts yet</p>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- if $suggestItems }}
+    <section class="home-suggest" aria-labelledby="suggest-heading">
+      <div class="suggest-card">
+        <h2 class="suggest-title" id="suggest-heading">
+          <span>Suggest</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </h2>
+        <ul class="suggest-list">
+          {{- range $suggestItems }}
+            <li>
+              <a class="suggest-item" href="{{ .url | relURL }}">
+                <span class="suggest-name">{{ .name }}</span>
+                <span class="suggest-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          {{- end }}
+        </ul>
+      </div>
+    </section>
+  {{- end }}
+{{ end }}

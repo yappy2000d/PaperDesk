@@ -1,0 +1,19 @@
+{{- $cfg := site.Params.footer -}}
+{{- $enable := true -}}
+{{- if and $cfg (isset $cfg "enable") }}{{ $enable = $cfg.enable }}{{ end -}}
+
+{{- if $enable -}}
+  {{- $showPowered := true -}}
+  {{- if and $cfg (isset $cfg "showpoweredby") }}{{ $showPowered = $cfg.showPoweredBy }}{{ end -}}
+  {{- $owner := site.Params.author.name | default site.Title -}}
+  {{- $copyright := printf "© %d %s" now.Year $owner -}}
+  {{- if and $cfg $cfg.copyright }}{{ $copyright = $cfg.copyright }}{{ end -}}
+
+  <footer class="site-footer">
+    <span>{{ $copyright }}</span>
+    {{- if $showPowered -}}
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a></span>
+    {{- end -}}
+  </footer>
+{{- end -}}

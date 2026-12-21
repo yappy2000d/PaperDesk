@@ -1,0 +1,36 @@
+{{- $page := .page -}}
+{{- $mode := .mode | default "no-tags" -}}
+
+{{- if ne $mode "none" -}}
+  {{- $hasCats := $page.Params.categories -}}
+  {{- $hasTags := $page.Params.tags -}}
+
+  <div class="post-card-meta">
+    <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006-01-02" }}</time>
+
+    {{- if eq $mode "priority" -}}
+      {{- if $hasCats -}}
+        <span class="meta-chip">{{ index $page.Params.categories 0 }}</span>
+      {{- else if $hasTags -}}
+        <span class="meta-tag">#{{ index $page.Params.tags 0 }}</span>
+      {{- end -}}
+    {{- else if eq $mode "no-tags" -}}
+      {{- if $hasCats -}}
+        {{- range $page.Params.categories -}}
+          <span class="meta-chip">{{ . }}</span>
+        {{- end -}}
+      {{- end -}}
+    {{- else if eq $mode "all" -}}
+      {{- if $hasCats -}}
+        {{- range $page.Params.categories -}}
+          <span class="meta-chip">{{ . }}</span>
+        {{- end -}}
+      {{- end -}}
+      {{- if $hasTags -}}
+        {{- range $page.Params.tags -}}
+          <span class="meta-tag">#{{ . }}</span>
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  </div>
+{{- end -}}

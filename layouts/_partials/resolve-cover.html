@@ -1,0 +1,40 @@
+{{- $page := . -}}
+{{- $maxWidth := 0 -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $maxWidth = int (.maxWidth | default 0) -}}
+{{- end -}}
+
+{{- $src := "" -}}
+{{- $alt := $page.LinkTitle -}}
+{{- $position := $page.Params.coverPosition | default "center" -}}
+{{- $raw := $page.Params.cover -}}
+
+{{- if $raw -}}
+  {{- $path := "" -}}
+  {{- if reflect.IsMap $raw -}}
+    {{- $path = $raw.image | default "" -}}
+    {{- with $raw.alt }}{{ $alt = . }}{{ end -}}
+    {{- with $raw.position }}{{ $position = . }}{{ end -}}
+  {{- else -}}
+    {{- $path = printf "%v" $raw -}}
+  {{- end -}}
+
+  {{- if $path -}}
+    {{- with $page.Resources.GetMatch $path -}}
+      {{- $res := . -}}
+      {{- if and (gt $maxWidth 0) (gt $res.Width $maxWidth) (eq $res.ResourceType "image") (ne $res.MediaType.SubType "svg") (ne $res.MediaType.SubType "gif") -}}
+        {{- $res = $res.Resize (printf "%dx webp q85" $maxWidth) -}}
+      {{- end -}}
+      {{- $src = $res.RelPermalink -}}
+    {{- else -}}
+      {{- if or (strings.HasPrefix $path "http://") (strings.HasPrefix $path "https://") -}}
+        {{- $src = $path -}}
+      {{- else -}}
+        {{- $src = $path | relURL -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict "src" $src "alt" $alt "position" $position) -}}

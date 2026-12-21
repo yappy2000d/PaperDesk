@@ -1,0 +1,22 @@
+{{- $page := .page -}}
+{{- $showCover := .showCover -}}
+{{- $metaMode := .metaMode | default "no-tags" -}}
+{{- $excerpt := partial "post-excerpt.html" $page -}}
+{{- $cover := cond $showCover (partial "resolve-cover.html" (dict "page" $page "maxWidth" 800)) (dict "src" "" "alt" "" "position" "center") -}}
+<article class="post-card">
+  <a class="post-card-link" href="{{ $page.RelPermalink }}">
+    {{- with $cover.src }}
+      <div class="post-card-cover">
+        <img src="{{ . }}" alt="{{ $cover.alt }}" style="object-position: {{ $cover.position }};" loading="lazy" decoding="async">
+      </div>
+    {{- end }}
+    <div class="post-card-body">
+      {{ partial "post-series-label.html" $page }}
+      <h2 class="post-card-title">{{ $page.LinkTitle }}</h2>
+      {{- with $excerpt }}
+        <p class="post-card-excerpt">{{ . }}</p>
+      {{- end }}
+      {{ partial "post-meta.html" (dict "page" $page "mode" $metaMode) }}
+    </div>
+  </a>
+</article>

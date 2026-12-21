@@ -1,0 +1,47 @@
+{{- $author := site.Params.author -}}
+{{- $heroLight := site.Params.hero.light -}}
+{{- $heroDark := site.Params.hero.dark -}}
+
+{{- $lightBg := $heroLight.color | default "" -}}
+{{- $lightImg := "" -}}
+{{- with $heroLight.image }}{{ $lightImg = printf "url('%s')" (. | relURL) }}{{ end -}}
+{{- $lightBlur := $heroLight.blur | default "0px" -}}
+{{- $lightFog := $heroLight.fog | default "transparent" -}}
+
+{{- $darkBg := $heroDark.color | default "" -}}
+{{- $darkImg := "" -}}
+{{- with $heroDark.image }}{{ $darkImg = printf "url('%s')" (. | relURL) }}{{ end -}}
+{{- $darkBlur := $heroDark.blur | default "0px" -}}
+{{- $darkFog := $heroDark.fog | default "transparent" -}}
+
+<section
+  class="home-hero"
+  aria-label="Author profile"
+  style="
+    {{- with $lightBg }}--hero-bg-light: {{ . }};{{ end }}
+    {{- with $lightImg }}--hero-img-light: {{ . }};{{ end }}
+    --hero-blur-light: {{ $lightBlur }};
+    --hero-fog-light: {{ $lightFog }};
+    {{- with $darkBg }}--hero-bg-dark: {{ . }};{{ end }}
+    {{- with $darkImg }}--hero-img-dark: {{ . }};{{ end }}
+    --hero-blur-dark: {{ $darkBlur }};
+    --hero-fog-dark: {{ $darkFog }};
+  "
+>
+  <div class="hero-content">
+    <div class="hero-avatar">
+      {{- with $author.avatar }}
+        <img src="{{ . | relURL }}" alt="{{ $author.name | default site.Title }}" loading="lazy" decoding="async">
+      {{- else }}
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="32" cy="24" r="11"></circle>
+          <path d="M14 52c3.5-9.5 10.5-14 18-14s14.5 4.5 18 14"></path>
+        </svg>
+      {{- end }}
+    </div>
+    <h1 class="hero-title">{{ $author.name | default site.Title }}</h1>
+    {{- with ($author.bio | default site.Params.description) }}
+      <p class="hero-bio">{{ . }}</p>
+    {{- end }}
+  </div>
+</section>

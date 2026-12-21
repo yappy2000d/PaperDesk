@@ -1,0 +1,15 @@
+{{- $label := "" -}}
+{{- if and (eq .Section "series") (ne .CurrentSection .FirstSection) -}}
+  {{- $label = .CurrentSection.LinkTitle -}}
+{{- else -}}
+  {{- with .Params.series -}}
+    {{- if reflect.IsSlice . -}}
+      {{- if gt (len .) 0 }}{{ $label = index . 0 }}{{ end -}}
+    {{- else -}}
+      {{- $label = printf "%v" . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $label -}}
+  <span class="post-series-kicker">{{ . }}</span>
+{{- end -}}

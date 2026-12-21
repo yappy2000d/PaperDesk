@@ -1,0 +1,71 @@
+{{- $hasMermaid := .Store.Get "hasMermaid" -}}
+{{- $hasFlowchart := .Store.Get "hasFlowchart" -}}
+{{- $hasImages := or (in .RawContent "![") (in .RawContent "<img") -}}
+
+{{- if or $hasMermaid $hasFlowchart $hasImages }}
+  <script defer src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom/dist/panzoom.min.js" crossorigin="anonymous"></script>
+{{- end }}
+
+{{- if $hasMermaid }}
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    async function renderMermaidDiagrams() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: isDark ? 'dark' : 'neutral'
+      });
+      var nodes = document.querySelectorAll('[data-mermaid]');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var src = el.getAttribute('data-mermaid-code');
+        if (!src) continue;
+        el.removeAttribute('data-processed');
+        el.textContent = src;
+      }
+      await mermaid.run({ nodes: nodes });
+    }
+
+    renderMermaidDiagrams();
+    window.addEventListener('themechange', renderMermaidDiagrams);
+  </script>
+{{- end }}
+
+{{- if $hasFlowchart }}
+  <script defer src="https://cdn.jsdelivr.net/npm/raphael@2.3.0/raphael.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/flowchart.js/release/flowchart.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      function renderFlowcharts() {
+        if (typeof flowchart === 'undefined') return;
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var opts = {
+          'line-width': 1.5,
+          'line-length': 40,
+          'text-margin': 10,
+          'font-size': 14,
+          'font-color': isDark ? '#ede9e2' : '#1f1e1c',
+          'line-color': isDark ? '#9a9388' : '#6e685f',
+          'element-color': isDark ? '#464139' : '#c9bfb0',
+          'fill': isDark ? '#1f1e1b' : '#ffffff',
+          'yes-text': 'Yes',
+          'no-text': 'No'
+        };
+        document.querySelectorAll('[data-flowchart]').forEach(function (el) {
+          var src = el.getAttribute('data-flowchart-code');
+          if (!src) return;
+          el.innerHTML = '';
+          try {
+            flowchart.parse(src).drawSVG(el, opts);
+          } catch (err) {
+            el.textContent = src;
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', renderFlowcharts);
+      window.addEventListener('themechange', renderFlowcharts);
+    })();
+  </script>
+{{- end }}
