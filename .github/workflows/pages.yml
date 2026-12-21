@@ -41,9 +41,11 @@ jobs:
 
       - name: Build with Hugo
         run: |
+          THEME_NAME="$(basename "$PWD")"
           hugo \
             --source exampleSite \
             --themesDir ../.. \
+            --theme "$THEME_NAME" \
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
