@@ -1,0 +1,74 @@
+baseURL = 'https://blog.yappy2000.com/'
+locale = 'en-US'
+title = 'Yappy Blog'
+theme = 'theme'
+themesDir = '../..'
+disablePathToLower = true
+
+[permalinks]
+  [permalinks.page]
+    pages = '/:sections[1:]/:slugorcontentbasename/'
+    posts = '/:sections[1:]/:slugorcontentbasename/'
+    series = '/:sections[1:]/:slugorcontentbasename/'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+  [markup.highlight]
+    noClasses = false
+
+[params]
+  description = 'A minimalist notebook for code, algorithms, and everyday thoughts.'
+  recentCount = 5 # Number of posts shown in the home Recent card
+  recentSections = ['posts', 'series'] # Sections included in Recent (e.g. ['posts'] or ['posts', 'series'])
+  recentSummaryLength = 80
+  recentMeta = 'priority' # Home Recent meta mode: 'priority' (first Category > Tag), 'all', 'date-only', 'none'
+  profileUrl = '/about/'
+
+  [params.author]
+    name = 'Yappy'
+    bio = 'CS / Notes / Building things with Hugo.'
+    avatar = ''
+
+  [params.hero]
+    [params.hero.light]
+      color = '#f3efe8'
+      image = ''
+      blur = '8px'
+      fog = 'rgba(250, 248, 245, 0.45)'
+    [params.hero.dark]
+      color = '#1f1e1b'
+      image = ''
+      blur = '8px'
+      fog = 'rgba(22, 21, 20, 0.45)'
+
+  [[params.social]]
+    name = 'GitHub'
+    url = 'https://github.com/'
+
+  [[params.social]]
+    name = 'Email'
+    url = 'mailto:hello@example.com'
+
+  [params.code]
+    # Built-in Chroma styles: github, github-dark, gruvbox-light, gruvbox, catppuccin-latte, catppuccin-mocha,
+    #                        nord, tokyonight-day, tokyonight-night, solarized-light, solarized-dark, onedark
+    syntaxLight = 'github'
+    syntaxDark = 'github-dark'
+
+  [params.posts]
+    perPage = 10 # Posts per page (with infinite scroll)
+    metaMode = 'no-tags' # List meta mode: 'all', 'no-tags', 'priority', 'date-only'
+    showCover = true
+    showToc = true
+    # showPostNav = true # Defaults to true for series chapters when unset
+
+  [params.footer]
+    enable = true
+    showPoweredBy = true
+    # copyright = '© 2026 Yappy'
