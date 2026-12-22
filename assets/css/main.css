@@ -1613,12 +1613,6 @@ button {
     pointer-events: auto;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    html:not(.is-sidebar-pinned) .desktop-sidebar:hover:where(:not(.is-just-unpinned)) + .sidebar-backdrop {
-      opacity: 1;
-    }
-  }
-
   .sidebar-brand {
     display: flex;
     align-items: center;
@@ -1826,12 +1820,6 @@ button {
   html:not(.is-sidebar-unpinned) .sidebar-brand-name,
   html:not(.is-sidebar-unpinned) .sidebar-label {
     opacity: 1;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    html:not(.is-sidebar-unpinned) .desktop-sidebar:hover:where(:not(.is-just-unpinned)) + .sidebar-backdrop {
-      opacity: 0;
-    }
   }
 }
 

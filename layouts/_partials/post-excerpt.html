@@ -10,7 +10,7 @@
 {{- if gt $limit 0 -}}
   {{- $excerpt = .Description -}}
   {{- if not $excerpt -}}
-    {{- $plain := .Plain | strings.TrimSpace | replaceRE `\s+` " " -}}
+    {{- $plain := .Plain | htmlUnescape | strings.TrimSpace | replaceRE `\s+` " " -}}
     {{- if gt (strings.RuneCount $plain) $limit -}}
       {{- $excerpt = printf "%s..." (strings.Substr $plain 0 $limit) -}}
     {{- else -}}
