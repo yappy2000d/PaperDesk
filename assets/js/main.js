@@ -21,20 +21,56 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Desktop sidebar pin/unpin toggle
+  var desktopSidebar = document.getElementById('desktop-sidebar');
   var sidebarPinBtn = document.querySelector('[data-sidebar-pin]');
   if (sidebarPinBtn) {
     sidebarPinBtn.addEventListener('click', function () {
       var isWide = window.matchMedia && window.matchMedia('(min-width: 1280px)').matches;
+      var willUnpin = false;
+
       if (isWide) {
         var isCurrentlyUnpinned = document.documentElement.classList.contains('is-sidebar-unpinned');
-        document.documentElement.classList.toggle('is-sidebar-unpinned', !isCurrentlyUnpinned);
-        document.documentElement.classList.toggle('is-sidebar-pinned', isCurrentlyUnpinned);
+        willUnpin = !isCurrentlyUnpinned;
+        document.documentElement.classList.toggle('is-sidebar-unpinned', willUnpin);
+        document.documentElement.classList.toggle('is-sidebar-pinned', !willUnpin);
       } else {
         var isCurrentlyPinned = document.documentElement.classList.contains('is-sidebar-pinned');
-        document.documentElement.classList.toggle('is-sidebar-pinned', !isCurrentlyPinned);
-        document.documentElement.classList.toggle('is-sidebar-unpinned', isCurrentlyPinned);
+        willUnpin = isCurrentlyPinned;
+        document.documentElement.classList.toggle('is-sidebar-pinned', !willUnpin);
+        document.documentElement.classList.toggle('is-sidebar-unpinned', willUnpin);
+      }
+
+      if (desktopSidebar) {
+        desktopSidebar.classList.toggle('is-just-unpinned', willUnpin && desktopSidebar.matches(':hover'));
       }
     });
+  }
+
+  if (desktopSidebar) {
+    desktopSidebar.addEventListener('mouseleave', function () {
+      desktopSidebar.classList.remove('is-just-unpinned');
+    });
+  }
+
+  // Shrink long site/author name in desktop sidebar so it fits without overflowing
+  var sidebarBrandName = desktopSidebar ? desktopSidebar.querySelector('.sidebar-brand-name') : null;
+  function fitSidebarBrandName() {
+    if (!sidebarBrandName || !desktopSidebar) return;
+    sidebarBrandName.style.fontSize = '';
+    var textWidth = sidebarBrandName.scrollWidth;
+    var availableWidth = desktopSidebar.clientWidth >= 200 ? sidebarBrandName.clientWidth : 160;
+    if (availableWidth > 0 && textWidth > availableWidth) {
+      var basePx = parseFloat(window.getComputedStyle(sidebarBrandName).fontSize) || 16;
+      var nextPx = Math.max(11, Math.floor((basePx * availableWidth / textWidth) * 10) / 10);
+      sidebarBrandName.style.fontSize = nextPx + 'px';
+    }
+  }
+  if (sidebarBrandName) {
+    fitSidebarBrandName();
+    window.addEventListener('resize', fitSidebarBrandName);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitSidebarBrandName);
+    }
   }
 
   // Mobile drawer
@@ -382,11 +418,23 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }, { passive: false });
 
+    var pointerDownOnBackdrop = false;
+
+    lightbox.addEventListener('pointerdown', function (e) {
+      pointerDownOnBackdrop = (e.target === lightboxStage || e.target.classList.contains('lightbox-toolbar'));
+    });
+
     lightbox.addEventListener('click', function (e) {
       var zoomBtn = e.target.closest('[data-lightbox-zoom="0"]');
       if (zoomBtn && panzoomInstance) {
         panzoomInstance.reset();
+        return;
       }
+
+      if (pointerDownOnBackdrop && (e.target === lightboxStage || e.target.classList.contains('lightbox-toolbar'))) {
+        closeLightbox(false);
+      }
+      pointerDownOnBackdrop = false;
     });
 
     if (lightboxClose) {

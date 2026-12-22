@@ -1532,8 +1532,8 @@ button {
   height: auto;
 }
 
-/* Desktop Two-Column Sidebar Layout */
-@media (min-width: 900px) {
+/* Tablet & Desktop Two-Column Sidebar Layout */
+@media (min-width: 768px) {
   html {
     font-size: 17px;
   }
@@ -1545,24 +1545,33 @@ button {
     display: none !important;
   }
 
+  .page-frame {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
   .desktop-sidebar {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    bottom: 0;
+    flex-shrink: 0;
     z-index: 45;
     width: 64px;
+    height: 100dvh;
     background: var(--surface);
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     padding: 16px 10px;
     overflow: hidden;
-    transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), margin-right 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
   }
 
-  .desktop-sidebar:hover {
+  .desktop-sidebar:hover:where(:not(.is-just-unpinned)) {
     width: 236px;
+    margin-right: -172px;
     box-shadow: var(--shadow-soft);
   }
 
@@ -1570,6 +1579,7 @@ button {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
     padding: 4px 4px 16px;
     margin-bottom: 10px;
     border-bottom: 1px solid var(--border);
@@ -1602,8 +1612,12 @@ button {
   }
 
   .sidebar-brand-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-size: 0.98rem;
     font-weight: 600;
+    line-height: 1.2;
     opacity: 0;
     transition: opacity 0.16s ease;
   }
@@ -1653,8 +1667,8 @@ button {
     transition: opacity 0.16s ease;
   }
 
-  .desktop-sidebar:hover .sidebar-brand-name,
-  .desktop-sidebar:hover .sidebar-label,
+  .desktop-sidebar:hover:where(:not(.is-just-unpinned)) .sidebar-brand-name,
+  .desktop-sidebar:hover:where(:not(.is-just-unpinned)) .sidebar-label,
   html.is-sidebar-pinned .sidebar-brand-name,
   html.is-sidebar-pinned .sidebar-label {
     opacity: 1;
@@ -1662,18 +1676,16 @@ button {
 
   html.is-sidebar-pinned .desktop-sidebar {
     width: 236px;
+    margin-right: 0;
     box-shadow: none;
   }
 
   .site-shell {
+    flex: 1;
+    min-width: 0;
     max-width: none;
-    margin: 0 0 0 64px;
+    margin: 0;
     padding-bottom: 48px;
-    transition: margin-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  html.is-sidebar-pinned .site-shell {
-    margin-left: 236px;
   }
 
   .main-content {
@@ -1692,18 +1704,11 @@ button {
   }
 
   .home-hero {
-    width: calc(100vw - 64px);
-    margin: -44px calc(50% - 50vw + 32px) 32px;
-    padding: 56px 32px 36px;
+    width: auto;
+    margin: -44px -44px 32px;
+    padding: 56px 44px 36px;
     border: 0;
     border-bottom: 1px solid var(--border);
-    transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), margin 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  html.is-sidebar-pinned .home-hero {
-    width: calc(100vw - 236px);
-    margin-left: calc(50% - 50vw + 118px);
-    margin-right: calc(50% - 50vw + 118px);
   }
 
   .article-cover {
@@ -1743,13 +1748,6 @@ button {
     max-width: 44ch;
   }
 
-  .diagram-lightbox {
-    left: 64px;
-  }
-
-  html.is-sidebar-pinned .diagram-lightbox {
-    left: 236px;
-  }
 }
 
 @media (min-width: 1280px) {
@@ -1762,28 +1760,20 @@ button {
     padding: 44px 56px 64px;
   }
 
+  .home-hero {
+    margin: -44px -56px 32px;
+    padding: 56px 56px 36px;
+  }
+
   html:not(.is-sidebar-unpinned) .desktop-sidebar {
     width: 236px;
+    margin-right: 0;
     box-shadow: none;
   }
 
   html:not(.is-sidebar-unpinned) .sidebar-brand-name,
   html:not(.is-sidebar-unpinned) .sidebar-label {
     opacity: 1;
-  }
-
-  html:not(.is-sidebar-unpinned) .site-shell {
-    margin-left: 236px;
-  }
-
-  html:not(.is-sidebar-unpinned) .diagram-lightbox {
-    left: 236px;
-  }
-
-  html:not(.is-sidebar-unpinned) .home-hero {
-    width: calc(100vw - 236px);
-    margin-left: calc(50% - 50vw + 118px);
-    margin-right: calc(50% - 50vw + 118px);
   }
 }
 
