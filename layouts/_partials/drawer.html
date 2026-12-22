@@ -15,24 +15,26 @@
   </div>
 
   <div class="drawer-expanded-area">
-    {{- if $series }}
-      <div class="drawer-group">
-        <h3 class="drawer-group-title">
-          <a href="{{ "series/" | relURL }}">Series</a>
-        </h3>
+    <div class="drawer-group">
+      <h3 class="drawer-group-title">
+        <a href="{{ "series/" | relURL }}">Series</a>
+      </h3>
+      {{- if $series }}
         <ul class="drawer-list">
           {{- range $series }}
             <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
           {{- end }}
         </ul>
-      </div>
-    {{- end }}
+      {{- else }}
+        <p class="empty-hint">No series yet</p>
+      {{- end }}
+    </div>
 
-    {{- if $categories }}
-      <div class="drawer-group">
-        <h3 class="drawer-group-title">
-          <a href="{{ "categories/" | relURL }}">Categories</a>
-        </h3>
+    <div class="drawer-group">
+      <h3 class="drawer-group-title">
+        <a href="{{ "categories/" | relURL }}">Categories</a>
+      </h3>
+      {{- if $categories }}
         <ul class="drawer-list">
           {{- range $name, $taxonomy := $categories }}
             <li>
@@ -43,8 +45,10 @@
             </li>
           {{- end }}
         </ul>
-      </div>
-    {{- end }}
+      {{- else }}
+        <p class="empty-hint">No categories yet</p>
+      {{- end }}
+    </div>
   </div>
 
   <div class="drawer-pages-pinned">
