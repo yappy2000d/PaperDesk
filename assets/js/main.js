@@ -40,15 +40,44 @@ document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.classList.toggle('is-sidebar-unpinned', willUnpin);
       }
 
+      localStorage.setItem('sidebar-pin', willUnpin ? 'unpinned' : 'pinned');
+
       if (desktopSidebar) {
+        desktopSidebar.classList.remove('is-touch-expanded');
         desktopSidebar.classList.toggle('is-just-unpinned', willUnpin && desktopSidebar.matches(':hover'));
       }
     });
   }
 
   if (desktopSidebar) {
+    var lastSidebarPointerType = '';
+
     desktopSidebar.addEventListener('mouseleave', function () {
       desktopSidebar.classList.remove('is-just-unpinned');
+    });
+
+    desktopSidebar.addEventListener('pointerdown', function (e) {
+      lastSidebarPointerType = e.pointerType || '';
+    });
+
+    desktopSidebar.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      var pointerType = lastSidebarPointerType || e.pointerType;
+      lastSidebarPointerType = '';
+      if (pointerType === 'mouse') return;
+      desktopSidebar.classList.toggle('is-touch-expanded');
+    });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (desktopSidebar.classList.contains('is-touch-expanded') && !desktopSidebar.contains(e.target)) {
+        desktopSidebar.classList.remove('is-touch-expanded');
+      }
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && desktopSidebar.classList.contains('is-touch-expanded')) {
+        desktopSidebar.classList.remove('is-touch-expanded');
+      }
     });
   }
 
