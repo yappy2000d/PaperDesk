@@ -1,4 +1,4 @@
 {{ define "main" }}
-  {{ partial "list-header.html" (dict "title" .Title "count" (len .Pages)) }}
+  {{ partial "list-header.html" (dict "title" .Title "count" (len .Pages) "parent" .Parent) }}
   {{ partial "paginated-posts.html" (dict "page" . "pages" .Pages.ByDate.Reverse) }}
 {{ end }}

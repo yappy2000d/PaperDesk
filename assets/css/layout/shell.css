@@ -1,5 +1,8 @@
+/* The footer stays at the bottom of the window on short pages */
 .site-shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   max-width: 680px;
   min-height: 100dvh;
   margin: 0 auto;
@@ -7,6 +10,8 @@
 }
 
 .main-content {
+  flex: 1 0 auto;
+  width: 100%;
   padding: var(--page-top) var(--page-x) 24px;
 }
 

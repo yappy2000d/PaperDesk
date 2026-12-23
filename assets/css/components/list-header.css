@@ -1,3 +1,25 @@
+/* Above a title: the series of a chapter, or the kind of a term page */
+.page-kicker {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+.page-kicker:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Leaves room for the theme button on phones */
+@media (max-width: 767.98px) {
+  .page-kicker {
+    margin-right: 44px;
+  }
+}
+
 .list-header {
   margin-bottom: 20px;
 }

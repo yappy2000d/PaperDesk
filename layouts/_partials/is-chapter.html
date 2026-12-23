@@ -1,2 +1,2 @@
 {{- /* Whether a page belongs to a series folder, as opposed to sitting directly under /series/. */ -}}
-{{- return and (eq .Section "series") (ne .CurrentSection .FirstSection) -}}
+{{- return and .IsPage (eq .Section "series") (ne .CurrentSection .FirstSection) -}}

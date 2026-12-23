@@ -11,6 +11,12 @@
   font-size: 0.9rem;
 }
 
+.article-toc-position {
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .article-toc-body {
   padding: 4px 16px 14px;
   border-top: 1px solid var(--border);
@@ -19,18 +25,21 @@
 
 .article-toc-body ul {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   padding-left: 0;
 }
 
 .article-toc-body ul ul {
-  margin-top: 4px;
+  margin-top: 0;
   padding-left: 14px;
   border-left: 1px solid var(--border);
 }
 
-.article-toc-body li {
-  margin: 5px 0;
+/* Tall rows, easy to hit with a thumb */
+.article-toc-body li a {
+  display: block;
+  padding: 7px 0;
+  line-height: 1.45;
 }
 
 .article-toc-body a {

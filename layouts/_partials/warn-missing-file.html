@@ -1,0 +1,18 @@
+{{- /*
+Warns while building when a local file exists neither next to the page nor in static/.
+
+@context {page} page The page that uses the file.
+@context {string} path The path as written by the author.
+*/ -}}
+{{- $source := .page.RelPermalink -}}
+{{- with .page.File }}{{ $source = .Path }}{{ end -}}
+{{- $written := .path -}}
+{{- /* Not every path is a valid address, "100%.jpg" for one. */ -}}
+{{- with (try (urls.Parse $written)).Value -}}
+  {{- if and .Path (not .Host) (not .Scheme) -}}
+    {{- $file := strings.TrimPrefix (relURL "") .Path -}}
+    {{- if not (or (fileExists (path.Join "static" $file)) (site.Home.Resources.Get $file)) -}}
+      {{- warnidf "missing-image" "%s: image %q was found neither next to the post nor in static/" $source $written -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

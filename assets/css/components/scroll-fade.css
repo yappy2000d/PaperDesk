@@ -1,0 +1,33 @@
+/* Fades the right end of wide formulas and tables while there is more to scroll to. The timeline
+   does not exist when everything fits, so nothing fades then. */
+@property --scroll-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .katex-display,
+  .article-prose table {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--scroll-fade)), transparent);
+    animation: scroll-fade linear;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+/* The mask hides everything outside the box, so keep the focus ring inside. */
+.katex-display:focus-visible,
+.article-prose table:focus-visible {
+  outline-offset: -2px;
+}
+
+@keyframes scroll-fade {
+  0%,
+  90% {
+    --scroll-fade: 40px;
+  }
+
+  100% {
+    --scroll-fade: 0px;
+  }
+}

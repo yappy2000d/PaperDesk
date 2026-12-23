@@ -87,19 +87,7 @@
   color: var(--ink-muted);
 }
 
-.series-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Trailing arrow on series cards, suggest rows and taxonomy rows */
+/* Trailing arrow on suggest rows and taxonomy rows */
 .suggest-arrow {
   flex-shrink: 0;
   display: inline-flex;
@@ -161,7 +149,6 @@
     color: var(--accent);
   }
 
-  .post-card:hover .suggest-arrow,
   .suggest-item:hover .suggest-arrow,
   .taxonomy-item:hover .suggest-arrow {
     color: var(--accent);

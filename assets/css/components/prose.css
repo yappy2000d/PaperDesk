@@ -213,6 +213,14 @@
   text-align: left;
 }
 
+/* Chinese can break after every character, which squeezes columns on phones into tall slivers.
+   Tables with many columns, such as truth tables, tend to have short cells and are left alone. */
+@media (max-width: 767.98px) {
+  .article-prose tr:not(:has(> :nth-child(5))) > td:not(.lntd) {
+    min-width: 5.5em;
+  }
+}
+
 .article-prose th {
   border-bottom-color: var(--border-strong);
   font-weight: 600;

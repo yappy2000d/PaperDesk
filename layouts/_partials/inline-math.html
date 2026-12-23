@@ -8,4 +8,6 @@ formula must stay within the line.
 */ -}}
 {{- $text := . | replaceRE `(\$\$|\\\[)\s*% ?left\b` "$1" -}}
 {{- $text = replace $text "$$" "$" | replaceRE `(^|[^\\])\\\[` `$1\(` | replaceRE `\\\]` `\)` -}}
+{{- /* KaTeX accepts the number of a formula only in display formulas. */ -}}
+{{- $text = $text | replaceRE `\\tag\*?\s*\{[^{}]*\}` "" -}}
 {{- return $text -}}

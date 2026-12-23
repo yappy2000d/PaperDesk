@@ -7,7 +7,7 @@
   {{- $nextPost := .PrevInSection -}}
   {{- if $isChapter -}}
     {{- /* On a page collection, .Next is the preceding entry and .Prev the following one. */ -}}
-    {{- $chapters = .CurrentSection.RegularPages.ByTitle -}}
+    {{- $chapters = partial "chapters.html" .CurrentSection -}}
     {{- $prevPost = $chapters.Next . -}}
     {{- $nextPost = $chapters.Prev . -}}
   {{- end -}}
@@ -20,12 +20,10 @@
     {{- end }}
 
     <header class="article-header">
-      <h1 class="article-title">{{ .Title }}</h1>
       {{- if $isChapter }}
-        <div class="article-series-path">
-          <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.LinkTitle }}</a><span class="series-path-sep">/</span><span>{{ .LinkTitle }}</span>
-        </div>
+        <a class="page-kicker" href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.LinkTitle }}</a>
       {{- end }}
+      <h1 class="article-title">{{ .Title }}</h1>
       <div class="article-date-row">
         {{- if and $options.showUpdated (gt .Lastmod .Date) (ne (partial "format-date.html" .Lastmod) (partial "format-date.html" .Date)) }}
           {{ partial "date.html" (dict "date" .Date "label" (i18n "created")) }}
@@ -37,12 +35,10 @@
           <span class="article-reading-time">{{ i18n "reading_time" .ReadingTime }}</span>
         {{- end }}
         {{ partial "ai-mark.html" . }}
+        {{- with .GetTerms "categories" }}
+          <span class="article-categories">{{ partial "term-links.html" (dict "categories" .) }}</span>
+        {{- end }}
       </div>
-      {{- with .GetTerms "categories" }}
-        <div class="article-tax-row">
-          {{ partial "term-links.html" (dict "categories" .) }}
-        </div>
-      {{- end }}
     </header>
 
     {{- if and $options.showToc (strings.Contains .TableOfContents "<li") }}
@@ -114,7 +110,12 @@
 
     {{- with $chapters }}
       <details class="article-toc series-bottom-toc">
-        <summary class="article-toc-summary">{{ i18n "series" }}</summary>
+        <summary class="article-toc-summary">
+          {{- i18n "series" -}}
+          {{- range $index, $chapter := . }}
+            {{- if eq $chapter $ }}<span class="article-toc-position">{{ add $index 1 }} / {{ len $chapters }}</span>{{ end }}
+          {{- end -}}
+        </summary>
         <div class="article-toc-body">
           <a class="series-toc-back" href="{{ $.CurrentSection.RelPermalink }}">{{ $.CurrentSection.LinkTitle }}</a>
           <ul>

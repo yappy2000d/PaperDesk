@@ -1,0 +1,13 @@
+{{- /*
+Returns the chapters of a series by title. Chapters with a weight come first, by weight.
+Not .ByWeight, which orders the others by date.
+
+@context {page} . The series section.
+
+@example: {{ $chapters := partial "chapters.html" .CurrentSection }}
+*/ -}}
+{{- $chapters := .RegularPages.ByTitle -}}
+{{- with where $chapters "Weight" "ne" 0 -}}
+  {{- $chapters = sort . "Weight" | append (where $chapters "Weight" 0) -}}
+{{- end -}}
+{{- return $chapters -}}

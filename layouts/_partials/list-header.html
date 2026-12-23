@@ -4,10 +4,17 @@ Renders the heading of a list page.
 @context {string} title The page heading.
 @context {template.HTML} [intro] Introductory content.
 @context {int} [count] Number of posts in the list; 0 is still shown.
+@context {page} [parent] The page this one belongs to, linked above the title.
 
 @example: {{ partial "list-header.html" (dict "title" .Title "intro" .Content) }}
 */ -}}
 <header class="list-header">
+  {{- with .parent }}
+    {{- /* Without an address if the site disabled its overview pages */}}
+    {{- if .RelPermalink }}
+      <a class="page-kicker" href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
+    {{- end }}
+  {{- end }}
   <h1 class="list-title">
     <span>{{ .title }}</span>
   </h1>

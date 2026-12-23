@@ -23,14 +23,11 @@
                     <p class="post-card-excerpt">{{ partial "math-text.html" (dict "text" . "enabled" $hasMath) }}</p>
                   {{- end }}
                   <div class="post-card-meta">
+                    <span>{{ i18n "post_count" $count }}</span>
                     {{- if not $updated.IsZero }}
                       {{ partial "date.html" (dict "date" $updated) }}
                     {{- end }}
                     {{ partial "meta-terms.html" (dict "categories" (.GetTerms "categories") "tags" (.GetTerms "tags")) }}
-                  </div>
-                  <div class="series-card-footer">
-                    <span>{{ i18n "post_count" $count }}</span>
-                    <span class="suggest-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
                   </div>
                 </div>
               </a>
@@ -43,7 +40,7 @@
     {{- end }}
 
   {{- else -}}
-    {{- $chapters := .RegularPages.ByTitle -}}
+    {{- $chapters := partial "chapters.html" . -}}
     {{- $count := len $chapters -}}
     {{- $updated := partial "series-updated.html" (dict "page" . "chapters" $chapters) -}}
 

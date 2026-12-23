@@ -148,8 +148,23 @@
   color: var(--accent);
 }
 
-/* Room for the on-screen keyboard */
+/* The scrim does not cover the track of the scrollbar, which would stay as a bright strip */
+html:has(.search[open]) {
+  background-color: color-mix(in srgb, var(--bg) 62%, #1c1b19);
+}
+
+html[data-theme="dark"]:has(.search[open]) {
+  background-color: color-mix(in srgb, var(--bg) 45%, #000);
+}
+
 @media (max-width: 767.98px) {
+  .search-result-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Room for the on-screen keyboard */
   .search {
     margin-top: 12px;
   }

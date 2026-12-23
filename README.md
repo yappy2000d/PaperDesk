@@ -22,7 +22,7 @@ A paper-inspired Hugo theme built for technical notes, multi-part series, and pe
 - **Light & Dark Mode**: Automatically follows browser `prefers-color-scheme` until manually toggled.
 
 ### Series & Content Organization
-- **Folder-Based Series**: Organize chapters inside `content/series/<name>/` with title-based ordering (`01 ...`, `02 ...`), automatic `Created` & `Updated` timestamps, collapsible chapter TOC, series path breadcrumb (`Series/Chapter`), and bottom chapter navigation.
+- **Folder-Based Series**: Organize chapters inside `content/series/<name>/` with ordering by title (`01 ...`, `02 ...`) or by `weight`, automatic `Created` & `Updated` timestamps, collapsible chapter TOC, a link to the series above the title, and bottom chapter navigation.
 - **Infinite-Scroll Posts**: Reverse-chronological post cards with 5:2 WebP cover thumbnails (with `coverPosition` focal-point adjustment), `description` or configurable character-limit excerpts (`summaryLength = 0` to hide), and `metaMode` (`all`, `no-tags`, `priority`, `date-only`).
 - **Categories & Tags**: Count-sorted category list and alphabet-grouped, instant-filterable tag pills.
 

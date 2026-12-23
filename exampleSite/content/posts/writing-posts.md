@@ -48,7 +48,7 @@ Then set `cover = 'cover.jpg'`. Use a picture at least 1600 pixels wide, so that
 
 ## Series
 
-Every folder in `content/series/` is a series. It needs an `_index.md` with the title and description. Its chapters are ordered by title, so start them with a number:
+Every folder in `content/series/` is a series. It needs an `_index.md` with the title and description. Its chapters are ordered by title, so start them with a number, or give each a `weight` in its front matter. Titles such as 第一章 and 第二章 need one:
 
 ```text
 content/series/git-basics/

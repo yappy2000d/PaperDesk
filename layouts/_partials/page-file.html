@@ -1,0 +1,15 @@
+{{- /*
+Returns the resource of a page that a path written by its author means, or nil. Also finds
+"./photo.jpg" and names with spaces written as %20.
+
+@context {page} page The page.
+@context {string} path The path.
+
+@example: {{ with partial "page-file.html" (dict "page" .Page "path" .Destination) }}
+*/ -}}
+{{- $file := .path -}}
+{{- with (try (urls.Parse .path)).Value -}}
+  {{- if not (or .Scheme .Host) }}{{ $file = .Path }}{{ end -}}
+{{- end -}}
+{{- $resource := .page.Resources.GetMatch .path | default (.page.Resources.Get (strings.TrimPrefix "./" $file)) -}}
+{{- return $resource -}}

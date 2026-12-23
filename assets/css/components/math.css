@@ -9,6 +9,26 @@
   text-align: left;
 }
 
+/* KaTeX lets the number of a formula (\tag) float, over the formula if that is wide. Here it takes
+   up room, and the formula scrolls instead. Formulas with a line break need KaTeX's own layout. */
+.katex-display:has(.katex-tag):not(:has(.katex-newline)) > .katex > .katex-html {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  min-width: 100%;
+}
+
+.katex-display:has(.katex-tag):not(:has(.katex-newline)) > .katex > .katex-html > .katex-tag {
+  position: static;
+  margin-left: auto;
+  /* KaTeX draws 2px beyond the box on the right, which would count as something to scroll to */
+  padding: 0 2px 0 1.5em;
+}
+
+.katex-display:not(.is-left):has(.katex-tag):not(:has(.katex-newline)) > .katex > .katex-html > .katex-base:first-child {
+  margin-left: auto;
+}
+
 /* Click to copy the TeX source */
 .article-prose .katex {
   border-radius: var(--radius-sm);

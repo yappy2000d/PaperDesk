@@ -1,6 +1,6 @@
 {{- $dest := .Destination -}}
 {{- $size := "" -}}
-{{- with .Page.Resources.GetMatch $dest -}}
+{{- with partial "page-file.html" (dict "page" .Page "path" $dest) -}}
   {{- $dest = .RelPermalink -}}
   {{- if in (slice "jpeg" "png" "gif" "webp") .MediaType.SubType -}}
     {{- /* Reserves the space, so text does not jump when the image loads. */ -}}
@@ -17,6 +17,7 @@
     {{- $size = printf ` width="%d" height="%d"` $width $height -}}
   {{- end -}}
 {{- else -}}
+  {{- partial "warn-missing-file.html" (dict "page" .Page "path" $dest) -}}
   {{- if and (not (strings.HasPrefix $dest "http://")) (not (strings.HasPrefix $dest "https://")) (not (strings.HasPrefix $dest "/")) -}}
     {{- $dest = $dest | relURL -}}
   {{- end -}}

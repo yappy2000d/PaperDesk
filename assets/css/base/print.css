@@ -1,0 +1,101 @@
+/* Printing and saving as PDF: only the article, in ink on white */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f4f2ee;
+    --border: #d9d4ca;
+    --border-strong: #b5ada0;
+    --ink: #1c1b19;
+    --ink-muted: #57534b;
+    --accent: #35508f;
+    --alert-note: #35508f;
+    --alert-tip: #2c6a45;
+    --alert-important: #6b4391;
+    --alert-warning: #845400;
+    --alert-caution: #a3342a;
+    --shadow-soft: none;
+  }
+
+  .desktop-sidebar,
+  .sidebar-backdrop,
+  .theme-toggle,
+  .mobile-nav,
+  .nav-drawer,
+  .drawer-backdrop,
+  .toast-notice,
+  .article-toc,
+  .floating-toc,
+  .article-nav,
+  .article-related,
+  .article-comments,
+  .heading-link,
+  .code-copy,
+  .site-footer {
+    display: none !important;
+  }
+
+  /* Or colors may be caught halfway from dark to light */
+  * {
+    transition: none !important;
+  }
+
+  .page-frame,
+  .site-shell {
+    display: block;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .main-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .article-cover {
+    width: auto;
+    margin: 0 0 24px;
+  }
+
+  /* Diagrams drawn for the dark theme cannot be drawn again for paper */
+  :root[data-theme="dark"] .diagram-block svg {
+    print-color-adjust: exact;
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* Paper does not scroll. Wrapped lines would no longer match their numbers. */
+  .article-prose pre,
+  .code-body pre.chroma {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .code-body .chroma .lntd:first-child {
+    display: none;
+  }
+
+  /* The colors of a dark code theme are too pale on paper */
+  .code-body .chroma,
+  .code-body .chroma * {
+    color: var(--ink) !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .code-header {
+    break-after: avoid;
+  }
+
+  figure,
+  tr,
+  .alert-title,
+  .katex-display,
+  .diagram-block {
+    break-inside: avoid;
+  }
+}

@@ -1,7 +1,12 @@
 {{- if and (partial "has-math.html" .Page) (partial "is-whole-formula.html" .Inner) -}}
   {{- /* On the page of the formula, not the global page, which may be another one that reads this text. */ -}}
   {{- .Page.Store.Set "hasMath" true -}}
-  {{- partial "math.html" (dict "tex" .Inner "display" (eq .Type "block") "macros" (partial "math-macros.html" .)) | safeHTML -}}
+  {{- $html := partial "math.html" (dict "tex" .Inner "display" (eq .Type "block") "macros" (partial "math-macros.html" .)) -}}
+  {{- /* KaTeX prints what it does not understand in the error color set in math.html. */ -}}
+  {{- if in $html "#cc0001" -}}
+    {{- warnidf "invalid-math" "%s: KaTeX does not understand %q" (string .Position) (strings.TrimSpace .Inner) -}}
+  {{- end -}}
+  {{- $html | safeHTML -}}
 {{- else -}}
   {{- /* The hook does not know the original delimiters; these are the common ones. */ -}}
   {{- $delimiter := cond (eq .Type "block") "$$" "$" -}}

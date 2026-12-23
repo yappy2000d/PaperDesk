@@ -6,6 +6,7 @@ Unlike .Plain it leaves out line numbers and the several copies KaTeX makes of a
 @example: {{ $text := partial "plain-text.html" . }}
 */ -}}
 {{- $text := .Content
+  | replaceRE `<!--/math-->\s*<!--math ` "<!--/math--> <!--math "
   | replaceRE `(?s)<!--math ([^$]*?)-->.*?<!--/math-->` "$$${1}$$"
   | replaceRE `(?s)<!--math (.*?)-->.*?<!--/math-->` `\(${1}\)`
   | replaceRE `<span class="lnt?"[^>]*>[^<]*</span>` ""
