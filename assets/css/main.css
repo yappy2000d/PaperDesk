@@ -16,8 +16,11 @@
 @import "./components/taxonomy.css";
 @import "./components/about.css";
 @import "./components/article.css";
+@import "./components/summary.css";
 @import "./components/toc.css";
 @import "./components/prose.css";
+@import "./components/heading-link.css";
+@import "./components/alert.css";
 @import "./components/code.css";
 @import "./components/math.css";
 @import "./components/lightbox.css";

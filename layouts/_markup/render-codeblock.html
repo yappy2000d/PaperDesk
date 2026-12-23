@@ -1,5 +1,15 @@
 {{- $result := transform.HighlightCodeBlock . -}}
 {{- $lang := .Type | default "text" -}}
+{{- $code := $result.Wrapped -}}
+{{- if in (slice "markdown" "md" "mkd") (lower $lang) -}}
+  {{- /* Chroma marks the first line of every paragraph of a quote as emphasized, and only that one. */ -}}
+  {{- $code = $code
+    | replaceRE `<span class="k">(\s*&gt; ?)</span><span class="ge">([^<]*)</span>` "$1$2"
+    | replaceRE `<span class="k">(\s*&gt;\s*)</span>` "$1"
+    | replaceRE `<span class="ge">(\s*&gt;[^<]*)</span>` "$1"
+    | safeHTML
+  -}}
+{{- end -}}
 {{- $title := or .Attributes.title .Attributes.filename .Attributes.file -}}
 {{- $wrap := .Attributes.wrap | default false -}}
 <div class="code-block{{ if $wrap }} is-wrap{{ end }}">
@@ -17,6 +27,6 @@
     </button>
   </div>
   <div class="code-body">
-    {{- $result.Wrapped -}}
+    {{- $code -}}
   </div>
 </div>

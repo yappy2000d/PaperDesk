@@ -1,0 +1,30 @@
+{{- /*
+Blockquotes, and alerts in the syntax of GitHub and Obsidian:
+
+  > [!WARNING]            a box with a translated title
+  > [!WARNING] My title   a box with its own title
+  > [!WARNING]- My title  a folded box; + instead of - starts it open
+*/ -}}
+{{- if eq .Type "alert" -}}
+  {{- $icons := dict "note" "info" "tip" "lightbulb" "important" "message" "warning" "triangle-alert" "caution" "octagon-alert" -}}
+  {{- $type := lower .AlertType -}}
+  {{- /* Obsidian knows more types than GitHub; they look like notes and keep their name. */ -}}
+  {{- $style := cond (isset $icons $type) $type "note" -}}
+  {{- $title := .AlertTitle | default (cond (eq $style $type) (i18n (printf "alert_%s" $style)) (title $type)) -}}
+  {{- $icon := partial "icon.html" (dict "name" (index $icons $style)) -}}
+  {{- if .AlertSign -}}
+    <details{{ with .Attributes.id }} id="{{ . }}"{{ end }} class="alert is-{{ $style }}"{{ if eq .AlertSign "+" }} open{{ end }}>
+      <summary class="alert-title">{{ $icon }}<span>{{ $title }}</span></summary>
+      {{ .Text }}
+    </details>
+  {{- else -}}
+    <div{{ with .Attributes.id }} id="{{ . }}"{{ end }} class="alert is-{{ $style }}" role="note">
+      <p class="alert-title">{{ $icon }}<span>{{ $title }}</span></p>
+      {{ .Text }}
+    </div>
+  {{- end -}}
+{{- else -}}
+  <blockquote{{ range $name, $value := .Attributes }}{{ printf ` %s="%s"` $name (string $value | transform.HTMLEscape) | safeHTMLAttr }}{{ end }}>
+    {{ .Text }}
+  </blockquote>
+{{- end }}

@@ -1,0 +1,7 @@
+{{- /* Feed readers have no KaTeX stylesheet, but many understand MathML. */ -}}
+{{- if and (partial "has-math.html" .Page) (partial "is-whole-formula.html" .Inner) -}}
+  {{- transform.ToMath .Inner (dict "displayMode" (eq .Type "block") "output" "mathml" "throwOnError" false "strict" "ignore" "macros" (partial "math-macros.html" .)) -}}
+{{- else -}}
+  {{- $delimiter := cond (eq .Type "block") "$$" "$" -}}
+  {{- print $delimiter .Inner $delimiter -}}
+{{- end -}}

@@ -23,6 +23,11 @@ Renders an inline SVG icon. Unknown names fail the build.
   "chevron-right" `<polyline points="9 18 15 12 9 6"></polyline>`
   "arrow-right" `<line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline>`
   "close" `<path d="M6 6l12 12M18 6L6 18"></path>`
+  "info" `<circle cx="12" cy="12" r="9.5"></circle><path d="M12 16.5v-5M12 7.7h.01"></path>`
+  "lightbulb" `<path d="M9 18h6M10 21.5h4"></path><path d="M15 14.5c.2-1 .7-1.7 1.4-2.5A6 6 0 1 0 7.6 12c.7.8 1.2 1.5 1.4 2.5z"></path>`
+  "message" `<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 6.5v4M12 13.5h.01"></path>`
+  "triangle-alert" `<path d="M10.3 3.9L2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9.5v4M12 17h.01"></path>`
+  "octagon-alert" `<path d="M8 2.5h8L21.5 8v8L16 21.5H8L2.5 16V8z"></path><path d="M12 7.5v5M12 16.3h.01"></path>`
   "copy" `<rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>`
   "check" `<polyline points="20 6 9 17 4 12"></polyline>`
   "github" `<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>`
@@ -30,6 +35,7 @@ Renders an inline SVG icon. Unknown names fail the build.
   "x" `<path d="M4 4l16 16M20 4L4 20"></path>`
   "instagram" `<rect x="2" y="2" width="20" height="20" rx="4"></rect><circle cx="12" cy="12" r="4"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>`
   "linkedin" `<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12" rx="1"></rect><circle cx="4" cy="4" r="2"></circle>`
+  "link" `<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"></path>`
   "globe" `<circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>`
 -}}
 {{- $shape := index $icons .name -}}

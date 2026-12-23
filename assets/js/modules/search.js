@@ -74,7 +74,7 @@ const createResult = (entry, words) => {
     createElement('span', 'search-result-text', ...highlight(getSnippet(entry, words), words)),
     createElement('span', 'search-result-meta', [entry.date, entry.series, ...entry.terms].filter(Boolean).join(' · ')));
   link.href = entry.url;
-  return createElement('li', '', link);
+  return createElement('li', entry.math ? '' : 'no-math', link);
 };
 
 const isTyping = (target) => target.isContentEditable || target.matches('input, textarea, select');

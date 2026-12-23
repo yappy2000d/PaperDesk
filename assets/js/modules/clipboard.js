@@ -7,10 +7,11 @@ const TOAST_MS = 1600;
 
 let toastTimer = null;
 
-const showCopiedToast = () => {
+// The messages are translated, so the templates provide them as data attributes.
+const showToast = (messageName) => {
   const toast = document.getElementById('toast-notice');
   if (!toast) return;
-  toast.textContent = toast.dataset.copiedLatex;
+  toast.textContent = toast.dataset[messageName];
   toast.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
@@ -42,7 +43,12 @@ const copyMath = async (formula) => {
 
   await navigator.clipboard.writeText(tex);
   flashCopied(formula, MATH_FEEDBACK_MS);
-  showCopiedToast();
+  showToast('copiedLatex');
+};
+
+const copyHeadingLink = async (link) => {
+  await navigator.clipboard.writeText(link.href);
+  showToast('copiedLink');
 };
 
 export const initClipboard = () => {
@@ -55,5 +61,9 @@ export const initClipboard = () => {
 
     const formula = event.target.closest('.article-prose .katex');
     if (formula) copyMath(formula);
+
+    // The browser also follows the link, which puts the section into the address bar.
+    const headingLink = event.target.closest('[data-heading-link]');
+    if (headingLink) copyHeadingLink(headingLink);
   });
 };

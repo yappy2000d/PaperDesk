@@ -1,0 +1,9 @@
+{{- if and (partial "has-math.html" .Page) (partial "is-whole-formula.html" .Inner) -}}
+  {{- /* On the page of the formula, not the global page, which may be another one that reads this text. */ -}}
+  {{- .Page.Store.Set "hasMath" true -}}
+  {{- partial "math.html" (dict "tex" .Inner "display" (eq .Type "block") "macros" (partial "math-macros.html" .)) | safeHTML -}}
+{{- else -}}
+  {{- /* The hook does not know the original delimiters; these are the common ones. */ -}}
+  {{- $delimiter := cond (eq .Type "block") "$$" "$" -}}
+  {{- print $delimiter .Inner $delimiter -}}
+{{- end -}}

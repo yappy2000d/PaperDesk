@@ -21,7 +21,7 @@
       {{- if $posts }}
         <ul class="post-list">
           {{- range first $recentCount $posts }}
-            <li class="post-item">
+            <li class="post-item{{ if not (partial "has-math.html" .) }} no-math{{ end }}">
               <a class="post-link" href="{{ .RelPermalink }}">
                 {{ partial "post-series-label.html" . }}
                 <span class="post-title">{{ .LinkTitle }}</span>
@@ -39,21 +39,23 @@
     </div>
   </section>
 
-  <section class="home-suggest{{ if not site.Params.suggest }} is-default{{ end }}" aria-labelledby="suggest-heading">
-    <div class="suggest-card">
-      <h2 class="suggest-title" id="suggest-heading">
-        <span>{{ i18n "suggest" }}</span>
-      </h2>
-      <ul class="suggest-list">
-        {{- range $suggestItems }}
-          <li>
-            <a class="suggest-item" href="{{ (strings.TrimPrefix "/" .url) | relURL }}">
-              <span class="suggest-name">{{ .name }}</span>
-              <span class="suggest-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
-            </a>
-          </li>
-        {{- end }}
-      </ul>
-    </div>
-  </section>
+  {{- if ne site.Params.showSuggest false }}
+    <section class="home-suggest{{ if not site.Params.suggest }} is-default{{ end }}" aria-labelledby="suggest-heading">
+      <div class="suggest-card">
+        <h2 class="suggest-title" id="suggest-heading">
+          <span>{{ i18n "suggest" }}</span>
+        </h2>
+        <ul class="suggest-list">
+          {{- range $suggestItems }}
+            <li>
+              <a class="suggest-item" href="{{ (strings.TrimPrefix "/" .url) | relURL }}">
+                <span class="suggest-name">{{ .name }}</span>
+                <span class="suggest-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
+              </a>
+            </li>
+          {{- end }}
+        </ul>
+      </div>
+    </section>
+  {{- end }}
 {{ end }}

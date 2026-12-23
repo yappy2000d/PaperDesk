@@ -1,0 +1,7 @@
+{{- /* Runs after the page is rendered, when it is known whether it contains a formula. */ -}}
+{{- $options := dict "data" (dict "page" .) -}}
+{{- with (templates.Defer $options) -}}
+  {{- if .page.Store.Get "hasMath" -}}
+    <link rel="stylesheet" href="{{ partial "katex-url.html" . }}/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous" data-katex>
+  {{- end -}}
+{{- end -}}

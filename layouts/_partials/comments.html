@@ -1,0 +1,19 @@
+{{- /* Comments from GitHub Discussions through giscus.app. The script adds them when they come into view. */ -}}
+{{- with site.Params.comments.giscus -}}
+  {{- if and .repo .repoId .categoryId -}}
+    {{- $locale := lower site.Language.Locale -}}
+    {{- $language := cond (in (slice "zh-tw" "zh-hant") $locale) "zh-TW" (cond (hasPrefix $locale "zh") "zh-CN" (index (split $locale "-") 0)) -}}
+    <section class="article-comments" aria-labelledby="comments-heading">
+      <h2 class="article-comments-title" id="comments-heading">{{ i18n "comments" }}</h2>
+      <div
+        data-giscus
+        data-repo="{{ .repo }}"
+        data-repo-id="{{ .repoId }}"
+        data-category="{{ .category }}"
+        data-category-id="{{ .categoryId }}"
+        data-mapping="{{ .mapping | default "pathname" }}"
+        data-lang="{{ $language }}"
+      ></div>
+    </section>
+  {{- end -}}
+{{- end -}}

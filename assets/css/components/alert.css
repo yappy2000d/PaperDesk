@@ -1,0 +1,54 @@
+.article-prose .alert {
+  --alert-color: var(--alert-note);
+
+  margin: 1.4em 0;
+  padding: 12px 18px;
+  border: 0;
+  border-left: 3px solid var(--alert-color);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: color-mix(in srgb, var(--alert-color) 8%, transparent);
+}
+
+.article-prose .alert.is-tip {
+  --alert-color: var(--alert-tip);
+}
+
+.article-prose .alert.is-important {
+  --alert-color: var(--alert-important);
+}
+
+.article-prose .alert.is-warning {
+  --alert-color: var(--alert-warning);
+}
+
+.article-prose .alert.is-caution {
+  --alert-color: var(--alert-caution);
+}
+
+.article-prose .alert-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--alert-color);
+}
+
+.article-prose .alert-title svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.article-prose summary.alert-title {
+  margin: 0;
+}
+
+.article-prose .alert[open] > summary.alert-title {
+  margin-bottom: 6px;
+}
+
+.article-prose .alert > :last-child {
+  margin-bottom: 0;
+}

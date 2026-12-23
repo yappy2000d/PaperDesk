@@ -3,7 +3,8 @@ Resolves the display options for a page: theme defaults, then site.Params.posts,
 then (for the show* switches only) the page's own front matter.
 
 @context {page} . The page to resolve options for.
-@returns {map} showCover, showToc, showPostNav, showRelated, perPage, metaMode
+@returns {map} showCover, showToc, showFloatingToc, showReadingTime, showUpdated,
+  showPostNav, showRelated, showComments, relatedCount, perPage, metaMode
 
 @example: {{ $options := partial "post-options.html" . }}
 */ -}}
@@ -11,18 +12,26 @@ then (for the show* switches only) the page's own front matter.
 {{- $options := dict
   "showCover" true
   "showToc" true
+  "showFloatingToc" true
+  "showReadingTime" true
+  "showUpdated" true
+  "showComments" true
   "showPostNav" (partial "is-chapter.html" .)
   "showRelated" (not (partial "is-chapter.html" .))
+  "relatedCount" 3
   "perPage" 10
   "metaMode" ($siteCfg.metaMode | default "no-tags")
 -}}
 
-{{- /* isset rather than default, so an explicit false is honoured. */ -}}
-{{- if isset $siteCfg "perpage" -}}
-  {{- $options = merge $options (dict "perPage" (int $siteCfg.perPage)) -}}
+{{- /* isset rather than default, so an explicit false or 0 is honoured. */ -}}
+{{- range $name := slice "perPage" "relatedCount" -}}
+  {{- $key := lower $name -}}
+  {{- if isset $siteCfg $key -}}
+    {{- $options = merge $options (dict $name (int (index $siteCfg $key))) -}}
+  {{- end -}}
 {{- end -}}
 {{- range $source := slice $siteCfg .Params -}}
-  {{- range $name := slice "showCover" "showToc" "showPostNav" "showRelated" -}}
+  {{- range $name := slice "showCover" "showToc" "showFloatingToc" "showReadingTime" "showUpdated" "showPostNav" "showRelated" "showComments" -}}
     {{- $key := lower $name -}}
     {{- if isset $source $key -}}
       {{- $options = merge $options (dict $name (index $source $key)) -}}

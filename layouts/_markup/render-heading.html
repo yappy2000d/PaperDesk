@@ -1,0 +1,6 @@
+{{- /* Named by its text alone, or screen readers would add the link to every heading. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}" aria-labelledby="{{ .Anchor }}-text"
+  {{- range $name, $value := .Attributes }}{{ if ne $name "id" }}{{ printf ` %s="%s"` $name (string $value | transform.HTMLEscape) | safeHTMLAttr }}{{ end }}{{ end }}>
+  {{- /**/ -}}<span id="{{ .Anchor }}-text">{{ .Text }}</span>
+  {{- /**/ -}}<a class="heading-link" href="#{{ .Anchor }}" aria-label="{{ i18n "heading_link" }}" data-heading-link></a>
+</h{{ .Level }}>

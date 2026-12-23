@@ -1,0 +1,10 @@
+{{- /*
+Whether Goldmark passed on a complete formula. It ends a formula at the first dollar sign,
+even inside \text{... $n$ ...} or after a backslash. The browser can still put such pieces
+together, so they are left as text.
+
+@context {string} . The formula, without delimiters.
+*/ -}}
+{{- $rest := replaceRE `\\.` "" . -}}
+{{- $isWhole := and (eq (strings.Count "{" $rest) (strings.Count "}" $rest)) (not (strings.HasSuffix $rest `\`)) -}}
+{{- return $isWhole -}}

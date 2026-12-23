@@ -1,0 +1,16 @@
+{{- /* Overrides of the design tokens from site.Params.style. */ -}}
+{{- $style := site.Params.style | default dict -}}
+{{- $isSquare := eq $style.rounded false -}}
+{{- if or $style.accentLight $style.accentDark $isSquare }}
+<style>
+  {{- with $style.accentLight }}
+  :root:not([data-theme="dark"]) { --accent: {{ . | safeCSS }}; }
+  {{- end }}
+  {{- with $style.accentDark }}
+  [data-theme="dark"] { --accent: {{ . | safeCSS }}; }
+  {{- end }}
+  {{- if $isSquare }}
+  :root { --radius-sm: 0px; --radius: 0px; --radius-lg: 0px; --radius-pill: 0px; }
+  {{- end }}
+</style>
+{{- end }}

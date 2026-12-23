@@ -1,0 +1,43 @@
+/* The sign comes from CSS, so that it is no part of the text in search and summaries */
+a.heading-link {
+  /* Takes no space, so an invisible sign cannot push a word onto the next line */
+  position: absolute;
+  padding: 0 0.3em;
+  color: var(--ink-muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+/* In the margin on the left, where it is in the same place for every heading. Headings inside
+   alerts, details or lists have no room there and keep it behind the text. */
+.article-prose > :is(h2, h3, h4, h5, h6) {
+  position: relative;
+}
+
+.article-prose > :is(h2, h3, h4, h5, h6) > .heading-link {
+  top: 0;
+  right: 100%;
+  padding: 0 0.3em 0 0;
+}
+
+.heading-link::before {
+  content: "#";
+}
+
+:is(h2, h3, h4, h5, h6):hover .heading-link,
+.heading-link:focus-visible {
+  opacity: 1;
+}
+
+.heading-link:hover {
+  color: var(--accent);
+}
+
+/* No hover on touch screens */
+@media (hover: none) {
+  a.heading-link {
+    opacity: 0.45;
+  }
+}

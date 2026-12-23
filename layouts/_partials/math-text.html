@@ -1,0 +1,37 @@
+{{- /*
+Returns a text as HTML with its inline formulas rendered.
+
+@context {string} text The text.
+@context {bool} [isHTML] Whether it already is HTML, as a table of contents.
+@context {bool} [enabled] Pass false to only escape the text, for pages without math.
+
+@example: {{ partial "math-text.html" (dict "text" .Description) }}
+*/ -}}
+{{- $isHTML := .isHTML | default false -}}
+{{- $isEnabled := ne .enabled false -}}
+{{- $rest := string .text -}}
+{{- $html := "" -}}
+{{- if $isEnabled -}}
+  {{- /* A formula may contain dollar signs in braces. In HTML it must not reach across tags, and code is skipped. */ -}}
+  {{- $pattern := `\$(?:\\.|[^$\\{}]|\{(?:\\.|[^\\{}]|\{[^{}]*\})*\})+\$|\$[^$]+\$|\\\(.+?\\\)` -}}
+  {{- if $isHTML -}}
+    {{- $pattern = `<code>.*?</code>|\$[^$<]+\$|\\\([^<]+?\\\)` -}}
+  {{- else -}}
+    {{- $rest = partial "inline-math.html" $rest -}}
+  {{- end -}}
+  {{- range findRE $pattern $rest -}}
+    {{- $parts := split $rest . -}}
+    {{- $before := index $parts 0 -}}
+    {{- $html = print $html (cond $isHTML $before (htmlEscape $before)) -}}
+    {{- if strings.HasPrefix . "<code>" -}}
+      {{- $html = print $html . -}}
+    {{- else -}}
+      {{- $tex := . | replaceRE `^(?:\$|\\\()|(?:\$|\\\))$` "" -}}
+      {{- $html = print $html (partial "math.html" (dict "tex" (cond $isHTML (htmlUnescape $tex) $tex))) -}}
+      {{- page.Store.Set "hasMath" true -}}
+    {{- end -}}
+    {{- $rest = delimit (after 1 $parts) . | string -}}
+  {{- end -}}
+{{- end -}}
+{{- $html = print $html (cond $isHTML $rest (htmlEscape $rest)) -}}
+{{- return safeHTML $html -}}

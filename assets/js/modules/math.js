@@ -1,7 +1,10 @@
-const KATEX_URL = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist';
+import { katexURL } from '@params';
 
-// Diagrams render their own text.
-const DIAGRAM_CLASS = 'diagram-block';
+// Hugo renders the formulas in articles and summaries when the site is built. This module covers
+// what it cannot reach: search results, titles, and sites that did not enable the passthrough extension.
+
+// Diagrams render their own text; the templates mark pages that turn math off.
+const IGNORED_CLASSES = ['diagram-block', 'no-math', 'katex'];
 
 const KATEX_OPTIONS = {
   delimiters: [
@@ -10,7 +13,7 @@ const KATEX_OPTIONS = {
     { left: '$', right: '$', display: false },
     { left: '\\(', right: '\\)', display: false }
   ],
-  ignoredClasses: [DIAGRAM_CLASS],
+  ignoredClasses: IGNORED_CLASSES,
   throwOnError: false
 };
 
@@ -22,7 +25,9 @@ export const getTexSource = (el) => {
 };
 
 // Text KaTeX would skip anyway, so a "$" in there must not trigger the download.
-const NON_MATH_SELECTOR = `script, noscript, style, textarea, pre, code, .${DIAGRAM_CLASS}`;
+const NON_MATH_SELECTOR = ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  .concat(IGNORED_CLASSES.map((name) => `.${name}`))
+  .join(', ');
 const MATH_PATTERN = /\$[^$]+\$|\\[([]/;
 
 // Checks single text nodes, as KaTeX does: two prices in different paragraphs are no formula.
@@ -42,14 +47,26 @@ const loadElement = (tag, attributes) => new Promise((resolve, reject) => {
   document.head.append(el);
 });
 
+let stylesLoad = null;
 let katexLoad = null;
+
+const loadStyles = () => {
+  if (document.querySelector('link[data-katex]')) return Promise.resolve();
+  stylesLoad ??= loadElement('link', { rel: 'stylesheet', href: `${katexURL}/katex.min.css` });
+  return stylesLoad;
+};
+
+// For cards from another page, whose formulas need a stylesheet this page may not have.
+export const prepareMathStyles = async (root) => {
+  if (root.querySelector('.katex')) await loadStyles().catch(() => {});
+};
 
 const loadKatex = () => {
   // async: false keeps the download parallel but runs the scripts in order.
   katexLoad ??= Promise.all([
-    loadElement('link', { rel: 'stylesheet', href: `${KATEX_URL}/katex.min.css` }),
-    loadElement('script', { src: `${KATEX_URL}/katex.min.js`, async: false }),
-    loadElement('script', { src: `${KATEX_URL}/contrib/auto-render.min.js`, async: false })
+    loadStyles(),
+    loadElement('script', { src: `${katexURL}/katex.min.js`, async: false }),
+    loadElement('script', { src: `${katexURL}/contrib/auto-render.min.js`, async: false })
   ]);
   return katexLoad;
 };

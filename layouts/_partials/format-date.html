@@ -1,0 +1,8 @@
+{{- /* Returns a date in the format of site.Params.dateFormat, with month names in the site's language. */ -}}
+{{- $format := site.Params.dateFormat | default "2006-01-02" -}}
+{{- if and (eq (lower site.Language.Locale) "zh-tw") (strings.HasPrefix $format ":date_") -}}
+  {{- /* Hugo has no names for this locale and would print English ones. */ -}}
+  {{- $format = cond (eq $format ":date_short") "2006/1/2" "2006年1月2日" -}}
+{{- end -}}
+{{- $text := time.Format $format . -}}
+{{- return $text -}}

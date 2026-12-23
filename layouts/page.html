@@ -27,8 +27,13 @@
         </div>
       {{- end }}
       <div class="article-date-row">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        {{- if eq .Section "posts" }}
+        {{- if and $options.showUpdated (gt .Lastmod .Date) (ne (partial "format-date.html" .Lastmod) (partial "format-date.html" .Date)) }}
+          {{ partial "date.html" (dict "date" .Date "label" (i18n "created")) }}
+          {{ partial "date.html" (dict "date" .Lastmod "label" (i18n "updated")) }}
+        {{- else }}
+          {{ partial "date.html" (dict "date" .Date) }}
+        {{- end }}
+        {{- if and $options.showReadingTime (eq .Section "posts") }}
           <span class="article-reading-time">{{ i18n "reading_time" .ReadingTime }}</span>
         {{- end }}
         {{ partial "ai-mark.html" . }}
@@ -41,19 +46,23 @@
     </header>
 
     {{- if and $options.showToc (strings.Contains .TableOfContents "<li") }}
-      {{- /* Wide screens show the second one, beside the text. */}}
-      <details class="article-toc is-inline">
+      {{- $toc := .TableOfContents }}
+      {{- if partial "has-math.html" . }}{{ $toc = partial "math-text.html" (dict "text" $toc "isHTML" true) }}{{ end }}
+      {{- /* Wide screens show the floating one instead. */}}
+      <details class="article-toc{{ if $options.showFloatingToc }} is-inline{{ end }}">
         <summary class="article-toc-summary">{{ i18n "toc" }}</summary>
         <div class="article-toc-body">
-          {{ .TableOfContents }}
+          {{ $toc }}
         </div>
       </details>
-      <aside class="floating-toc" aria-label="{{ i18n "toc" }}" data-floating-toc>
-        <div class="floating-toc-inner article-toc-body">
-          <p class="floating-toc-title">{{ i18n "toc" }}</p>
-          {{ replace .TableOfContents ` id="TableOfContents"` "" | safeHTML }}
-        </div>
-      </aside>
+      {{- if $options.showFloatingToc }}
+        <aside class="floating-toc" aria-label="{{ i18n "toc" }}" data-floating-toc>
+          <div class="floating-toc-inner article-toc-body">
+            <p class="floating-toc-title">{{ i18n "toc" }}</p>
+            {{ replace $toc ` id="TableOfContents"` "" | safeHTML }}
+          </div>
+        </aside>
+      {{- end }}
     {{- end }}
 
     <div class="article-prose">
@@ -120,6 +129,10 @@
         </div>
       </details>
     {{- end }}
+
+    {{- if $options.showComments }}
+      {{ partial "comments.html" . }}
+    {{- end }}
   </article>
 
   <div class="diagram-lightbox" id="diagram-lightbox" role="dialog" aria-modal="true" aria-label="{{ i18n "lightbox" }}" data-open-label="{{ i18n "enlarge" }}" hidden aria-hidden="true" inert>
@@ -131,8 +144,6 @@
     </div>
     <div class="lightbox-stage" data-lightbox-stage></div>
   </div>
-
-  <div class="toast-notice" id="toast-notice" data-copied-latex="{{ i18n "copied_latex" }}" role="status" aria-live="polite" hidden></div>
 
   {{ partial "post-scripts.html" . }}
 {{ end }}

@@ -1,0 +1,7 @@
+{{- /*
+Whether formulas in a page's text are rendered. Elements showing the text of a page without
+math get the class "no-math".
+
+@example: {{ if not (partial "has-math.html" .) }}no-math{{ end }}
+*/ -}}
+{{- return ne (.Params.math | default site.Params.math) false -}}

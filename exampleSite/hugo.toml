@@ -1,22 +1,33 @@
-baseURL = 'https://blog.yappy2000.com/'
-locale = 'en-US'
-title = 'Yappy Blog'
+baseURL = 'https://example.org/'
+locale = 'en-US' # 'zh-tw' for an interface in Traditional Chinese
+title = 'PaperDesk'
 theme = 'theme'
-themesDir = '../..'
+themesDir = '../..' # Only for this example; remove it in your own site
 disablePathToLower = true
 enableRobotsTXT = true
+hasCJKLanguage = true # Counts Chinese, Japanese, and Korean text correctly for the reading time
 
 [outputs]
-  home = ['html', 'rss', 'llms'] # 'llms' adds /llms.txt
+  home = ['html', 'rss', 'llms'] # 'llms' adds /llms.txt, an index for language models
 
+# Leaves the folder names posts, series, and pages out of the addresses
 [permalinks]
   [permalinks.page]
     pages = '/:sections[1:]/:slugorcontentbasename/'
     posts = '/:sections[1:]/:slugorcontentbasename/'
     series = '/:sections[1:]/:slugorcontentbasename/'
 
+[privacy]
+  [privacy.youtube]
+    privacyEnhanced = true
+
+# Required for formulas and for the theme's code colors
 [markup]
   [markup.goldmark]
+    # Links to content paths, such as (/posts/images), also work when the site is in a subfolder
+    [markup.goldmark.renderHooks]
+      [markup.goldmark.renderHooks.link]
+        useEmbedded = 'always'
     [markup.goldmark.extensions]
       [markup.goldmark.extensions.passthrough]
         enable = true
@@ -26,22 +37,55 @@ enableRobotsTXT = true
   [markup.highlight]
     noClasses = false
 
+# The sidebar links to Posts, Series, Categories, Tags, and About unless you define a menu.
+# Icons: home, file, book-open, layers, grid, tag, user-circle, search, link, globe, mail,
+#        github, x, instagram, linkedin
+#
+# [[menus.main]]
+#   name = 'Posts'
+#   pageRef = '/posts'
+#   weight = 10
+#   [menus.main.params]
+#     icon = 'file'
+
+# Every setting below is optional. Lines that are commented out show the default.
 [params]
   description = 'A minimalist notebook for code, algorithms, and everyday thoughts.'
-  recentCount = 5 # Number of posts shown in the home Recent card
-  recentSections = ['posts', 'series'] # Sections included in Recent (e.g. ['posts'] or ['posts', 'series'])
-  recentSummaryLength = 80
-  recentMeta = 'priority' # Home Recent meta mode: 'priority' (first Category > Tag), 'all', 'date-only', 'none'
-  profileUrl = '/about/'
-  # image = '/img/share.png' # Preview image for shared links to pages without a cover
+  profileUrl = '/about/' # The page behind the right button of the mobile bottom bar
+  # image = '/img/share.png' # Preview for shared links to pages without a cover
+  # defaultTheme = 'auto' # 'auto' follows the device; or 'light', 'dark'
+  # dateFormat = '2006-01-02' # Go layout, or ':date_long' etc. for the site's language
+  # search = true
+  # math = true # Formulas; can also be set for a single post
+
+  # Home page
+  recentCount = 5
+  recentSections = ['posts', 'series']
+  recentMeta = 'priority' # 'priority' (first category, else first tag), 'all', 'no-tags', 'date-only', 'none'
+  recentSummaryLength = 80 # Characters of an automatic summary, on all cards; 0 hides it and the description
+  # showSuggest = true
+  # suggest = [{ name = 'Browse All Series', url = '/series/' }] # Default links show on phones only
 
   [params.author]
-    name = 'Yappy'
-    bio = 'CS / Notes / Building things with Hugo.'
-    avatar = ''
+    name = 'PaperDesk'
+    bio = 'A Hugo theme for notes, series, and technical writing.'
+    avatar = '' # e.g. 'img/avatar.png'; put it in assets/ to have it resized
+
+  [[params.social]]
+    name = 'GitHub'
+    url = 'https://github.com/yappy2000d/PaperDesk'
+
+  [[params.social]]
+    name = 'Email'
+    url = 'mailto:hello@example.com'
+
+  # [params.style]
+  #   accentLight = '#35508f'
+  #   accentDark = '#a9bdf0'
+  #   rounded = true # false for square corners
 
   [params.hero]
-    title = 'PaperDesk' # Defaults to the author's name
+    # title = '' # Defaults to the author's name
     [params.hero.light]
       color = '#f3efe8'
       image = ''
@@ -53,29 +97,35 @@ enableRobotsTXT = true
       blur = '8px'
       fog = 'rgba(22, 21, 20, 0.45)'
 
-  [[params.social]]
-    name = 'GitHub'
-    url = 'https://github.com/'
-
-  [[params.social]]
-    name = 'Email'
-    url = 'mailto:hello@example.com'
-
   [params.code]
-    # Built-in Chroma styles: github, github-dark, gruvbox-light, gruvbox, catppuccin-latte, catppuccin-mocha,
-    #                        nord, tokyonight-day, tokyonight-night, solarized-light, solarized-dark, onedark
+    # github, github-dark, gruvbox-light, gruvbox, catppuccin-latte, catppuccin-mocha, nord,
+    # tokyonight-day, tokyonight-night, solarized-light, solarized-dark, onedark
     syntaxLight = 'github'
     syntaxDark = 'github-dark'
 
+  # The show* settings can also be set in the front matter of a single post
   [params.posts]
-    perPage = 10 # Posts per page (with infinite scroll)
-    metaMode = 'no-tags' # List meta mode: 'all', 'no-tags', 'priority', 'date-only'
-    showCover = true
-    showToc = true
-    # showRelated = true # Posts that share a tag, below each article
-    # showPostNav = true # Defaults to true for series chapters when unset
+    perPage = 5 # Default 10; more posts load while scrolling
+    metaMode = 'no-tags' # 'all', 'no-tags', 'priority', 'date-only', 'none'
+    # showCover = true
+    # showToc = true
+    # showFloatingToc = true # Beside the text from 1536px
+    # showReadingTime = true
+    # showUpdated = true # The lastmod date, if it differs from the date
+    # showRelated = true # Posts that share a tag; by default not for series chapters
+    # relatedCount = 3
+    # showPostNav = true # Previous and next; by default only for series chapters
+    # showComments = true # Only takes effect with the settings below
+
+  # Comments stored in GitHub Discussions; https://giscus.app shows the values for your repository
+  # [params.comments.giscus]
+  #   repo = 'user/repo'
+  #   repoId = ''
+  #   category = 'Announcements'
+  #   categoryId = ''
+  #   mapping = 'pathname'
 
   [params.footer]
     enable = true
     showPoweredBy = true
-    # copyright = '© 2026 Yappy'
+    # copyright = '© 2026 PaperDesk'

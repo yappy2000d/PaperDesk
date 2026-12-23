@@ -1,0 +1,36 @@
+{{- /*
+Returns the navigation links: the site's "main" menu, or the theme's own sections.
+
+@context {page} . The current page.
+@returns {slice} maps with label, icon, url, active and external
+
+@example: {{ range partial "nav-items.html" . }}
+*/ -}}
+{{- $page := . -}}
+{{- $items := slice -}}
+{{- /* An entry whose page is a draft or missing has no URL. */ -}}
+{{- range where (site.Menus.main | default slice) "URL" "ne" "" -}}
+  {{- $active := eq .URL $page.RelPermalink -}}
+  {{- with .Page -}}
+    {{- /* A section also covers its pages; home would cover everything. */ -}}
+    {{- $active = or $active (and (not .IsHome) ($page.IsDescendant .)) -}}
+  {{- end -}}
+  {{- $items = $items | append (dict
+    "label" .Name
+    "icon" (.Params.icon | default "link")
+    "url" .URL
+    "active" $active
+    "external" (strings.HasPrefix .URL "http")
+  ) -}}
+{{- else -}}
+  {{- $profileURL := partial "profile-url.html" . -}}
+  {{- $items = slice
+    (dict "label" (i18n "home") "icon" "home" "url" site.Home.RelPermalink "active" .IsHome)
+    (dict "label" (i18n "posts") "icon" "file" "url" ("posts/" | relURL) "active" (eq .Section "posts"))
+    (dict "label" (i18n "series") "icon" "book-open" "url" ("series/" | relURL) "active" (eq .Section "series"))
+    (dict "label" (i18n "categories") "icon" "grid" "url" ("categories/" | relURL) "active" (eq .Data.Plural "categories"))
+    (dict "label" (i18n "tags") "icon" "tag" "url" ("tags/" | relURL) "active" (eq .Data.Plural "tags"))
+    (dict "label" (i18n "about") "icon" "user-circle" "url" $profileURL "active" (eq .RelPermalink $profileURL))
+  -}}
+{{- end -}}
+{{- return $items -}}

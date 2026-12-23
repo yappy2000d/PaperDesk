@@ -6,24 +6,29 @@
   {{- $limit = int .Params.summaryLength -}}
 {{- end -}}
 
+{{- $hasMath := partial "has-math.html" . -}}
 {{- $excerpt := "" -}}
 {{- if gt $limit 0 -}}
   {{- $excerpt = .Description -}}
   {{- if not $excerpt -}}
-    {{- $plain := .Plain | htmlUnescape | strings.TrimSpace | replaceRE `\s+` " " -}}
-    {{- $plain = partial "inline-math.html" $plain -}}
+    {{- $plain := partial "plain-text.html" . -}}
     {{- if gt (strings.RuneCount $plain) $limit -}}
       {{- $excerpt = strings.Substr $plain 0 $limit -}}
-      {{- /* Drop a formula that the limit cut in half: an unclosed \( or an odd "$". */ -}}
-      {{- $excerpt = $excerpt | replaceRE `\\\((?:[^\\]|\\[^)])*\\?$` "" -}}
-      {{- $isOdd := eq (mod (strings.Count "$" $excerpt) 2) 1 -}}
-      {{- if and $isOdd (in (strings.Substr $plain $limit) "$") -}}
-        {{- $excerpt = $excerpt | replaceRE `\$[^$]*$` "" -}}
+      {{- if $hasMath -}}
+        {{- /* Drop a formula that the limit cut in half: an unclosed \( or an odd "$". */ -}}
+        {{- $excerpt = $excerpt | replaceRE `\\\((?:[^\\]|\\[^)])*\\?$` "" -}}
+        {{- $isOdd := eq (mod (strings.Count "$" $excerpt) 2) 1 -}}
+        {{- if and $isOdd (in (strings.Substr $plain $limit) "$") -}}
+          {{- $excerpt = $excerpt | replaceRE `\$[^$]*$` "" -}}
+        {{- end -}}
       {{- end -}}
       {{- $excerpt = printf "%s..." (strings.TrimSpace $excerpt) -}}
     {{- else -}}
       {{- $excerpt = $plain -}}
     {{- end -}}
   {{- end -}}
+{{- end -}}
+{{- if and $hasMath $excerpt -}}
+  {{- $excerpt = partial "math-text.html" (dict "text" $excerpt) -}}
 {{- end -}}
 {{- return $excerpt -}}

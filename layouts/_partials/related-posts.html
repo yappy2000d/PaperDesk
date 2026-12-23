@@ -1,5 +1,5 @@
 {{- /*
-Returns up to three posts that share a tag with a page, best match first.
+Returns the posts that share a tag with a page, best match first, up to relatedCount.
 Hugo's own .Related needs site configuration and skips newer posts by default.
 
 @example: {{ with partial "related-posts.html" . }}
@@ -32,7 +32,7 @@ Hugo's own .Related needs site configuration and skips newer posts by default.
 {{- end -}}
 
 {{- $related := slice -}}
-{{- range first 3 (sort $candidates "rank" "desc") -}}
+{{- range first (partial "post-options.html" .).relatedCount (sort $candidates "rank" "desc") -}}
   {{- $related = $related | append .page -}}
 {{- end -}}
 {{- return $related -}}

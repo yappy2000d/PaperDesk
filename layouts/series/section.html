@@ -14,16 +14,17 @@
           {{- $updated := .updated -}}
           {{- with .page }}
             {{- $count := len .RegularPagesRecursive -}}
-            <article class="post-card">
+            {{- $hasMath := partial "has-math.html" . }}
+            <article class="post-card{{ if not $hasMath }} no-math{{ end }}">
               <a class="post-card-link" href="{{ .RelPermalink }}">
                 <div class="post-card-body">
                   <h2 class="post-card-title">{{ .LinkTitle }}</h2>
-                  {{- with .Description | default (.Plain | strings.TrimSpace) }}
-                    <p class="post-card-excerpt">{{ . }}</p>
+                  {{- with .Description | default (partial "plain-text.html" .) }}
+                    <p class="post-card-excerpt">{{ partial "math-text.html" (dict "text" . "enabled" $hasMath) }}</p>
                   {{- end }}
                   <div class="post-card-meta">
                     {{- if not $updated.IsZero }}
-                      <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "2006-01-02" }}</time>
+                      {{ partial "date.html" (dict "date" $updated) }}
                     {{- end }}
                     {{ partial "meta-terms.html" (dict "categories" (.GetTerms "categories") "tags" (.GetTerms "tags")) }}
                   </div>
@@ -50,16 +51,20 @@
       <h1 class="list-title">
         <span>{{ .Title }}</span>
       </h1>
-      {{- with (.Description | default .Content) }}
-        <div class="list-intro">{{ . }}</div>
+      {{- with .Description }}
+        <div class="list-intro">{{ partial "math-text.html" (dict "text" . "enabled" (partial "has-math.html" $)) }}</div>
+      {{- else }}
+        {{- with .Content }}
+          <div class="list-intro">{{ . }}</div>
+        {{- end }}
       {{- end }}
       <div class="article-date-row series-meta-lines">
         <span class="article-reading-time">{{ i18n "post_count" $count }}</span>
         {{- if not .Date.IsZero }}
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ i18n "created" }} {{ .Date.Format "2006-01-02" }}</time>
+          {{ partial "date.html" (dict "date" .Date "label" (i18n "created")) }}
         {{- end }}
         {{- if not $updated.IsZero }}
-          <time datetime="{{ $updated.Format "2006-01-02" }}">{{ i18n "updated" }} {{ $updated.Format "2006-01-02" }}</time>
+          {{ partial "date.html" (dict "date" $updated "label" (i18n "updated")) }}
         {{- end }}
       </div>
       {{- $categories := .GetTerms "categories" }}
@@ -87,7 +92,7 @@
 
       <div class="post-cards">
         {{- range $idx, $ch := $chapters }}
-          <article class="post-card" id="chapter-{{ add $idx 1 }}">
+          <article class="post-card{{ if not (partial "has-math.html" .) }} no-math{{ end }}" id="chapter-{{ add $idx 1 }}">
             <a class="post-card-link" href="{{ .RelPermalink }}">
               <div class="post-card-body">
                 <h2 class="post-card-title">{{ .LinkTitle }}</h2>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}"
+  {{- if in (slice "light" "dark") site.Params.defaultTheme }} data-default-theme="{{ site.Params.defaultTheme }}"{{ end }}>
 <head>
   {{ partial "head.html" . }}
 </head>
@@ -14,9 +15,11 @@
         {{ partial "icon.html" (dict "name" "moon" "class" "icon-moon") }}
       </button>
 
-      <main class="main-content">
+      <main class="main-content{{ if not (partial "has-math.html" .) }} no-math{{ end }}">
         {{ block "main" . }}{{ end }}
       </main>
+
+      <div class="toast-notice" id="toast-notice" data-copied-latex="{{ i18n "copied_latex" }}" data-copied-link="{{ i18n "copied_link" }}" role="status" aria-live="polite" hidden></div>
 
       {{ partial "footer.html" . }}
       {{ partial "drawer.html" . }}
@@ -24,6 +27,8 @@
     </div>
   </div>
 
-  {{ partial "search.html" . }}
+  {{- if ne site.Params.search false }}
+    {{ partial "search.html" . }}
+  {{- end }}
 </body>
 </html>

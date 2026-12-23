@@ -12,9 +12,10 @@ const toggleTheme = () => {
   localStorage.setItem(STORAGE_KEY, next);
 };
 
-// Only a manual toggle is stored, so the site keeps following the OS until then.
+// Only a manual toggle is stored, so the site keeps following the OS until then,
+// unless its owner chose a default theme.
 const followSystemTheme = (event) => {
-  if (localStorage.getItem(STORAGE_KEY)) return;
+  if (localStorage.getItem(STORAGE_KEY) || document.documentElement.dataset.defaultTheme) return;
   setTheme(event.matches ? 'dark' : 'light');
 };
 

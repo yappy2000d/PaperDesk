@@ -1,0 +1,22 @@
+{{- /*
+Returns the HTML of a formula. The comments around it keep its source, so that
+plain-text.html can turn it back into text.
+
+@context {string} tex The formula, without delimiters.
+@context {bool} [display] Whether it stands on its own line.
+@context {map} [macros] Commands defined earlier on the page.
+
+@example: {{ partial "math.html" (dict "tex" .Inner "display" true) }}
+*/ -}}
+{{- $leftMark := `^\s*% ?left\b[^\n]*` -}}
+{{- $html := transform.ToMath .tex (dict
+  "displayMode" (.display | default false)
+  "output" "htmlAndMathml"
+  "throwOnError" false
+  "strict" "ignore"
+  "macros" (.macros | default dict)
+) | string -}}
+{{- if findRE $leftMark .tex 1 -}}
+  {{- $html = replace $html `class="katex-display"` `class="katex-display is-left"` 1 -}}
+{{- end -}}
+{{- return printf "<!--math %s-->%s<!--/math-->" (.tex | replaceRE $leftMark "" | htmlEscape) $html -}}

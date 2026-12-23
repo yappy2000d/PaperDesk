@@ -10,7 +10,6 @@ Renders the date and terms of a post.
 {{- $mode := .mode | default "no-tags" -}}
 
 {{- if ne $mode "none" -}}
-  {{- $date := .page.Date.Format "2006-01-02" -}}
   {{- $categories := .page.GetTerms "categories" | default slice -}}
   {{- $tags := .page.GetTerms "tags" | default slice -}}
 
@@ -29,7 +28,7 @@ Renders the date and terms of a post.
   {{- end -}}
 
   <div class="post-card-meta">
-    <time datetime="{{ $date }}">{{ $date }}</time>
+    {{ partial "date.html" (dict "date" .page.Date) }}
     {{- partial "ai-mark.html" .page -}}
     {{- partial "meta-terms.html" (dict "categories" $categories "tags" $tags) -}}
   </div>

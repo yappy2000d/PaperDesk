@@ -6,35 +6,9 @@
 }
 
 .article-toc-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding: 11px 16px;
   border-radius: inherit;
   font-size: 0.9rem;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-}
-
-.article-toc-summary::-webkit-details-marker {
-  display: none;
-}
-
-.article-toc-summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin: -4px 3px 0 0;
-  border: solid var(--ink-muted);
-  border-width: 0 1.8px 1.8px 0;
-  transform: rotate(45deg);
-  transition: transform 0.2s var(--ease-out);
-}
-
-.article-toc[open] > .article-toc-summary::after {
-  transform: translateY(3px) rotate(-135deg);
 }
 
 .article-toc-body {

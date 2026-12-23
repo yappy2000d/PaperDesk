@@ -1,0 +1,17 @@
+{{- /*
+Returns the text of a page on a single line, with formulas as TeX between dollar signs, or
+between \( and \) if they contain a dollar sign themselves.
+Unlike .Plain it leaves out line numbers and the several copies KaTeX makes of a formula.
+
+@example: {{ $text := partial "plain-text.html" . }}
+*/ -}}
+{{- $text := .Content
+  | replaceRE `(?s)<!--math ([^$]*?)-->.*?<!--/math-->` "$$${1}$$"
+  | replaceRE `(?s)<!--math (.*?)-->.*?<!--/math-->` `\(${1}\)`
+  | replaceRE `<span class="lnt?"[^>]*>[^<]*</span>` ""
+  | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace
+-}}
+{{- if partial "has-math.html" . -}}
+  {{- $text = partial "inline-math.html" $text -}}
+{{- end -}}
+{{- return $text -}}

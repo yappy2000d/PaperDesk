@@ -1,0 +1,9 @@
+{{- /*
+Renders a date in the site's format.
+
+@context {time.Time} date The date.
+@context {string} [label] Text before the date.
+
+@example: {{ partial "date.html" (dict "date" .Date) }}
+*/ -}}
+<time datetime="{{ .date.Format "2006-01-02" }}">{{ with .label }}{{ . }} {{ end }}{{ partial "format-date.html" .date }}</time>

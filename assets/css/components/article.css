@@ -138,6 +138,19 @@
   padding-top: 4px;
 }
 
+.article-comments {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.article-comments-title {
+  margin: 0 0 16px;
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
 /* Previous / next */
 .article-nav {
   display: grid;

@@ -1,0 +1,35 @@
+/* Foldable blocks: TOC, details and alerts share one summary line with a chevron */
+.article-prose summary,
+.article-toc > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.article-prose summary::-webkit-details-marker,
+.article-toc > summary::-webkit-details-marker {
+  display: none;
+}
+
+.article-prose summary::after,
+.article-toc > summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin: -4px 3px 0 auto;
+  border: solid currentColor;
+  border-width: 0 1.8px 1.8px 0;
+  opacity: 0.7;
+  transform: rotate(45deg);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.article-prose [open] > summary::after,
+.article-toc[open] > summary::after {
+  transform: translateY(3px) rotate(-135deg);
+}

@@ -1,6 +1,6 @@
 {{- $hasMermaid := .Store.Get "hasMermaid" -}}
 {{- $hasFlowchart := .Store.Get "hasFlowchart" -}}
-{{- $hasImages := or (in .RawContent "![") (in .RawContent "<img") -}}
+{{- $hasImages := in .Content "<img" -}}
 
 {{- if or $hasMermaid $hasFlowchart $hasImages }}
   <script defer src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom/dist/panzoom.min.js" crossorigin="anonymous"></script>

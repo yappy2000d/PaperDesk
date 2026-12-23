@@ -9,10 +9,12 @@
   <div class="drawer-top-bar" data-drawer-drag-zone>
     <div class="drawer-handle" aria-hidden="true"></div>
     <div class="drawer-header">
-      <button class="drawer-search" type="button" data-search-open>
-        {{ partial "icon.html" (dict "name" "search") }}
-        {{ i18n "search" }}
-      </button>
+      {{- if ne site.Params.search false }}
+        <button class="drawer-search" type="button" data-search-open>
+          {{ partial "icon.html" (dict "name" "search") }}
+          {{ i18n "search" }}
+        </button>
+      {{- end }}
       <button class="drawer-close" type="button" aria-label="{{ i18n "drawer_close" }}" data-drawer-close>
         {{- partial "icon.html" (dict "name" "close") -}}
       </button>
@@ -56,15 +58,18 @@
     </div>
   </div>
 
-  <div class="drawer-pages-pinned">
-    <div class="drawer-group">
-      <h3 class="drawer-group-title">{{ i18n "pages" }}</h3>
-      <ul class="drawer-list">
-        <li><a href="{{ "posts/" | relURL }}">{{ i18n "posts" }}</a></li>
-        <li><a href="{{ "series/" | relURL }}">{{ i18n "series" }}</a></li>
-        <li><a href="{{ "categories/" | relURL }}">{{ i18n "categories" }}</a></li>
-        <li><a href="{{ "tags/" | relURL }}">{{ i18n "tags" }}</a></li>
-      </ul>
+  {{- /* Home and the profile page have their own buttons in the bottom bar. */}}
+  {{- $inBottomBar := slice site.Home.RelPermalink (partial "profile-url.html" .) }}
+  {{- with where (partial "nav-items.html" .) "url" "not in" $inBottomBar }}
+    <div class="drawer-pages-pinned">
+      <div class="drawer-group">
+        <h3 class="drawer-group-title">{{ i18n "pages" }}</h3>
+        <ul class="drawer-list">
+          {{- range . }}
+            <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
     </div>
-  </div>
+  {{- end }}
 </aside>

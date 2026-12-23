@@ -1,4 +1,4 @@
-<article class="post-card">
+<article class="post-card{{ if not (partial "has-math.html" .) }} no-math{{ end }}">
   <a class="post-card-link" href="{{ .RelPermalink }}">
     {{- with partial "resolve-cover.html" . }}
       <div class="post-card-cover">

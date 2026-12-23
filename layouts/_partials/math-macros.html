@@ -1,0 +1,15 @@
+{{- /*
+Collects the \gdef commands of a formula and returns all those of its page so far. Each
+formula is rendered on its own, so KaTeX would not know them otherwise.
+
+@context {passthrough} . The context of the passthrough render hook.
+
+@example: {{ $macros := partial "math-macros.html" . }}
+*/ -}}
+{{- $page := .Page -}}
+{{- $definition := `\\gdef\s*(\\[a-zA-Z]+)\s*(?:#\d\s*)*\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}` -}}
+{{- range findRESubmatch $definition .Inner -}}
+  {{- $page.Store.SetInMap "mathMacros" (index . 1) (index . 2) -}}
+{{- end -}}
+{{- $macros := $page.Store.Get "mathMacros" | default dict -}}
+{{- return $macros -}}

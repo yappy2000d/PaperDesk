@@ -49,11 +49,21 @@ next = "下一篇"
 ai_assisted = "使用 AI 協助"
 copy_code = "複製程式碼"
 copied_latex = "已複製 LaTeX"
+heading_link = "這一節的連結"
+copied_link = "已複製連結"
+comments = "留言"
 enlarge = "放大檢視"
 lightbox = "放大檢視"
 zoom_reset = "重設縮放"
 lightbox_close = "關閉放大檢視"
 related = "相關文章"
+
+# Alerts
+alert_note = "說明"
+alert_tip = "提示"
+alert_important = "重要"
+alert_warning = "警告"
+alert_caution = "小心"
 
 # Search
 search = "搜尋"

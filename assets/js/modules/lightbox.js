@@ -1,13 +1,17 @@
 import { lockScroll, unlockScroll } from './scroll-lock.js';
 
 const PANZOOM_OPTIONS = { maxScale: 4, minScale: 0.5, step: 0.3 };
-const IMAGE_VIEWPORT_RATIO = 0.92;
+const VIEWPORT_WIDTH_RATIO = 0.92;
+// Leaves room for the toolbar
+const VIEWPORT_HEIGHT_RATIO = 0.84;
 const FALLBACK_IMAGE_WIDTH = 800;
 const MIN_DIAGRAM_WIDTH = 300;
 
-const setNaturalWidth = (el, width) => {
+// Tall content is narrowed, so that all of it is visible at first.
+const setInitialWidth = (el, width, aspectRatio) => {
+  const fittingWidth = aspectRatio ? window.innerHeight * VIEWPORT_HEIGHT_RATIO * aspectRatio : Infinity;
   el.style.maxWidth = 'none';
-  el.style.width = `${width}px`;
+  el.style.width = `${Math.min(width, fittingWidth)}px`;
   el.style.height = 'auto';
 };
 
@@ -15,16 +19,18 @@ const cloneImage = (source) => {
   const image = document.createElement('img');
   image.src = source.currentSrc || source.src;
   image.alt = source.alt;
-  setNaturalWidth(image, Math.min(
-    window.innerWidth * IMAGE_VIEWPORT_RATIO,
-    source.naturalWidth || FALLBACK_IMAGE_WIDTH
-  ));
+  setInitialWidth(
+    image,
+    Math.min(window.innerWidth * VIEWPORT_WIDTH_RATIO, source.naturalWidth || FALLBACK_IMAGE_WIDTH),
+    source.naturalWidth / source.naturalHeight
+  );
   return image;
 };
 
 const cloneDiagram = (source) => {
   const diagram = source.cloneNode(true);
-  setNaturalWidth(diagram, Math.max(source.getBoundingClientRect().width, MIN_DIAGRAM_WIDTH));
+  const { width, height } = source.getBoundingClientRect();
+  setInitialWidth(diagram, Math.max(width, MIN_DIAGRAM_WIDTH), width / height);
   return diagram;
 };
 
@@ -90,7 +96,12 @@ export const initLightbox = () => {
   const isBackdrop = (target) => target === stage || target.classList.contains('lightbox-toolbar');
 
   const open = (content) => {
-    stage.replaceChildren(content);
+    // Panzoom takes its element to start at the corner of the stage. A frame filling the stage does,
+    // while the centered content would drift away from the pointer when zooming.
+    const frame = document.createElement('div');
+    frame.className = 'lightbox-frame';
+    frame.append(content);
+    stage.replaceChildren(frame);
     showZoom(1);
 
     lightbox.hidden = false;
@@ -106,8 +117,8 @@ export const initLightbox = () => {
     historyPushed = true;
 
     if (typeof Panzoom !== 'function') return;
-    panzoom = Panzoom(content, PANZOOM_OPTIONS);
-    content.addEventListener('panzoomzoom', (event) => showZoom(event.detail.scale));
+    panzoom = Panzoom(frame, PANZOOM_OPTIONS);
+    frame.addEventListener('panzoomzoom', (event) => showZoom(event.detail.scale));
   };
 
   const close = ({ fromPopState = false } = {}) => {

@@ -140,6 +140,56 @@
   margin: 0;
 }
 
+/* Pasted embeds come with a fixed width */
+.article-prose iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+/* Hugo's video shortcodes wrap the player in a plain div */
+.article-prose > div:has(> iframe) {
+  margin: 1.4em 0;
+}
+
+/* Hugo's details shortcode */
+.article-prose details {
+  margin: 1.4em 0;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Not flex, which would turn every piece of a summary with Markdown into a column */
+.article-prose summary:not(.alert-title) {
+  display: block;
+  position: relative;
+  padding-right: 24px;
+}
+
+.article-prose summary:not(.alert-title)::after {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  margin: -6px 0 0;
+}
+
+.article-prose details[open] > summary {
+  margin-bottom: 10px;
+}
+
+.article-prose details > :last-child {
+  margin-bottom: 0;
+}
+
+.article-prose dt {
+  font-weight: 600;
+}
+
+.article-prose dd {
+  margin: 0 0 0.8em 1.4em;
+}
+
 .article-prose hr {
   margin: 2.4em 0;
   border: 0;
@@ -180,7 +230,9 @@
 /* Indented code blocks, which skip the code fence template */
 .article-prose > pre,
 .article-prose li > pre,
-.article-prose blockquote > pre {
+.article-prose blockquote > pre,
+.article-prose details > pre,
+.article-prose .alert > pre {
   margin: 1.4em 0;
   padding: 14px;
   overflow-x: auto;

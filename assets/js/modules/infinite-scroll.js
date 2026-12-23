@@ -1,4 +1,4 @@
-import { renderMath } from './math.js';
+import { prepareMathStyles, renderMath } from './math.js';
 
 const LIST_SELECTOR = '[data-infinite-list]';
 const SENTINEL_SELECTOR = '[data-infinite-sentinel]';
@@ -42,6 +42,7 @@ export const initInfiniteScroll = () => {
     try {
       const page = await fetchDocument(nextUrl);
       // Copied first: appending a card removes it from the live children collection.
+      await prepareMathStyles(page);
       const cards = [...(page.querySelector(LIST_SELECTOR)?.children ?? [])];
       appendCards(cards);
       restoreFocus(cards[0]?.querySelector('a'));

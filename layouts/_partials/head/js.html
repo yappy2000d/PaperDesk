@@ -1,5 +1,6 @@
 {{- with resources.Get "js/main.js" }}
   {{- $opts := dict
+    "params" (dict "katexURL" (partial "katex-url.html" .))
     "minify" (cond hugo.IsDevelopment false true)
     "sourceMap" (cond hugo.IsDevelopment "linked" "none")
   }}

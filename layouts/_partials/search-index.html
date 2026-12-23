@@ -4,20 +4,22 @@ Returns the search index of the current language as a JSON resource.
 @example: {{ $index := partialCached "search-index.html" . site.Language.Lang }}
 */ -}}
 {{- $entries := slice -}}
-{{- /* Line numbers in code blocks are not content. */ -}}
-{{- $lineNumber := `<span class="lnt?"[^>]*>[^<]*</span>` -}}
 {{- range site.RegularPages.ByDate.Reverse -}}
   {{- $terms := slice -}}
   {{- range .GetTerms "categories" }}{{ $terms = $terms | append (partial "term-name.html" .) }}{{ end -}}
   {{- range .GetTerms "tags" }}{{ $terms = $terms | append (printf "#%s" (partial "term-name.html" .)) }}{{ end -}}
+  {{- $hasMath := partial "has-math.html" . -}}
+  {{- $description := .Description -}}
+  {{- if $hasMath }}{{ $description = partial "inline-math.html" $description }}{{ end -}}
   {{- $entries = $entries | append (dict
     "title" .LinkTitle
     "url" .RelPermalink
-    "date" (cond .Date.IsZero "" (.Date.Format "2006-01-02"))
+    "date" (cond .Date.IsZero "" (partial "format-date.html" .Date))
     "series" (cond (partial "is-chapter.html" .) .CurrentSection.LinkTitle "")
     "terms" $terms
-    "description" (partial "inline-math.html" .Description)
-    "content" (partial "inline-math.html" (.Content | replaceRE $lineNumber "" | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace))
+    "math" $hasMath
+    "description" $description
+    "content" (partial "plain-text.html" .)
   ) -}}
 {{- end -}}
 {{- $index := resources.FromString (printf "search/%s.json" site.Language.Lang) ($entries | jsonify) | fingerprint -}}
