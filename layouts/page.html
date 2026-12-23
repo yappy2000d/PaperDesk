@@ -57,8 +57,7 @@
       </details>
       {{- if $options.showFloatingToc }}
         <aside class="floating-toc" aria-label="{{ i18n "toc" }}" data-floating-toc>
-          <div class="floating-toc-inner article-toc-body">
-            <p class="floating-toc-title">{{ i18n "toc" }}</p>
+          <div class="floating-toc-inner">
             {{ replace $toc ` id="TableOfContents"` "" | safeHTML }}
           </div>
         </aside>

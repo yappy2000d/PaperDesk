@@ -8,16 +8,23 @@ export const initFloatingToc = () => {
   if (!toc) return;
 
   const scroller = toc.firstElementChild;
+  const list = toc.querySelector('nav');
   const sections = [...toc.querySelectorAll('a[href^="#"]')]
     .map((link) => ({ link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
     .filter(({ heading }) => heading);
   let current = null;
   let isScheduled = false;
 
+  // The line beside the list shows the marker; see floating-toc.css.
+  const moveMarker = (link) => {
+    list.style.setProperty('--marker-top', `${link ? link.offsetTop : 0}px`);
+    list.style.setProperty('--marker-height', `${link ? link.offsetHeight : 0}px`);
+  };
+
   const update = () => {
     isScheduled = false;
     // Hidden on narrower screens
-    if (!toc.offsetParent) return;
+    if (getComputedStyle(toc).display === 'none') return;
 
     const isAtEnd = window.scrollY > 0
       && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -29,6 +36,7 @@ export const initFloatingToc = () => {
     current?.link.classList.remove(CURRENT_CLASS);
     current?.link.removeAttribute('aria-current');
     current = next;
+    moveMarker(current?.link);
     if (!current) {
       scroller.scrollTop = 0;
       return;

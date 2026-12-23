@@ -1,0 +1,86 @@
+/* Beside the text, but only where the margin has room for it without moving the column.
+   Laptops and tablets keep the collapsible one. */
+.floating-toc {
+  display: none;
+}
+
+@media (min-width: 1536px) {
+  .article-page {
+    position: relative;
+  }
+
+  .article-toc.is-inline {
+    display: none;
+  }
+
+  .floating-toc {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 40px);
+  }
+
+  /* Without a left value, a fixed element keeps the horizontal place it has in the column */
+  .floating-toc-inner {
+    position: fixed;
+    /* Golden ratio: 38.2% of the free space above, the rest below. The exact middle looks too low. */
+    top: 38.2%;
+    width: 11.5rem;
+    max-height: calc(100dvh - 2 * var(--page-top));
+    transform: translateY(-38.2%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  /* A thin line, on which a marker glides to the section being read */
+  .floating-toc nav {
+    position: relative;
+    box-shadow: inset 1px 0 var(--border);
+  }
+
+  .floating-toc nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: var(--marker-height, 0px);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transform: translateY(var(--marker-top, 0px));
+    transition: transform 0.25s var(--ease-out), height 0.25s var(--ease-out);
+  }
+
+  .floating-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .floating-toc a {
+    display: block;
+    padding: 5px 0 5px 16px;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+  }
+
+  .floating-toc ul ul a {
+    padding-left: 30px;
+  }
+
+  .floating-toc ul ul ul a {
+    padding-left: 44px;
+  }
+
+  .floating-toc a:hover,
+  .floating-toc a.is-current {
+    color: var(--ink);
+  }
+
+  .floating-toc a:focus-visible {
+    outline-offset: -2px;
+  }
+}

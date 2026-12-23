@@ -18,6 +18,7 @@
 @import "./components/article.css";
 @import "./components/summary.css";
 @import "./components/toc.css";
+@import "./components/floating-toc.css";
 @import "./components/prose.css";
 @import "./components/heading-link.css";
 @import "./components/alert.css";
