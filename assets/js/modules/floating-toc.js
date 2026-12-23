@@ -1,5 +1,6 @@
 // A heading counts as current once it has scrolled up to this distance from the top.
 const CURRENT_OFFSET_PX = 120;
+const FADE_PX = 36;
 const CURRENT_CLASS = 'is-current';
 
 // Marks the section being read in the table of contents beside the article.
@@ -21,10 +22,18 @@ export const initFloatingToc = () => {
     list.style.setProperty('--marker-height', `${link ? link.offsetHeight : 0}px`);
   };
 
+  // Fades the ends of a long list where there is more to see.
+  const updateFade = () => {
+    const hiddenBelow = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+    scroller.style.setProperty('--fade-top', `${Math.min(scroller.scrollTop, FADE_PX)}px`);
+    scroller.style.setProperty('--fade-bottom', `${Math.min(hiddenBelow, FADE_PX)}px`);
+  };
+
   const update = () => {
     isScheduled = false;
     // Hidden on narrower screens
     if (getComputedStyle(toc).display === 'none') return;
+    updateFade();
 
     const isAtEnd = window.scrollY > 0
       && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -56,4 +65,5 @@ export const initFloatingToc = () => {
   update();
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
+  scroller.addEventListener('scroll', updateFade, { passive: true });
 };

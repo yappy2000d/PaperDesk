@@ -31,6 +31,8 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
+    /* Fades a cut-off end of a long list */
+    mask-image: linear-gradient(transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
     font-size: 0.8rem;
     line-height: 1.45;
   }
