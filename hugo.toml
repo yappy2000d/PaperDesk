@@ -21,4 +21,12 @@ title = 'My New Hugo Project'
 [module]
   [module.hugoVersion]
     extended = false
-    min = '0.146.0'
+    min = '0.158.0'
+
+# Sites opt in with: [outputs] home = ['html', 'rss', 'llms']
+[outputFormats]
+  [outputFormats.llms]
+    baseName = 'llms'
+    mediaType = 'text/plain'
+    isPlainText = true
+    notAlternative = true

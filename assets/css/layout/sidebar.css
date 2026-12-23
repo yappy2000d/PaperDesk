@@ -1,0 +1,181 @@
+.desktop-sidebar,
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Collapsed to an icon rail by default. Every expanded state only changes the
+   width, how much of it overlays the page (margin-right) and the label opacity. */
+@media (min-width: 768px) {
+  .desktop-sidebar {
+    --sidebar-overlap: calc(var(--sidebar-rail) - var(--sidebar-width));
+    --sidebar-label-opacity: 0;
+
+    view-transition-name: desktop-sidebar;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    z-index: 45;
+    width: var(--sidebar-rail);
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 10px;
+    overflow: hidden;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+    transition: width 0.22s var(--ease-out), margin-right 0.22s var(--ease-out), box-shadow 0.22s ease, background-color 0.2s ease;
+  }
+
+  /* Expanded over the page: mouse hover on the rail, or a tap on touch screens */
+  @media (hover: hover) and (pointer: fine) {
+    .desktop-sidebar:hover:where(:not(.is-just-unpinned)) {
+      --sidebar-label-opacity: 1;
+      width: var(--sidebar-width);
+      margin-right: var(--sidebar-overlap);
+      box-shadow: var(--shadow-sidebar);
+    }
+  }
+
+  .desktop-sidebar.is-touch-expanded {
+    --sidebar-label-opacity: 1;
+    width: var(--sidebar-width);
+    margin-right: var(--sidebar-overlap);
+    box-shadow: var(--shadow-sidebar);
+  }
+
+  /* Pinned: takes its own space beside the page */
+  html.is-sidebar-pinned .desktop-sidebar {
+    --sidebar-label-opacity: 1;
+    width: var(--sidebar-width);
+    margin-right: 0;
+    box-shadow: none;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .desktop-sidebar.is-touch-expanded + .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Nothing overlays the page while pinned, so there is nothing to dim. */
+  html.is-sidebar-pinned .desktop-sidebar + .sidebar-backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 4px 3px 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .sidebar-brand-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.98rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .sidebar-brand-name,
+  .sidebar-label {
+    opacity: var(--sidebar-label-opacity);
+    transition: opacity 0.16s ease;
+  }
+
+  .sidebar-nav,
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* On short screens the links scroll, so the footer buttons stay reachable. */
+  .sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+
+  .sidebar-brand,
+  .sidebar-footer {
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 11px;
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  /* The sidebar clips its overflow, so keep the focus ring inside. */
+  .sidebar-brand:focus-visible,
+  .sidebar-link:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .sidebar-link svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  .sidebar-link:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  .sidebar-link.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .sidebar-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+
+/* Wide screens start pinned until the reader unpins */
+@media (min-width: 1280px) {
+  html:not(.is-sidebar-unpinned) .desktop-sidebar {
+    --sidebar-label-opacity: 1;
+    width: var(--sidebar-width);
+    margin-right: 0;
+    box-shadow: none;
+  }
+  html:not(.is-sidebar-unpinned) .desktop-sidebar + .sidebar-backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

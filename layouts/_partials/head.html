@@ -1,6 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+{{- with partial "meta-description.html" . }}
+<meta name="description" content="{{ . }}">
+{{- end }}
 <script>
   (function () {
     var saved = localStorage.getItem('theme');
@@ -16,5 +19,7 @@
     }
   })();
 </script>
+{{- /* Inline so it applies before the stylesheet loads; otherwise browsers drop some page transitions. */}}
+<style>@view-transition { navigation: auto; }</style>
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}

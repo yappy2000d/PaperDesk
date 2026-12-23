@@ -1,0 +1,190 @@
+.code-block {
+  margin: 1.4em 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 6px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.code-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.code-lang {
+  flex-shrink: 0;
+}
+
+.code-sep {
+  opacity: 0.5;
+}
+
+.code-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.code-copy {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.code-copy:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+.code-copy.is-copied {
+  color: var(--accent);
+}
+
+/* The code block clips its overflow, so keep focus rings inside.
+   Chroma makes every pre focusable. */
+.code-copy:focus-visible,
+.code-body pre.chroma:focus-visible {
+  outline-offset: -2px;
+}
+
+.code-copy svg {
+  width: 15px;
+  height: 15px;
+}
+
+.code-copy .icon-check,
+.code-copy.is-copied .icon-copy {
+  display: none;
+}
+
+.code-copy.is-copied .icon-check {
+  display: block;
+}
+
+/* Chroma output. Token colours come from the selected css/chroma/*.css theme. */
+.code-body .chroma {
+  background-color: transparent;
+}
+
+.code-body pre.chroma {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+/* Browsers give code its own monospace font. If it differs from the pre, the
+   line numbers drift away from their lines. */
+.code-body pre.chroma code {
+  font-family: inherit;
+}
+
+.code-block.is-wrap .code-body pre.chroma,
+.code-block.is-wrap .code-body .chroma .line {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.code-body .chroma .ln,
+.code-body .chroma .lnt {
+  color: var(--ink-muted);
+  user-select: none;
+}
+
+.code-body .chroma .ln {
+  display: inline-block;
+  min-width: 2ch;
+  margin-right: 12px;
+  padding: 0 8px 0 0;
+}
+
+.code-body .chroma .lnt {
+  margin: 0;
+  padding: 0;
+}
+
+.code-body .chroma .lntable {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+}
+
+.code-body .chroma .lntd {
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+}
+
+.code-body .chroma .lntd:first-child {
+  width: 1%;
+  border-right: 1px solid var(--border);
+  text-align: right;
+}
+
+.code-body .chroma .lntd:first-child pre.chroma {
+  padding: 14px 10px;
+  overflow: hidden;
+}
+
+/* Lets the code column shrink so that it scrolls instead of the table */
+.code-body .chroma .lntd:last-child {
+  max-width: 0;
+}
+
+.code-body .chroma .hl {
+  display: block;
+  margin: 0 -14px;
+  padding: 0 14px;
+  background-color: var(--accent-soft);
+}
+
+.code-body .chroma .lntd:first-child .hl {
+  margin: 0 -10px;
+  padding: 0 10px;
+}
+
+/* Mermaid and flowchart.js */
+.diagram-block {
+  margin: 1.4em 0;
+  padding: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.diagram-block svg {
+  max-width: 100%;
+  height: auto;
+}

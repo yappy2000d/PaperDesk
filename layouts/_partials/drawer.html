@@ -1,7 +1,6 @@
-{{- $seriesPage := site.GetPage "/series" -}}
 {{- $series := slice -}}
-{{- if $seriesPage -}}
-  {{- $series = $seriesPage.Sections -}}
+{{- with site.GetPage "/series" -}}
+  {{- $series = .Sections -}}
 {{- end -}}
 {{- $categories := site.Taxonomies.categories -}}
 
@@ -10,7 +9,9 @@
   <div class="drawer-top-bar" data-drawer-drag-zone>
     <div class="drawer-handle" aria-hidden="true"></div>
     <div class="drawer-header">
-      <button class="drawer-close" type="button" aria-label="Close navigation drawer" data-drawer-close>✕</button>
+      <button class="drawer-close" type="button" aria-label="Close navigation drawer" data-drawer-close>
+        {{- partial "icon.html" (dict "name" "close") -}}
+      </button>
     </div>
   </div>
 
@@ -36,11 +37,11 @@
       </h3>
       {{- if $categories }}
         <ul class="drawer-list">
-          {{- range $name, $taxonomy := $categories }}
+          {{- range $categories }}
             <li>
-              <a class="drawer-tax-link" href="{{ $taxonomy.Page.RelPermalink }}">
-                <span>{{ $taxonomy.Page.LinkTitle }}</span>
-                <span class="drawer-count">{{ $taxonomy.Count }}</span>
+              <a class="drawer-tax-link" href="{{ .Page.RelPermalink }}">
+                <span>{{ .Page.LinkTitle }}</span>
+                <span class="drawer-count">{{ .Count }}</span>
               </a>
             </li>
           {{- end }}

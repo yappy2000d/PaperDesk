@@ -1,25 +1,15 @@
 {{- $profileURL := (strings.TrimPrefix "/" (site.Params.profileUrl | default "about/")) | relURL -}}
+{{- $isProfile := eq .RelPermalink $profileURL -}}
 <nav class="mobile-nav" aria-label="Bottom navigation">
-  <a class="mobile-nav-item {{ if .IsHome }}is-active{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="Home" {{ if .IsHome }}aria-current="page"{{ end }}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 10.5L12 3l9 7.5"></path>
-      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
-    </svg>
+  <a class="mobile-nav-item{{ if .IsHome }} is-active{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="Home"{{ if .IsHome }} aria-current="page"{{ end }}>
+    {{ partial "icon.html" (dict "name" "home") }}
   </a>
 
   <button class="mobile-nav-item" type="button" aria-label="Open navigation drawer" aria-expanded="false" aria-controls="nav-drawer" data-drawer-open>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="12 3 3 8 12 13 21 8 12 3"></polygon>
-      <polyline points="3 13 12 18 21 13"></polyline>
-      <polyline points="3 18 12 23 21 18"></polyline>
-    </svg>
+    {{ partial "icon.html" (dict "name" "layers") }}
   </button>
 
-  <a class="mobile-nav-item {{ if eq .RelPermalink $profileURL }}is-active{{ end }}" href="{{ $profileURL }}" aria-label="About" {{ if eq .RelPermalink $profileURL }}aria-current="page"{{ end }}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9.5"></circle>
-      <circle cx="12" cy="9.5" r="3"></circle>
-      <path d="M6.8 18.2c1.2-2.4 3.1-3.5 5.2-3.5s4 1.1 5.2 3.5"></path>
-    </svg>
+  <a class="mobile-nav-item{{ if $isProfile }} is-active{{ end }}" href="{{ $profileURL }}" aria-label="About"{{ if $isProfile }} aria-current="page"{{ end }}>
+    {{ partial "icon.html" (dict "name" "user-circle") }}
   </a>
 </nav>

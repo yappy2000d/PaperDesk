@@ -1,5 +1,5 @@
 {{- $label := "" -}}
-{{- if and (eq .Section "series") (ne .CurrentSection .FirstSection) -}}
+{{- if partial "is-chapter.html" . -}}
   {{- $label = .CurrentSection.LinkTitle -}}
 {{- else -}}
   {{- with .Params.series -}}

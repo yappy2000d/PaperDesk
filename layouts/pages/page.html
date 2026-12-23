@@ -1,62 +1,31 @@
 {{ define "main" }}
-  {{- $content := .Content -}}
   {{- $author := site.Params.author -}}
-  {{- $social := site.Params.social -}}
+  {{- $socialIcons := dict
+    "github" "github"
+    "email" "mail"
+    "mail" "mail"
+    "x" "x"
+    "twitter" "x"
+    "instagram" "instagram"
+    "linkedin" "linkedin"
+  -}}
 
   <header class="about-header">
     <div class="about-top-row">
       <div class="about-avatar">
-        {{- with $author.avatar }}
-          <img src="{{ . | relURL }}" alt="{{ $author.name | default site.Title }}" loading="lazy" decoding="async">
-        {{- else }}
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="32" cy="24" r="11"></circle>
-            <path d="M14 52c3.5-9.5 10.5-14 18-14s14.5 4.5 18 14"></path>
-          </svg>
-        {{- end }}
+        {{ partial "avatar.html" dict }}
       </div>
 
       <div class="about-profile">
         <h1 class="about-name">{{ $author.name | default site.Title }}</h1>
 
-        {{- if $social }}
+        {{- with site.Params.social }}
           <div class="about-social-icons" aria-label="Social links">
-            {{- range $social }}
-              {{- $icon := (.icon | default .name) | lower -}}
+            {{- range . }}
+              {{- $icon := index $socialIcons (.icon | default .name | lower) | default "globe" -}}
               {{- $isExternal := or (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://") -}}
-              <a class="social-icon-link" href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}" {{ if $isExternal }}target="_blank" rel="noopener noreferrer"{{ end }}>
-                {{- if eq $icon "github" -}}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                  </svg>
-                {{- else if or (eq $icon "email") (eq $icon "mail") -}}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="16" rx="0"></rect>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                {{- else if or (eq $icon "x") (eq $icon "twitter") -}}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 4l16 16M20 4L4 20"></path>
-                  </svg>
-                {{- else if eq $icon "instagram" -}}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="4"></rect>
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                {{- else if eq $icon "linkedin" -}}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                {{- else -}}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                  </svg>
-                {{- end -}}
+              <a class="social-icon-link" href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                {{- partial "icon.html" (dict "name" $icon) -}}
               </a>
             {{- end }}
           </div>
@@ -69,7 +38,7 @@
     {{- end }}
   </header>
 
-  {{- with $content }}
+  {{- with .Content }}
     <section class="about-body article-prose" aria-label="About content">
       {{ . }}
     </section>

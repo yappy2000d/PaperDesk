@@ -4,6 +4,10 @@ title = 'Yappy Blog'
 theme = 'theme'
 themesDir = '../..'
 disablePathToLower = true
+enableRobotsTXT = true
+
+[outputs]
+  home = ['html', 'rss', 'llms'] # 'llms' adds /llms.txt
 
 [permalinks]
   [permalinks.page]

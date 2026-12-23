@@ -1,0 +1,6 @@
+{{- /* Without a 404.html, hosts such as Cloudflare Pages answer every unknown URL, including
+/robots.txt, with the home page and status 200. */ -}}
+{{ define "main" }}
+  {{ partial "list-header.html" (dict "title" "Page not found" "intro" "This page does not exist or has moved.") }}
+  <a class="not-found-home" href="{{ site.Home.RelPermalink }}">Back to home</a>
+{{ end }}

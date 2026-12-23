@@ -5,6 +5,7 @@ draft = false
 description = 'A complete Markdown test page covering headings, text formatting, blockquotes, lists, task lists, tables, horizontal rules, and footnotes.'
 categories = ['Testing']
 tags = ['Markdown', 'Typography']
+ai = true
 +++
 
 This post tests standard and extended Markdown typography across mobile and desktop viewports.

@@ -1,0 +1,16 @@
+{{- /*
+Returns the latest modification time across a series and its chapters.
+
+@context {page} page The series section.
+@context {pages} chapters The chapters to consider.
+
+@example: {{ $updated := partial "series-updated.html" (dict "page" . "chapters" .RegularPages) }}
+*/ -}}
+{{- $updated := .page.Lastmod -}}
+{{- if $updated.IsZero }}{{ $updated = .page.Date }}{{ end -}}
+{{- range .chapters -}}
+  {{- $modified := .Lastmod -}}
+  {{- if $modified.IsZero }}{{ $modified = .Date }}{{ end -}}
+  {{- if gt $modified.Unix $updated.Unix }}{{ $updated = $modified }}{{ end -}}
+{{- end -}}
+{{- return $updated -}}

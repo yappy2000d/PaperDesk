@@ -1,0 +1,190 @@
+/* Hero: full-bleed on phones, a panel aligned with the column on larger screens.
+   Layers: colour/image (::before), blur and fog (::after), dot grid, content. */
+.home-hero {
+  --hero-bg: var(--hero-bg-light, var(--surface-subtle));
+  --hero-img: var(--hero-img-light, none);
+  --hero-blur: var(--hero-blur-light, 0px);
+  --hero-fog: var(--hero-fog-light, transparent);
+
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  margin: calc(-1 * var(--page-top)) calc(50% - 50vw) 24px;
+  padding: 56px 20px 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .home-hero {
+  --hero-bg: var(--hero-bg-dark, var(--surface-subtle));
+  --hero-img: var(--hero-img-dark, none);
+  --hero-blur: var(--hero-blur-dark, 0px);
+  --hero-fog: var(--hero-fog-dark, transparent);
+}
+
+.home-hero::before,
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.home-hero::before {
+  background-color: var(--hero-bg);
+  background-image: var(--hero-img);
+  background-size: cover;
+  background-position: center;
+}
+
+.home-hero::after {
+  background: var(--hero-fog);
+  backdrop-filter: blur(var(--hero-blur));
+  -webkit-backdrop-filter: blur(var(--hero-blur));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Dot-grid paper, faded out behind the text. Skipped over a custom image. */
+.home-hero:not(.has-image) .hero-content::before {
+  content: "";
+  position: absolute;
+  inset: -60px -50vw;
+  z-index: -1;
+  background: radial-gradient(circle, var(--border-strong) 1px, transparent 1.4px) center / 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 80% at center, transparent 30%, #000 85%);
+  mask-image: radial-gradient(ellipse 60% 80% at center, transparent 30%, #000 85%);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.hero-bio {
+  margin: 6px 0 0;
+  max-width: 36ch;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* Muted ink is tuned for paper and gets too faint over a photo. */
+.home-hero.has-image .hero-bio {
+  color: var(--ink);
+}
+
+.home-recent {
+  margin-bottom: 20px;
+}
+
+.section-header-link,
+.suggest-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.chevron-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+  transition: transform 0.15s ease;
+}
+
+.section-header-link:hover .chevron-icon {
+  transform: translateX(2px);
+}
+
+.post-list,
+.suggest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-item + .post-item,
+.suggest-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+/* Rows bleed into the card padding so their hover fill has room around the text. */
+.post-link,
+.suggest-item {
+  margin: 0 -10px;
+  padding: 12px 10px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease;
+}
+
+.post-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-link:hover,
+.post-link:active,
+.suggest-item:hover,
+.suggest-item:active {
+  background-color: var(--surface-subtle);
+}
+
+.post-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.post-excerpt {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* Chips sit on the hover fill here, so they need the lighter surface to stay visible. */
+.post-link:hover .meta-chip {
+  background: var(--surface);
+}
+
+.suggest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+}
+
+.suggest-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .home-hero {
+    width: auto;
+    margin: 0 0 24px;
+    padding: 48px 44px 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+}

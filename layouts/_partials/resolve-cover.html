@@ -1,40 +1,50 @@
-{{- $page := . -}}
-{{- $maxWidth := 0 -}}
-{{- if reflect.IsMap . -}}
-  {{- $page = .page -}}
-  {{- $maxWidth = int (.maxWidth | default 0) -}}
-{{- end -}}
+{{- /*
+Resolves a page's cover image, downscaling page resources wider than maxWidth.
 
-{{- $src := "" -}}
+@context {page} page The page.
+@context {int} maxWidth Maximum width in pixels.
+@returns {map} src, alt, position and, for page resources, width and height; empty when there is no cover or showCover is off.
+
+@example: {{ with partial "resolve-cover.html" (dict "page" . "maxWidth" 800) }}
+*/ -}}
+{{- $page := .page -}}
+{{- $maxWidth := .maxWidth -}}
+
+{{- $path := "" -}}
 {{- $alt := $page.LinkTitle -}}
 {{- $position := $page.Params.coverPosition | default "center" -}}
-{{- $raw := $page.Params.cover -}}
-
-{{- if $raw -}}
-  {{- $path := "" -}}
-  {{- if reflect.IsMap $raw -}}
-    {{- $path = $raw.image | default "" -}}
-    {{- with $raw.alt }}{{ $alt = . }}{{ end -}}
-    {{- with $raw.position }}{{ $position = . }}{{ end -}}
-  {{- else -}}
-    {{- $path = printf "%v" $raw -}}
-  {{- end -}}
-
-  {{- if $path -}}
-    {{- with $page.Resources.GetMatch $path -}}
-      {{- $res := . -}}
-      {{- if and (gt $maxWidth 0) (gt $res.Width $maxWidth) (eq $res.ResourceType "image") (ne $res.MediaType.SubType "svg") (ne $res.MediaType.SubType "gif") -}}
-        {{- $res = $res.Resize (printf "%dx webp q85" $maxWidth) -}}
-      {{- end -}}
-      {{- $src = $res.RelPermalink -}}
+{{- if (partial "post-options.html" $page).showCover -}}
+  {{- with $page.Params.cover -}}
+    {{- if reflect.IsMap . -}}
+      {{- $path = .image -}}
+      {{- $alt = .alt | default $alt -}}
+      {{- $position = .position | default $position -}}
     {{- else -}}
-      {{- if or (strings.HasPrefix $path "http://") (strings.HasPrefix $path "https://") -}}
-        {{- $src = $path -}}
-      {{- else -}}
-        {{- $src = (strings.TrimPrefix "/" $path) | relURL -}}
-      {{- end -}}
+      {{- $path = printf "%v" . -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 
-{{- return (dict "src" $src "alt" $alt "position" $position) -}}
+{{- $cover := dict -}}
+{{- with $path -}}
+  {{- $src := "" -}}
+  {{- $width := 0 -}}
+  {{- $height := 0 -}}
+  {{- with $page.Resources.GetMatch . -}}
+    {{- $image := . -}}
+    {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+      {{- if and (ne .MediaType.SubType "gif") (gt .Width $maxWidth) -}}
+        {{- $image = .Resize (printf "%dx webp q85" $maxWidth) -}}
+      {{- end -}}
+      {{- $width = $image.Width -}}
+      {{- $height = $image.Height -}}
+    {{- end -}}
+    {{- $src = $image.RelPermalink -}}
+  {{- else -}}
+    {{- $isExternal := or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") -}}
+    {{- $src = cond $isExternal . ((strings.TrimPrefix "/" .) | relURL) -}}
+  {{- end -}}
+  {{- $cover = dict "src" $src "alt" $alt "position" $position "width" $width "height" $height -}}
+{{- end -}}
+
+{{- return $cover -}}

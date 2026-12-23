@@ -1,0 +1,128 @@
+/* Categories */
+.taxonomy-list {
+  list-style: none;
+  margin: -8px 0;
+  padding: 0;
+}
+
+.taxonomy-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.taxonomy-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -10px;
+  padding: 12px 10px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease;
+}
+
+.taxonomy-item:hover,
+.taxonomy-item:active {
+  background-color: var(--surface-subtle);
+}
+
+.taxonomy-name {
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.taxonomy-right {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-muted);
+}
+
+.taxonomy-count {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tags: filter field and an A-Z index */
+.tag-filter-wrap {
+  margin-bottom: 12px;
+}
+
+.tag-filter-input {
+  width: 100%;
+  padding: 10px 14px;
+  font: inherit;
+  /* Below 16px iOS zooms the page when the field gets focus */
+  font-size: max(16px, 0.94rem);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tag-filter-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tag-filter-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.tag-group {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  padding: 14px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Not "+": the filter hides groups, and the first visible one needs no divider. */
+.tag-group:not([hidden]) ~ .tag-group {
+  border-top: 1px solid var(--border);
+}
+
+.tag-group-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 0.88rem;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.tag-pill:hover,
+.tag-pill:active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.tag-pill-count {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}

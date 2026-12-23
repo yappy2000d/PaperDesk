@@ -1,0 +1,21 @@
+.katex-display {
+  padding: 4px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex-display.is-left,
+.katex-display.is-left > .katex {
+  text-align: left;
+}
+
+/* Click to copy the TeX source */
+.article-prose .katex {
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.article-prose .katex.is-copied {
+  background-color: var(--accent-soft);
+}

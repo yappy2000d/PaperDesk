@@ -1,0 +1,14 @@
+{{- /*
+Renders category chips followed by tag labels.
+
+@context {pages} [categories] Category term pages.
+@context {pages} [tags] Tag term pages.
+
+@example: {{ partial "meta-terms.html" (dict "categories" (.GetTerms "categories")) }}
+*/ -}}
+{{- range .categories -}}
+  <span class="meta-chip">{{ .Data.Term }}</span>
+{{- end -}}
+{{- range .tags -}}
+  <span class="meta-tag">#{{ .Data.Term }}</span>
+{{- end -}}

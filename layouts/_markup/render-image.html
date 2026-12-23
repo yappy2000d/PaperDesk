@@ -1,6 +1,21 @@
 {{- $dest := .Destination -}}
+{{- $size := "" -}}
 {{- with .Page.Resources.GetMatch $dest -}}
   {{- $dest = .RelPermalink -}}
+  {{- if in (slice "jpeg" "png" "gif" "webp") .MediaType.SubType -}}
+    {{- /* Reserves the space, so text does not jump when the image loads. */ -}}
+    {{- $image := . -}}
+    {{- $width := .Width -}}
+    {{- $height := .Height -}}
+    {{- with .Meta -}}
+      {{- if ge .Orientation 5 -}}
+        {{- /* EXIF orientations 5 to 8 are displayed with the sides swapped. */ -}}
+        {{- $width = $image.Height -}}
+        {{- $height = $image.Width -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $size = printf ` width="%d" height="%d"` $width $height -}}
+  {{- end -}}
 {{- else -}}
   {{- if and (not (strings.HasPrefix $dest "http://")) (not (strings.HasPrefix $dest "https://")) (not (strings.HasPrefix $dest "/")) -}}
     {{- $dest = $dest | relURL -}}
@@ -9,9 +24,9 @@
 
 {{- if .Title -}}
   <figure class="article-figure">
-    <img src="{{ $dest }}" alt="{{ .Text }}" loading="lazy">
+    <img src="{{ $dest }}" alt="{{ .Text }}"{{ $size | safeHTMLAttr }} loading="lazy">
     <figcaption class="article-figcaption">{{ .Title }}</figcaption>
   </figure>
 {{- else -}}
-  <img src="{{ $dest }}" alt="{{ .Text }}" loading="lazy">
+  <img src="{{ $dest }}" alt="{{ .Text }}"{{ $size | safeHTMLAttr }} loading="lazy">
 {{- end -}}

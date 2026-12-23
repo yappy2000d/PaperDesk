@@ -1,45 +1,4 @@
 {{ define "main" }}
-  {{- $postsCfg := site.Params.posts -}}
-  {{- $perPage := 10 -}}
-  {{- if and $postsCfg (isset $postsCfg "perpage") -}}
-    {{- $perPage = int $postsCfg.perPage -}}
-  {{- end -}}
-
-  {{- $showCover := true -}}
-  {{- if and $postsCfg (isset $postsCfg "showcover") }}{{ $showCover = $postsCfg.showCover }}{{ end -}}
-  {{- $metaMode := $postsCfg.metaMode | default "no-tags" -}}
-
-  {{- $pages := .Pages.ByDate.Reverse -}}
-  {{- $paginator := .Paginate $pages $perPage -}}
-
-  <header class="list-header">
-    <h1 class="list-title">
-      <span>{{ .Title }}</span>
-      <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </h1>
-    <p class="list-count">{{ len $pages }} {{ if eq (len $pages) 1 }}post{{ else }}posts{{ end }}</p>
-  </header>
-
-  {{- if $paginator.Pages }}
-    <div class="post-cards infinite-list" data-infinite-list>
-      {{- range $paginator.Pages }}
-        {{- $cardShowCover := $showCover -}}
-        {{- if isset .Params "showcover" }}{{ $cardShowCover = .Params.showCover }}{{ end -}}
-        {{ partial "post-card.html" (dict "page" . "showCover" $cardShowCover "metaMode" $metaMode) }}
-      {{- end }}
-    </div>
-
-    {{- if $paginator.HasNext }}
-      <div class="infinite-sentinel" data-infinite-sentinel data-next-url="{{ $paginator.Next.URL }}">
-        <span class="infinite-status" data-infinite-status>Loading...</span>
-        <noscript>
-          <a class="load-more-link" href="{{ $paginator.Next.URL }}">Load more</a>
-        </noscript>
-      </div>
-    {{- end }}
-  {{- else }}
-    <p class="empty-hint">No posts yet</p>
-  {{- end }}
+  {{ partial "list-header.html" (dict "title" .Title "count" (len .Pages)) }}
+  {{ partial "paginated-posts.html" (dict "page" . "pages" .Pages.ByDate.Reverse) }}
 {{ end }}

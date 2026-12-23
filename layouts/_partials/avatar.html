@@ -1,0 +1,28 @@
+{{- /*
+The author's image, or a placeholder icon when none is configured. An image found in
+assets/ is converted to a small WebP; one in static/ is served as it is.
+
+@context {bool} [lazy] Lazy-load the image; leave unset when it is visible on load.
+
+@example: {{ partial "avatar.html" (dict "lazy" true) }}
+*/ -}}
+{{- $lazy := .lazy -}}
+{{- $author := site.Params.author -}}
+{{- /* Twice the largest displayed size, for high-density screens. */ -}}
+{{- $size := 192 -}}
+{{- with $author.avatar -}}
+  {{- $path := strings.TrimPrefix "/" . -}}
+  {{- $src := $path | relURL -}}
+  {{- /* On Windows, resources.Get fails on a URL or a query string. */ -}}
+  {{- $isFile := not (findRE `[:?]` $path) -}}
+  {{- with and $isFile (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+      {{- $size = math.Min $size .Width .Height | int -}}
+      {{- $src = ((. | images.Filter images.AutoOrient).Fill (printf "%dx%d webp q85" $size $size)).RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  <img src="{{ $src }}" alt="{{ $author.name | default site.Title }}" width="{{ $size }}" height="{{ $size }}"{{ if $lazy }} loading="lazy"{{ end }} decoding="async">
+{{- else -}}
+  {{- partial "icon.html" (dict "name" "avatar") -}}
+{{- end -}}

@@ -17,7 +17,7 @@ A paper-inspired Hugo theme built for technical notes, multi-part series, and pe
 
 ### Desktop Adaptive Sidebar
 - **Two-Stage Responsive Behavior**:
-  - `900px – 1279px`: Collapsed `64px` icon rail by default; hover to expand or click **Pin** to lock open.
+  - `768px – 1279px`: Collapsed `64px` icon rail by default; hover to expand or click **Pin** to lock open.
   - `>= 1280px`: Pinned open by default; click **Pin** anytime to collapse back to the `64px` rail.
 - **Light & Dark Mode**: Automatically follows browser `prefers-color-scheme` until manually toggled.
 
@@ -37,7 +37,7 @@ A paper-inspired Hugo theme built for technical notes, multi-part series, and pe
 
 ## Quick Start
 
-Requires **Hugo Extended `>= 0.146.0`**.
+Requires **Hugo Extended `>= 0.158.0`**.
 
 ```bash
 git clone <your-repo-url> themes/theme
@@ -66,3 +66,24 @@ See [`exampleSite/hugo.toml`](exampleSite/hugo.toml) for all available options:
     showCover = true
     showToc = true
 ```
+
+### AI Label
+
+Set `ai = true` in a post's front matter to tell readers that AI was used. A small "AI" label then appears next to the date, in the article and in post lists.
+
+### Search & Performance
+
+Every page gets a meta description from its `description`, its opening text, or `params.description`. Two files need a switch in your site's own `hugo.toml`, because Hugo does not take these settings from a theme:
+
+```toml
+enableRobotsTXT = true             # /robots.txt, pointing to the sitemap
+
+[outputs]
+  home = ['html', 'rss', 'llms']   # /llms.txt, an optional index for language models
+```
+
+Put the `avatar` image in `assets/` instead of `static/` (e.g. `assets/img/avatar.png`) to have it resized and converted to WebP.
+
+### Colors & Shape
+
+Colors, corner radii, fonts, and layout widths are CSS custom properties in [`assets/css/base/tokens.css`](assets/css/base/tokens.css). To restyle the theme, copy that file to the same path in your site and edit it; for example, set the `--radius*` values to `0` for square corners.

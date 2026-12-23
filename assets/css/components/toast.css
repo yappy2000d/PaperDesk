@@ -1,0 +1,21 @@
+.toast-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 16px);
+  z-index: 90;
+  padding: 8px 18px;
+  transform: translateX(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.86rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .toast-notice {
+    bottom: 32px;
+  }
+}

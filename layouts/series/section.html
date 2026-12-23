@@ -1,66 +1,40 @@
 {{ define "main" }}
-  {{- $isRootSeries := eq .CurrentSection .FirstSection -}}
-
-  {{- if $isRootSeries -}}
+  {{- if eq .CurrentSection .FirstSection -}}
     {{- $seriesItems := slice -}}
     {{- range .Sections -}}
-      {{- $updated := .Lastmod -}}
-      {{- if $updated.IsZero }}{{ $updated = .Date }}{{ end -}}
-      {{- range .RegularPagesRecursive -}}
-        {{- $chTime := .Lastmod -}}
-        {{- if $chTime.IsZero }}{{ $chTime = .Date }}{{ end -}}
-        {{- if gt $chTime.Unix $updated.Unix -}}
-          {{- $updated = $chTime -}}
-        {{- end -}}
-      {{- end -}}
+      {{- $updated := partial "series-updated.html" (dict "page" . "chapters" .RegularPagesRecursive) -}}
       {{- $seriesItems = $seriesItems | append (dict "page" . "updated" $updated "unix" $updated.Unix) -}}
     {{- end -}}
-    {{- $seriesItems = sort $seriesItems "unix" "desc" -}}
 
-    <header class="list-header">
-      <h1 class="list-title">
-        <span>{{ .Title }}</span>
-        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </h1>
-      {{- with .Content }}
-        <div class="list-intro">{{ . }}</div>
-      {{- end }}
-    </header>
+    {{ partial "list-header.html" (dict "title" .Title "intro" .Content) }}
 
-    {{- if $seriesItems }}
+    {{- with sort $seriesItems "unix" "desc" }}
       <div class="post-cards">
-        {{- range $seriesItems }}
-          {{- $s := .page -}}
+        {{- range . }}
           {{- $updated := .updated -}}
-          {{- $count := len $s.RegularPagesRecursive -}}
-          {{- $desc := $s.Description | default ($s.Plain | strings.TrimSpace) -}}
-          <article class="post-card">
-            <a class="post-card-link" href="{{ $s.RelPermalink }}">
-              <div class="post-card-body">
-                <h2 class="post-card-title">{{ $s.LinkTitle }}</h2>
-                {{- with $desc }}
-                  <p class="post-card-excerpt">{{ . }}</p>
-                {{- end }}
-                <div class="post-card-meta">
-                  {{- if not $updated.IsZero }}
-                    <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "2006-01-02" }}</time>
+          {{- with .page }}
+            {{- $count := len .RegularPagesRecursive -}}
+            <article class="post-card">
+              <a class="post-card-link" href="{{ .RelPermalink }}">
+                <div class="post-card-body">
+                  <h2 class="post-card-title">{{ .LinkTitle }}</h2>
+                  {{- with .Description | default (.Plain | strings.TrimSpace) }}
+                    <p class="post-card-excerpt">{{ . }}</p>
                   {{- end }}
-                  {{- range $s.Params.categories }}
-                    <span class="meta-chip">{{ . }}</span>
-                  {{- end }}
-                  {{- range $s.Params.tags }}
-                    <span class="meta-tag">#{{ . }}</span>
-                  {{- end }}
+                  <div class="post-card-meta">
+                    {{- if not $updated.IsZero }}
+                      <time datetime="{{ $updated.Format "2006-01-02" }}">{{ $updated.Format "2006-01-02" }}</time>
+                    {{- end }}
+                    {{ partial "meta-terms.html" (dict "categories" (.GetTerms "categories") "tags" (.GetTerms "tags")) }}
+                  </div>
+                  <div class="series-card-footer">
+                    <span>{{ $count }} {{ cond (eq $count 1) "post" "posts" }}</span>
+                    <span class="suggest-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
+                  </div>
                 </div>
-                <div class="series-card-footer">
-                  <span>{{ $count }} {{ if eq $count 1 }}post{{ else }}posts{{ end }}</span>
-                  <span class="suggest-arrow" aria-hidden="true">→</span>
-                </div>
-              </div>
-            </a>
-          </article>
+              </a>
+            </article>
+          {{- end }}
         {{- end }}
       </div>
     {{- else }}
@@ -69,28 +43,18 @@
 
   {{- else -}}
     {{- $chapters := .RegularPages.ByTitle -}}
-    {{- $updated := .Lastmod -}}
-    {{- if $updated.IsZero }}{{ $updated = .Date }}{{ end -}}
-    {{- range $chapters -}}
-      {{- $chTime := .Lastmod -}}
-      {{- if $chTime.IsZero }}{{ $chTime = .Date }}{{ end -}}
-      {{- if gt $chTime.Unix $updated.Unix -}}
-        {{- $updated = $chTime -}}
-      {{- end -}}
-    {{- end -}}
+    {{- $count := len $chapters -}}
+    {{- $updated := partial "series-updated.html" (dict "page" . "chapters" $chapters) -}}
 
     <header class="article-header">
       <h1 class="list-title">
         <span>{{ .Title }}</span>
-        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
       </h1>
       {{- with (.Description | default .Content) }}
         <div class="list-intro">{{ . }}</div>
       {{- end }}
       <div class="article-date-row series-meta-lines">
-        <span class="article-reading-time">{{ len $chapters }} {{ if eq (len $chapters) 1 }}post{{ else }}posts{{ end }}</span>
+        <span class="article-reading-time">{{ $count }} {{ cond (eq $count 1) "post" "posts" }}</span>
         {{- if not .Date.IsZero }}
           <time datetime="{{ .Date.Format "2006-01-02" }}">Created {{ .Date.Format "2006-01-02" }}</time>
         {{- end }}
@@ -98,14 +62,11 @@
           <time datetime="{{ $updated.Format "2006-01-02" }}">Update {{ $updated.Format "2006-01-02" }}</time>
         {{- end }}
       </div>
-      {{- if or .Params.categories .Params.tags }}
+      {{- $categories := .GetTerms "categories" }}
+      {{- $tags := .GetTerms "tags" }}
+      {{- if or $categories $tags }}
         <div class="article-tax-row">
-          {{- range .Params.categories }}
-            <span class="meta-chip">{{ . }}</span>
-          {{- end }}
-          {{- range .Params.tags }}
-            <span class="meta-tag">#{{ . }}</span>
-          {{- end }}
+          {{ partial "term-links.html" (dict "categories" $categories "tags" $tags) }}
         </div>
       {{- end }}
     </header>
@@ -126,17 +87,14 @@
 
       <div class="post-cards">
         {{- range $idx, $ch := $chapters }}
-          {{- $excerpt := partial "post-excerpt.html" $ch -}}
           <article class="post-card" id="chapter-{{ add $idx 1 }}">
-            <a class="post-card-link" href="{{ $ch.RelPermalink }}">
+            <a class="post-card-link" href="{{ .RelPermalink }}">
               <div class="post-card-body">
-                <h2 class="post-card-title">{{ $ch.LinkTitle }}</h2>
-                {{- with $excerpt }}
+                <h2 class="post-card-title">{{ .LinkTitle }}</h2>
+                {{- with partial "post-excerpt.html" . }}
                   <p class="post-card-excerpt">{{ . }}</p>
                 {{- end }}
-                <div class="post-card-meta">
-                  <time datetime="{{ $ch.Date.Format "2006-01-02" }}">{{ $ch.Date.Format "2006-01-02" }}</time>
-                </div>
+                {{ partial "post-meta.html" (dict "page" . "mode" "date-only") }}
               </div>
             </a>
           </article>

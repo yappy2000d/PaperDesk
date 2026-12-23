@@ -1,0 +1,5 @@
+{{- /* Shared by the flow and flowchart code fences. */ -}}
+{{- .Page.Store.Set "hasFlowchart" true -}}
+<div class="diagram-block">
+  <div class="flowchart-diagram" data-flowchart data-flowchart-code="{{ .Inner }}"></div>
+</div>

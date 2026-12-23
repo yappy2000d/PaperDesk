@@ -1,0 +1,8 @@
+{{- /*
+The "AI" label for pages with ai = true in their front matter.
+
+@example: {{ partial "ai-mark.html" . }}
+*/ -}}
+{{- if eq .Params.ai true -}}
+  <span class="ai-mark" title="AI-assisted">AI</span>
+{{- end -}}

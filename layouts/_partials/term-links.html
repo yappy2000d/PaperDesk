@@ -1,0 +1,16 @@
+{{- /*
+Renders links to term pages: category chips followed by tag labels. Prints
+.Data.Term, the author's spelling, because LinkTitle is title-cased.
+Use meta-terms.html instead inside cards, which are already links.
+
+@context {pages} [categories] Category term pages.
+@context {pages} [tags] Tag term pages.
+
+@example: {{ partial "term-links.html" (dict "categories" (.GetTerms "categories")) }}
+*/ -}}
+{{- range .categories -}}
+  <a class="meta-chip" href="{{ .RelPermalink }}">{{ .Data.Term }}</a>
+{{- end -}}
+{{- range .tags -}}
+  <a class="meta-tag" href="{{ .RelPermalink }}">#{{ .Data.Term }}</a>
+{{- end -}}

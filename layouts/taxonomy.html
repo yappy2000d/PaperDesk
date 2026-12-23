@@ -1,15 +1,5 @@
 {{ define "main" }}
-  <header class="list-header">
-    <h1 class="list-title">
-      <span>{{ .Title }}</span>
-      <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </h1>
-    {{- with .Content }}
-      <div class="list-intro">{{ . }}</div>
-    {{- end }}
-  </header>
+  {{ partial "list-header.html" (dict "title" .Title "intro" .Content) }}
 
   {{- if eq .Data.Plural "tags" -}}
     {{- $terms := .Data.Terms.Alphabetical -}}
@@ -75,7 +65,7 @@
                 <span class="taxonomy-name">{{ .Page.LinkTitle }}</span>
                 <span class="taxonomy-right">
                   <span class="taxonomy-count">{{ .Count }}</span>
-                  <span class="suggest-arrow" aria-hidden="true">→</span>
+                  <span class="suggest-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
                 </span>
               </a>
             </li>

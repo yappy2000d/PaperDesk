@@ -15,20 +15,17 @@
     <div class="section-card">
       <a class="section-header-link" href="{{ "posts/" | relURL }}" id="recent-heading">
         <span>Recent</span>
-        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
+        {{ partial "icon.html" (dict "name" "chevron-right" "class" "chevron-icon") }}
       </a>
 
       {{- if $posts }}
         <ul class="post-list">
           {{- range first $recentCount $posts }}
-            {{- $excerpt := partial "post-excerpt.html" . -}}
             <li class="post-item">
               <a class="post-link" href="{{ .RelPermalink }}">
                 {{ partial "post-series-label.html" . }}
                 <span class="post-title">{{ .LinkTitle }}</span>
-                {{- with $excerpt }}
+                {{- with partial "post-excerpt.html" . }}
                   <p class="post-excerpt">{{ . }}</p>
                 {{- end }}
                 {{ partial "post-meta.html" (dict "page" . "mode" (site.Params.recentMeta | default "priority")) }}
@@ -42,26 +39,21 @@
     </div>
   </section>
 
-  {{- if $suggestItems }}
-    <section class="home-suggest" aria-labelledby="suggest-heading">
-      <div class="suggest-card">
-        <h2 class="suggest-title" id="suggest-heading">
-          <span>Suggest</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </h2>
-        <ul class="suggest-list">
-          {{- range $suggestItems }}
-            <li>
-              <a class="suggest-item" href="{{ (strings.TrimPrefix "/" .url) | relURL }}">
-                <span class="suggest-name">{{ .name }}</span>
-                <span class="suggest-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          {{- end }}
-        </ul>
-      </div>
-    </section>
-  {{- end }}
+  <section class="home-suggest" aria-labelledby="suggest-heading">
+    <div class="suggest-card">
+      <h2 class="suggest-title" id="suggest-heading">
+        <span>Suggest</span>
+      </h2>
+      <ul class="suggest-list">
+        {{- range $suggestItems }}
+          <li>
+            <a class="suggest-item" href="{{ (strings.TrimPrefix "/" .url) | relURL }}">
+              <span class="suggest-name">{{ .name }}</span>
+              <span class="suggest-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
+            </a>
+          </li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
 {{ end }}

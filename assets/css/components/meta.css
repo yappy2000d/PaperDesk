@@ -1,0 +1,62 @@
+.post-series-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta-chip {
+  padding: 1px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.meta-tag {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Links in article and series headers; on cards these are plain text */
+a.meta-chip,
+a.meta-tag {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a.meta-chip {
+  padding-block: 3px;
+}
+
+a.meta-chip:hover,
+a.meta-chip:active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+a.meta-tag:hover,
+a.meta-tag:active {
+  color: var(--accent);
+}
+
+.ai-mark {
+  letter-spacing: 0.06em;
+  cursor: help;
+}
+
+/* On cards the whole card is a link */
+a .ai-mark {
+  cursor: inherit;
+}

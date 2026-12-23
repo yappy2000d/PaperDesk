@@ -1,0 +1,198 @@
+.article-prose {
+  font-size: 1rem;
+  line-height: 1.78;
+  overflow-wrap: break-word;
+}
+
+.article-prose > *:first-child {
+  margin-top: 0;
+}
+
+.article-prose h2,
+.article-prose h3,
+.article-prose h4,
+.article-prose h5,
+.article-prose h6 {
+  margin: 1.8em 0 0.6em;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 24px;
+}
+
+.article-prose h2 {
+  margin-top: 2.2em;
+  font-size: 1.42rem;
+  letter-spacing: -0.015em;
+}
+
+.article-prose h3 {
+  font-size: 1.15rem;
+}
+
+.article-prose h4,
+.article-prose h5,
+.article-prose h6 {
+  font-size: 1rem;
+}
+
+.article-prose h6 {
+  color: var(--ink-muted);
+}
+
+.article-prose h2 + h3,
+.article-prose h3 + h4 {
+  margin-top: 0.9em;
+}
+
+.article-prose p {
+  margin: 0 0 1.1em;
+}
+
+.article-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.article-prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.4em;
+}
+
+.article-prose li {
+  margin: 0.35em 0;
+}
+
+.article-prose li::marker {
+  color: var(--ink-muted);
+}
+
+.article-prose li > ul,
+.article-prose li > ol {
+  margin-bottom: 0;
+}
+
+/* Task lists: the checkbox replaces the bullet */
+.article-prose li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+.article-prose li > input[type="checkbox"] {
+  margin: 0 0.5em 0 -1.4em;
+  vertical-align: -0.1em;
+  accent-color: var(--accent);
+}
+
+.article-prose blockquote {
+  margin: 1.4em 0;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.article-prose blockquote blockquote {
+  margin: 0.8em 0 0;
+}
+
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose img {
+  display: block;
+  /* The width attribute must not include the border, or images shrink by 2px. */
+  box-sizing: content-box;
+  max-width: calc(100% - 2px);
+  height: auto;
+  margin: 1.4em auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.article-figure {
+  margin: 1.6em 0;
+}
+
+.article-figure img {
+  margin: 0 auto;
+}
+
+.article-figcaption {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.article-prose hr {
+  margin: 2.4em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.article-prose table {
+  display: block;
+  width: 100%;
+  margin: 1.4em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.article-prose th,
+.article-prose td {
+  padding: 9px 16px 9px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.article-prose th {
+  border-bottom-color: var(--border-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.article-prose :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+/* Indented code blocks, which skip the code fence template */
+.article-prose > pre,
+.article-prose li > pre,
+.article-prose blockquote > pre {
+  margin: 1.4em 0;
+  padding: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.article-prose pre > code {
+  font-family: var(--font-mono);
+}
+
+.article-prose .footnotes {
+  margin-top: 2.5em;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}

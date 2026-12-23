@@ -1,0 +1,28 @@
+{{- /*
+Renders one page of post cards plus the hook that main.js uses to load the next one.
+
+@context {page} page The list page being paginated.
+@context {pages} pages The posts to paginate.
+
+@example: {{ partial "paginated-posts.html" (dict "page" . "pages" .RegularPages) }}
+*/ -}}
+{{- $paginator := .page.Paginate .pages (partial "post-options.html" .page).perPage -}}
+
+{{- if $paginator.Pages }}
+  <div class="post-cards infinite-list" data-infinite-list>
+    {{- range $paginator.Pages }}
+      {{ partial "post-card.html" . }}
+    {{- end }}
+  </div>
+
+  {{- if $paginator.HasNext }}
+    <div class="infinite-sentinel" data-infinite-sentinel data-next-url="{{ $paginator.Next.URL }}">
+      <span class="infinite-status" data-infinite-status>Loading...</span>
+      <noscript>
+        <a class="load-more-link" href="{{ $paginator.Next.URL }}">Load more</a>
+      </noscript>
+    </div>
+  {{- end }}
+{{- else }}
+  <p class="empty-hint">No posts yet</p>
+{{- end }}

@@ -1,0 +1,152 @@
+.section-card,
+.suggest-card,
+.post-card,
+.article-nav-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.section-card,
+.suggest-card {
+  padding: 16px 18px;
+}
+
+.post-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-card,
+.article-nav-card {
+  transition: border-color 0.15s ease, box-shadow 0.2s ease, background-color 0.15s ease;
+}
+
+.post-card {
+  overflow: hidden;
+  scroll-margin-top: 24px;
+}
+
+.post-card:active,
+.article-nav-card:active {
+  background-color: var(--surface-subtle);
+}
+
+.post-card-link {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The card clips its overflow, so keep the focus ring inside. */
+.post-card-link:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+.post-card-cover {
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.post-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.post-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+}
+
+.post-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+}
+
+.post-card-excerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.series-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Trailing arrow on series cards, suggest rows and taxonomy rows */
+.suggest-arrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--ink-muted);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.suggest-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Infinite scroll status below a card list */
+.infinite-sentinel {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 8px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.infinite-status {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.infinite-sentinel.is-loading .infinite-status {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .post-card:hover,
+  .article-nav-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .post-card:hover .post-card-title,
+  .article-nav-card:hover .article-nav-title {
+    color: var(--accent);
+  }
+
+  .post-card:hover .post-card-cover img {
+    transform: scale(1.02);
+  }
+
+  .post-card:hover .suggest-arrow,
+  .suggest-item:hover .suggest-arrow,
+  .taxonomy-item:hover .suggest-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+}

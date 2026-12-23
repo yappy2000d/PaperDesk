@@ -1,0 +1,13 @@
+{{- /* An index of the site for language models, see https://llmstxt.org */ -}}
+# {{ site.Title }}
+{{ with partial "meta-description.html" . }}
+> {{ . | replaceRE `\s+` " " | strings.TrimSpace }}
+{{ end }}
+{{- range $section := site.Sections }}
+{{- with .RegularPagesRecursive.ByDate.Reverse }}
+## {{ $section.Title }}
+{{ range . }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . | replaceRE `\s+` " " | strings.TrimSpace }}{{ end }}
+{{- end }}
+{{ end }}
+{{- end -}}
