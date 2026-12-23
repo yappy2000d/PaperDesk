@@ -1,6 +1,8 @@
 const STORAGE_KEY = 'sidebar-pin';
 const PINNED_CLASS = 'is-sidebar-pinned';
 const UNPINNED_CLASS = 'is-sidebar-unpinned';
+const HELD_KEY = 'sidebar-held';
+const HELD_CLASS = 'is-sidebar-held';
 const JUST_UNPINNED_CLASS = 'is-just-unpinned';
 const TOUCH_EXPANDED_CLASS = 'is-touch-expanded';
 
@@ -52,12 +54,34 @@ const initTouchExpand = (sidebar) => {
     sidebar.classList.toggle(TOUCH_EXPANDED_CLASS);
   });
 
-  document.addEventListener('pointerdown', (event) => {
+  // Not pointerdown: the backdrop would be gone before the click, which then hits the page below.
+  document.addEventListener('click', (event) => {
     if (!sidebar.contains(event.target)) collapse();
   }, true);
 
+  // A swipe never becomes a click. Preventing the default keeps a tap from reaching the page.
+  document.querySelector('.sidebar-backdrop')?.addEventListener('touchend', (event) => {
+    event.preventDefault();
+    collapse();
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') collapse();
+  });
+};
+
+// Keeps the hovered sidebar open across a navigation, instead of letting it snap shut.
+const initHoverHold = (sidebar) => {
+  document.addEventListener('pointermove', () => {
+    document.documentElement.classList.remove(HELD_CLASS);
+  }, { once: true });
+
+  sidebar.addEventListener('click', (event) => {
+    const opensElsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
+    if (event.pointerType !== 'mouse' || opensElsewhere || !event.target.closest('a')) return;
+    if (sidebar.classList.contains(JUST_UNPINNED_CLASS)) return;
+    // Read by the inline script in head.html.
+    sessionStorage.setItem(HELD_KEY, '1');
   });
 };
 
@@ -89,5 +113,6 @@ export const initSidebar = () => {
 
   initPinButton(sidebar);
   initTouchExpand(sidebar);
+  initHoverHold(sidebar);
   initBrandNameFit(sidebar);
 };

@@ -7,8 +7,8 @@ Renders category chips followed by tag labels.
 @example: {{ partial "meta-terms.html" (dict "categories" (.GetTerms "categories")) }}
 */ -}}
 {{- range .categories -}}
-  <span class="meta-chip">{{ .Data.Term }}</span>
+  <span class="meta-chip">{{ partial "term-name.html" . }}</span>
 {{- end -}}
 {{- range .tags -}}
-  <span class="meta-tag">#{{ .Data.Term }}</span>
+  <span class="meta-tag">#{{ partial "term-name.html" . }}</span>
 {{- end -}}

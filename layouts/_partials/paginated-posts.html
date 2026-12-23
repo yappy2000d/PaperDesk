@@ -17,12 +17,16 @@ Renders one page of post cards plus the hook that main.js uses to load the next 
 
   {{- if $paginator.HasNext }}
     <div class="infinite-sentinel" data-infinite-sentinel data-next-url="{{ $paginator.Next.URL }}">
-      <span class="infinite-status" data-infinite-status>Loading...</span>
+      <span class="infinite-status" data-infinite-status>{{ i18n "loading" }}</span>
+      <div class="infinite-error" role="alert" data-infinite-error hidden>
+        {{ i18n "load_failed" }}
+        <button class="infinite-retry" type="button" data-infinite-retry>{{ i18n "retry" }}</button>
+      </div>
       <noscript>
-        <a class="load-more-link" href="{{ $paginator.Next.URL }}">Load more</a>
+        <a class="load-more-link" href="{{ $paginator.Next.URL }}">{{ i18n "load_more" }}</a>
       </noscript>
     </div>
   {{- end }}
 {{- else }}
-  <p class="empty-hint">No posts yet</p>
+  <p class="empty-hint">{{ i18n "no_posts" }}</p>
 {{- end }}

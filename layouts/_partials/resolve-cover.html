@@ -1,14 +1,16 @@
 {{- /*
-Resolves a page's cover image, downscaling page resources wider than maxWidth.
+Resolves a page's cover image. Wide page resources become WebP in two sizes, for normal
+and high-density screens.
 
-@context {page} page The page.
-@context {int} maxWidth Maximum width in pixels.
-@returns {map} src, alt, position and, for page resources, width and height; empty when there is no cover or showCover is off.
+@context {page} . The page.
+@returns {map} src, srcset, alt, position and, for page resources, resource, width and
+  height; empty when there is no cover or showCover is off.
 
-@example: {{ with partial "resolve-cover.html" (dict "page" . "maxWidth" 800) }}
+@example: {{ with partial "resolve-cover.html" . }}
 */ -}}
-{{- $page := .page -}}
-{{- $maxWidth := .maxWidth -}}
+{{- $page := . -}}
+{{- $smallWidth := 800 -}}
+{{- $maxWidth := 1600 -}}
 
 {{- $path := "" -}}
 {{- $alt := $page.LinkTitle -}}
@@ -28,23 +30,35 @@ Resolves a page's cover image, downscaling page resources wider than maxWidth.
 {{- $cover := dict -}}
 {{- with $path -}}
   {{- $src := "" -}}
+  {{- $srcset := "" -}}
+  {{- $resource := false -}}
   {{- $width := 0 -}}
   {{- $height := 0 -}}
   {{- with $page.Resources.GetMatch . -}}
     {{- $image := . -}}
+    {{- $resource = . -}}
     {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
-      {{- if and (ne .MediaType.SubType "gif") (gt .Width $maxWidth) -}}
-        {{- $image = .Resize (printf "%dx webp q85" $maxWidth) -}}
+      {{- if ne .MediaType.SubType "gif" -}}
+        {{- /* Resizing drops the EXIF orientation, so the pixels are turned first. */ -}}
+        {{- $resource = $image | images.Filter images.AutoOrient -}}
       {{- end -}}
-      {{- $width = $image.Width -}}
-      {{- $height = $image.Height -}}
+      {{- $width = $resource.Width -}}
+      {{- $height = $resource.Height -}}
+      {{- if and (ne .MediaType.SubType "gif") (gt $width $smallWidth) -}}
+        {{- $small := $resource.Resize (printf "%dx webp q80" $smallWidth) -}}
+        {{- /* High-density screens hide compression, so the large file can use a lower quality. */ -}}
+        {{- $image = $resource.Resize (printf "%dx webp q60" (math.Min $maxWidth $width | int)) -}}
+        {{- $width = $image.Width -}}
+        {{- $height = $image.Height -}}
+        {{- $srcset = printf "%s %dw, %s %dw" $small.RelPermalink $smallWidth $image.RelPermalink $width -}}
+      {{- end -}}
     {{- end -}}
     {{- $src = $image.RelPermalink -}}
   {{- else -}}
     {{- $isExternal := or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") -}}
     {{- $src = cond $isExternal . ((strings.TrimPrefix "/" .) | relURL) -}}
   {{- end -}}
-  {{- $cover = dict "src" $src "alt" $alt "position" $position "width" $width "height" $height -}}
+  {{- $cover = dict "src" $src "srcset" $srcset "resource" $resource "alt" $alt "position" $position "width" $width "height" $height -}}
 {{- end -}}
 
 {{- return $cover -}}

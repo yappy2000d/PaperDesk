@@ -6,6 +6,8 @@ const DRAGGING_CLASS = 'is-dragging';
 
 // Must outlast the CSS closing transition, or the backdrop vanishes mid-fade.
 const BACKDROP_HIDE_DELAY_MS = 220;
+// From this width the sidebar replaces the drawer.
+const SIDEBAR_QUERY = '(min-width: 768px)';
 const SWIPE_UP_FULLSCREEN_PX = 45;
 const SWIPE_DOWN_CLOSE_PX = 60;
 
@@ -60,7 +62,7 @@ export const initDrawer = () => {
   const openButton = document.querySelector('[data-drawer-open]');
   if (!drawer || !backdrop || !openButton) return;
 
-  const background = document.querySelectorAll('.main-content, .mobile-nav, .theme-toggle');
+  const background = document.querySelectorAll('.main-content, .site-footer, .mobile-nav, .theme-toggle');
   const isOpen = () => drawer.classList.contains(OPEN_CLASS);
 
   const setBackgroundInert = (inert) => {
@@ -107,11 +109,18 @@ export const initDrawer = () => {
   openButton.addEventListener('click', openDrawer);
   backdrop.addEventListener('click', closeDrawer);
   drawer.querySelector('[data-drawer-close]')?.addEventListener('click', closeDrawer);
+  // Runs before the search module's own listener, which needs the scroll lock released.
+  drawer.querySelector('[data-search-open]')?.addEventListener('click', closeDrawer);
   drawer.querySelector('.drawer-handle')?.addEventListener('click', () => {
     if (isOpen()) drawer.classList.toggle(FULLSCREEN_CLASS);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && isOpen()) closeDrawer();
+  });
+
+  // Otherwise the page would stay locked behind a drawer that is no longer visible.
+  window.matchMedia(SIDEBAR_QUERY).addEventListener('change', (event) => {
+    if (event.matches && isOpen()) closeDrawer();
   });
 
   initSwipe(drawer, closeDrawer);

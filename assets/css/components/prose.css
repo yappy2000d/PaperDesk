@@ -118,21 +118,26 @@
   cursor: pointer;
 }
 
-.article-figure {
+.article-prose figure {
   margin: 1.6em 0;
 }
 
-.article-figure img {
+.article-prose figure img {
   margin: 0 auto;
 }
 
-.article-figcaption {
+.article-prose figcaption {
   margin-top: 10px;
   font-size: 0.84rem;
   line-height: 1.5;
   color: var(--ink-muted);
   text-align: center;
   text-wrap: balance;
+}
+
+/* Hugo's figure shortcode wraps its caption in a paragraph */
+.article-prose figcaption p {
+  margin: 0;
 }
 
 .article-prose hr {

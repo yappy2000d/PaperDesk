@@ -13,9 +13,9 @@
   {{- end -}}
 
   <article class="article-page">
-    {{- with partial "resolve-cover.html" (dict "page" . "maxWidth" 1200) }}
+    {{- with partial "resolve-cover.html" . }}
       <div class="article-cover">
-        <img src="{{ .src }}" alt="{{ .alt }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} style="object-position: {{ .position }};" fetchpriority="high" decoding="async">
+        <img src="{{ .src }}"{{ with .srcset }} srcset="{{ . }}" sizes="(min-width: 768px) 800px, 100vw"{{ end }} alt="{{ .alt }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} style="object-position: {{ .position }};" fetchpriority="high" decoding="async">
       </div>
     {{- end }}
 
@@ -29,7 +29,7 @@
       <div class="article-date-row">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
         {{- if eq .Section "posts" }}
-          <span class="article-reading-time">{{ .ReadingTime }} min read</span>
+          <span class="article-reading-time">{{ i18n "reading_time" .ReadingTime }}</span>
         {{- end }}
         {{ partial "ai-mark.html" . }}
       </div>
@@ -41,12 +41,19 @@
     </header>
 
     {{- if and $options.showToc (strings.Contains .TableOfContents "<li") }}
-      <details class="article-toc">
-        <summary class="article-toc-summary">TOC</summary>
+      {{- /* Wide screens show the second one, beside the text. */}}
+      <details class="article-toc is-inline">
+        <summary class="article-toc-summary">{{ i18n "toc" }}</summary>
         <div class="article-toc-body">
           {{ .TableOfContents }}
         </div>
       </details>
+      <aside class="floating-toc" aria-label="{{ i18n "toc" }}" data-floating-toc>
+        <div class="floating-toc-inner article-toc-body">
+          <p class="floating-toc-title">{{ i18n "toc" }}</p>
+          {{ replace .TableOfContents ` id="TableOfContents"` "" | safeHTML }}
+        </div>
+      </aside>
     {{- end }}
 
     <div class="article-prose">
@@ -54,7 +61,7 @@
     </div>
 
     {{- with .GetTerms "tags" }}
-      <div class="article-tags" aria-label="Post tags">
+      <div class="article-tags" aria-label="{{ i18n "post_tags" }}">
         {{- range . }}
           <a class="article-tag-link" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
         {{- end }}
@@ -62,25 +69,44 @@
     {{- end }}
 
     {{- if and $options.showPostNav (or $prevPost $nextPost) }}
-      <nav class="article-nav" aria-label="Post navigation">
+      <nav class="article-nav" aria-label="{{ i18n "post_navigation" }}">
         {{- with $prevPost }}
           <a class="article-nav-card" href="{{ .RelPermalink }}">
-            <span class="article-nav-label">← Previous</span>
+            <span class="article-nav-label">← {{ i18n "previous" }}</span>
             <span class="article-nav-title">{{ .LinkTitle }}</span>
           </a>
         {{- end }}
         {{- with $nextPost }}
           <a class="article-nav-card is-next" href="{{ .RelPermalink }}">
-            <span class="article-nav-label">Next →</span>
+            <span class="article-nav-label">{{ i18n "next" }} →</span>
             <span class="article-nav-title">{{ .LinkTitle }}</span>
           </a>
         {{- end }}
       </nav>
     {{- end }}
 
+    {{- if $options.showRelated }}
+      {{- with partial "related-posts.html" . }}
+        <section class="article-related" aria-labelledby="related-heading">
+          <h2 class="article-related-title" id="related-heading">{{ i18n "related" }}</h2>
+          <ul class="related-list">
+            {{- range . }}
+              <li>
+                <a class="related-card" href="{{ .RelPermalink }}">
+                  {{ partial "post-series-label.html" . }}
+                  <span class="related-title">{{ .LinkTitle }}</span>
+                  {{ partial "post-meta.html" (dict "page" . "mode" "date-only") }}
+                </a>
+              </li>
+            {{- end }}
+          </ul>
+        </section>
+      {{- end }}
+    {{- end }}
+
     {{- with $chapters }}
       <details class="article-toc series-bottom-toc">
-        <summary class="article-toc-summary">Series</summary>
+        <summary class="article-toc-summary">{{ i18n "series" }}</summary>
         <div class="article-toc-body">
           <a class="series-toc-back" href="{{ $.CurrentSection.RelPermalink }}">{{ $.CurrentSection.LinkTitle }}</a>
           <ul>
@@ -96,17 +122,17 @@
     {{- end }}
   </article>
 
-  <div class="diagram-lightbox" id="diagram-lightbox" hidden aria-hidden="true" inert>
+  <div class="diagram-lightbox" id="diagram-lightbox" role="dialog" aria-modal="true" aria-label="{{ i18n "lightbox" }}" data-open-label="{{ i18n "enlarge" }}" hidden aria-hidden="true" inert>
     <div class="lightbox-toolbar">
-      <button class="lightbox-btn" type="button" data-lightbox-zoom="0" aria-label="Reset zoom">100%</button>
-      <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="Close lightbox">
+      <button class="lightbox-btn" type="button" data-lightbox-zoom="0" aria-label="{{ i18n "zoom_reset" }}">100%</button>
+      <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="{{ i18n "lightbox_close" }}">
         {{- partial "icon.html" (dict "name" "close") -}}
       </button>
     </div>
     <div class="lightbox-stage" data-lightbox-stage></div>
   </div>
 
-  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite" hidden></div>
+  <div class="toast-notice" id="toast-notice" data-copied-latex="{{ i18n "copied_latex" }}" role="status" aria-live="polite" hidden></div>
 
   {{ partial "post-scripts.html" . }}
 {{ end }}

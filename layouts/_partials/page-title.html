@@ -1,0 +1,17 @@
+{{- /*
+Returns a page's title. Hugo names taxonomy, 404 and untitled list pages in English, so those are
+translated unless the site gives them a title of its own.
+
+@example: {{ partial "page-title.html" . }}
+*/ -}}
+{{- $title := .Title -}}
+{{- if eq .Kind "404" -}}
+  {{- $title = i18n "not_found" -}}
+{{- else if or (not .File) (not .Title) -}}
+  {{- if and (eq .Kind "taxonomy") (in (slice "categories" "tags") .Data.Plural) -}}
+    {{- $title = i18n .Data.Plural -}}
+  {{- else if and (eq .Kind "section") (in (slice "/posts" "/series") .Path) -}}
+    {{- $title = i18n .Section -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

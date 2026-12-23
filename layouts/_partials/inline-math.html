@@ -1,0 +1,11 @@
+{{- /*
+Returns a text with its display formulas turned into inline ones, for excerpts where a
+formula must stay within the line.
+
+@context {string} . Plain text on a single line.
+
+@example: {{ $text = partial "inline-math.html" $text }}
+*/ -}}
+{{- $text := . | replaceRE `(\$\$|\\\[)\s*% ?left\b` "$1" -}}
+{{- $text = replace $text "$$" "$" | replaceRE `(^|[^\\])\\\[` `$1\(` | replaceRE `\\\]` `\)` -}}
+{{- return $text -}}

@@ -11,9 +11,7 @@
   {{- $excerpt = .Description -}}
   {{- if not $excerpt -}}
     {{- $plain := .Plain | htmlUnescape | strings.TrimSpace | replaceRE `\s+` " " -}}
-    {{- /* Display formulas become inline ones, so they stay within the line. */ -}}
-    {{- $plain = $plain | replaceRE `(\$\$|\\\[)\s*% ?left\b` "$1" -}}
-    {{- $plain = replace $plain "$$" "$" | replaceRE `(^|[^\\])\\\[` `$1\(` | replaceRE `\\\]` `\)` -}}
+    {{- $plain = partial "inline-math.html" $plain -}}
     {{- if gt (strings.RuneCount $plain) $limit -}}
       {{- $excerpt = strings.Substr $plain 0 $limit -}}
       {{- /* Drop a formula that the limit cut in half: an unclosed \( or an odd "$". */ -}}

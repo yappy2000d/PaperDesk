@@ -5,11 +5,15 @@
 {{- $categories := site.Taxonomies.categories -}}
 
 <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
-<aside class="nav-drawer" id="nav-drawer" aria-label="Navigation drawer" aria-hidden="true" inert>
+<aside class="nav-drawer" id="nav-drawer" aria-label="{{ i18n "drawer" }}" aria-hidden="true" inert>
   <div class="drawer-top-bar" data-drawer-drag-zone>
     <div class="drawer-handle" aria-hidden="true"></div>
     <div class="drawer-header">
-      <button class="drawer-close" type="button" aria-label="Close navigation drawer" data-drawer-close>
+      <button class="drawer-search" type="button" data-search-open>
+        {{ partial "icon.html" (dict "name" "search") }}
+        {{ i18n "search" }}
+      </button>
+      <button class="drawer-close" type="button" aria-label="{{ i18n "drawer_close" }}" data-drawer-close>
         {{- partial "icon.html" (dict "name" "close") -}}
       </button>
     </div>
@@ -18,7 +22,7 @@
   <div class="drawer-expanded-area">
     <div class="drawer-group">
       <h3 class="drawer-group-title">
-        <a href="{{ "series/" | relURL }}">Series</a>
+        <a href="{{ "series/" | relURL }}">{{ i18n "series" }}</a>
       </h3>
       {{- if $series }}
         <ul class="drawer-list">
@@ -27,13 +31,13 @@
           {{- end }}
         </ul>
       {{- else }}
-        <p class="empty-hint">No series yet</p>
+        <p class="empty-hint">{{ i18n "no_series" }}</p>
       {{- end }}
     </div>
 
     <div class="drawer-group">
       <h3 class="drawer-group-title">
-        <a href="{{ "categories/" | relURL }}">Categories</a>
+        <a href="{{ "categories/" | relURL }}">{{ i18n "categories" }}</a>
       </h3>
       {{- if $categories }}
         <ul class="drawer-list">
@@ -47,19 +51,19 @@
           {{- end }}
         </ul>
       {{- else }}
-        <p class="empty-hint">No categories yet</p>
+        <p class="empty-hint">{{ i18n "no_categories" }}</p>
       {{- end }}
     </div>
   </div>
 
   <div class="drawer-pages-pinned">
     <div class="drawer-group">
-      <h3 class="drawer-group-title">Pages</h3>
+      <h3 class="drawer-group-title">{{ i18n "pages" }}</h3>
       <ul class="drawer-list">
-        <li><a href="{{ "posts/" | relURL }}">Posts</a></li>
-        <li><a href="{{ "series/" | relURL }}">Series</a></li>
-        <li><a href="{{ "categories/" | relURL }}">Categories</a></li>
-        <li><a href="{{ "tags/" | relURL }}">Tags</a></li>
+        <li><a href="{{ "posts/" | relURL }}">{{ i18n "posts" }}</a></li>
+        <li><a href="{{ "series/" | relURL }}">{{ i18n "series" }}</a></li>
+        <li><a href="{{ "categories/" | relURL }}">{{ i18n "categories" }}</a></li>
+        <li><a href="{{ "tags/" | relURL }}">{{ i18n "tags" }}</a></li>
       </ul>
     </div>
   </div>

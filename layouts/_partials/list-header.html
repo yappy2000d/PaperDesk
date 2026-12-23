@@ -15,6 +15,6 @@ Renders the heading of a list page.
     <div class="list-intro">{{ . }}</div>
   {{- end }}
   {{- if isset . "count" }}
-    <p class="list-count">{{ .count }} {{ cond (eq .count 1) "post" "posts" }}</p>
+    <p class="list-count">{{ i18n "post_count" .count }}</p>
   {{- end }}
 </header>

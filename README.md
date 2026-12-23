@@ -18,7 +18,7 @@ A paper-inspired Hugo theme built for technical notes, multi-part series, and pe
 ### Desktop Adaptive Sidebar
 - **Two-Stage Responsive Behavior**:
   - `768px – 1279px`: Collapsed `64px` icon rail by default; hover to expand or click **Pin** to lock open.
-  - `>= 1280px`: Pinned open by default; click **Pin** anytime to collapse back to the `64px` rail.
+  - `>= 1280px`: Pinned open by default; click **Collapse** anytime to shrink it to the `64px` rail.
 - **Light & Dark Mode**: Automatically follows browser `prefers-color-scheme` until manually toggled.
 
 ### Series & Content Organization
@@ -28,10 +28,16 @@ A paper-inspired Hugo theme built for technical notes, multi-part series, and pe
 
 ![Series View](images/series.png)
 
+### Finding & Sharing Posts
+- **Search**: Press `/`, or use the button in the sidebar or the mobile deck. The index is built with the site, loads on first use, and needs no server.
+- **Table of Contents**: Collapsible above the article; from `1536px` it moves beside the text and follows the section being read.
+- **Related Posts**: Up to three posts that share a tag, below each article (`showRelated = false` to hide).
+- **Link Previews**: Open Graph tags with the post's cover, or `params.image` for pages without one.
+
 ### Technical Writing & Media
 - **Code Blocks**: Powered by Hugo Chroma with 12 built-in light & dark themes (`syntaxLight` / `syntaxDark`), optional `{title="...", linenos=true, hl_lines=[...], wrap=true}`, and one-click copy.
 - **LaTeX (KaTeX)**: Auto-rendered in articles, descriptions, and excerpts; supports `% left` on the first line of `$$ ... $$` for single-equation left alignment and tap-to-copy raw TeX source.
-- **Diagrams & Images**: Native `mermaid`, `flowchart`, and `flow` code fences with theme-aware colors, Medium-style image captions (`![alt](img.jpg "caption")`), lazy loading, and a unified **Panzoom** lightbox (pinch/wheel zoom, drag-to-pan, and back-button interception).
+- **Diagrams & Images**: Native `mermaid`, `flowchart`, and `flow` code fences with theme-aware colors, Medium-style image captions (`![alt](img.jpg "caption")`), optional display width (`![alt](img.jpg#w=480)`), lazy loading, and a unified **Panzoom** lightbox (pinch/wheel zoom, drag-to-pan, and back-button interception).
 
 ![Technical Post](images/article.png)
 
@@ -66,6 +72,10 @@ See [`exampleSite/hugo.toml`](exampleSite/hugo.toml) for all available options:
     showCover = true
     showToc = true
 ```
+
+### Languages
+
+The interface follows your site's `locale`: English and Traditional Chinese (`zh-tw`) are included. To add a language or change a wording, copy [`i18n/en.toml`](i18n/en.toml) to `i18n/<locale>.toml` in your site.
 
 ### AI Label
 

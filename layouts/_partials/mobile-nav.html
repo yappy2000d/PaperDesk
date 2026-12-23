@@ -1,15 +1,15 @@
 {{- $profileURL := (strings.TrimPrefix "/" (site.Params.profileUrl | default "about/")) | relURL -}}
 {{- $isProfile := eq .RelPermalink $profileURL -}}
-<nav class="mobile-nav" aria-label="Bottom navigation">
-  <a class="mobile-nav-item{{ if .IsHome }} is-active{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="Home"{{ if .IsHome }} aria-current="page"{{ end }}>
+<nav class="mobile-nav" aria-label="{{ i18n "bottom_navigation" }}">
+  <a class="mobile-nav-item{{ if .IsHome }} is-active{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "home" }}"{{ if .IsHome }} aria-current="page"{{ end }}>
     {{ partial "icon.html" (dict "name" "home") }}
   </a>
 
-  <button class="mobile-nav-item" type="button" aria-label="Open navigation drawer" aria-expanded="false" aria-controls="nav-drawer" data-drawer-open>
+  <button class="mobile-nav-item" type="button" aria-label="{{ i18n "drawer_open" }}" aria-expanded="false" aria-controls="nav-drawer" data-drawer-open>
     {{ partial "icon.html" (dict "name" "layers") }}
   </button>
 
-  <a class="mobile-nav-item{{ if $isProfile }} is-active{{ end }}" href="{{ $profileURL }}" aria-label="About"{{ if $isProfile }} aria-current="page"{{ end }}>
+  <a class="mobile-nav-item{{ if $isProfile }} is-active{{ end }}" href="{{ $profileURL }}" aria-label="{{ i18n "about" }}"{{ if $isProfile }} aria-current="page"{{ end }}>
     {{ partial "icon.html" (dict "name" "user-circle") }}
   </a>
 </nav>

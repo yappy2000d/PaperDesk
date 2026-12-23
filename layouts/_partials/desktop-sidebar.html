@@ -2,14 +2,14 @@
 {{- $name := $author.name | default site.Title -}}
 {{- $profileURL := (strings.TrimPrefix "/" (site.Params.profileUrl | default "about/")) | relURL -}}
 {{- $navItems := slice
-  (dict "label" "Home" "icon" "home" "url" site.Home.RelPermalink "active" .IsHome)
-  (dict "label" "Posts" "icon" "file" "url" ("posts/" | relURL) "active" (eq .Section "posts"))
-  (dict "label" "Series" "icon" "layers" "url" ("series/" | relURL) "active" (eq .Section "series"))
-  (dict "label" "Categories" "icon" "grid" "url" ("categories/" | relURL) "active" (eq .Data.Plural "categories"))
-  (dict "label" "Tags" "icon" "tag" "url" ("tags/" | relURL) "active" (eq .Data.Plural "tags"))
-  (dict "label" "About" "icon" "user-circle" "url" $profileURL "active" (eq .RelPermalink $profileURL))
+  (dict "label" (i18n "home") "icon" "home" "url" site.Home.RelPermalink "active" .IsHome)
+  (dict "label" (i18n "posts") "icon" "file" "url" ("posts/" | relURL) "active" (eq .Section "posts"))
+  (dict "label" (i18n "series") "icon" "book-open" "url" ("series/" | relURL) "active" (eq .Section "series"))
+  (dict "label" (i18n "categories") "icon" "grid" "url" ("categories/" | relURL) "active" (eq .Data.Plural "categories"))
+  (dict "label" (i18n "tags") "icon" "tag" "url" ("tags/" | relURL) "active" (eq .Data.Plural "tags"))
+  (dict "label" (i18n "about") "icon" "user-circle" "url" $profileURL "active" (eq .RelPermalink $profileURL))
 -}}
-<aside class="desktop-sidebar" id="desktop-sidebar" aria-label="Desktop sidebar">
+<aside class="desktop-sidebar" id="desktop-sidebar" aria-label="{{ i18n "sidebar" }}">
   <a class="sidebar-brand" href="{{ site.Home.RelPermalink }}" title="{{ $name }}">
     <span class="sidebar-avatar">
       {{ partial "avatar.html" (dict "lazy" true) }}
@@ -17,7 +17,11 @@
     <span class="sidebar-brand-name">{{ $name }}</span>
   </a>
 
-  <nav class="sidebar-nav" aria-label="Main navigation">
+  <nav class="sidebar-nav" aria-label="{{ i18n "main_navigation" }}">
+    <button class="sidebar-link" type="button" title="{{ i18n "search" }} (/)" aria-keyshortcuts="/" data-search-open>
+      {{ partial "icon.html" (dict "name" "search") }}
+      <span class="sidebar-label">{{ i18n "search" }}</span>
+    </button>
     {{- range $navItems }}
       <a class="sidebar-link{{ if .active }} is-active{{ end }}" href="{{ .url }}" title="{{ .label }}">
         {{ partial "icon.html" (dict "name" .icon) }}
@@ -27,15 +31,18 @@
   </nav>
 
   <div class="sidebar-footer">
-    <button class="sidebar-link sidebar-action" type="button" aria-label="Toggle color theme" data-theme-toggle title="Toggle theme">
+    <button class="sidebar-link sidebar-action" type="button" aria-label="{{ i18n "theme_toggle" }}" data-theme-toggle title="{{ i18n "theme_toggle" }}">
       {{ partial "icon.html" (dict "name" "sun" "class" "icon-sun") }}
       {{ partial "icon.html" (dict "name" "moon" "class" "icon-moon") }}
-      <span class="sidebar-label">Theme</span>
+      <span class="sidebar-label">{{ i18n "theme" }}</span>
     </button>
 
-    <button class="sidebar-link sidebar-action" type="button" aria-label="Pin or collapse sidebar" data-sidebar-pin title="Pin / Collapse">
-      {{ partial "icon.html" (dict "name" "pin") }}
-      <span class="sidebar-label">Pin</span>
+    {{- /* CSS shows the icon and label of the action that applies, since the default depends on the screen width. */}}
+    <button class="sidebar-link sidebar-action" type="button" data-sidebar-pin>
+      {{ partial "icon.html" (dict "name" "panel-open" "class" "when-unpinned") }}
+      {{ partial "icon.html" (dict "name" "panel-close" "class" "when-pinned") }}
+      <span class="sidebar-label when-unpinned">{{ i18n "sidebar_pin" }}</span>
+      <span class="sidebar-label when-pinned">{{ i18n "sidebar_collapse" }}</span>
     </button>
   </div>
 </aside>

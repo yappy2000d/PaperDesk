@@ -6,7 +6,7 @@
       {{- $seriesItems = $seriesItems | append (dict "page" . "updated" $updated "unix" $updated.Unix) -}}
     {{- end -}}
 
-    {{ partial "list-header.html" (dict "title" .Title "intro" .Content) }}
+    {{ partial "list-header.html" (dict "title" (partial "page-title.html" .) "intro" .Content) }}
 
     {{- with sort $seriesItems "unix" "desc" }}
       <div class="post-cards">
@@ -28,7 +28,7 @@
                     {{ partial "meta-terms.html" (dict "categories" (.GetTerms "categories") "tags" (.GetTerms "tags")) }}
                   </div>
                   <div class="series-card-footer">
-                    <span>{{ $count }} {{ cond (eq $count 1) "post" "posts" }}</span>
+                    <span>{{ i18n "post_count" $count }}</span>
                     <span class="suggest-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right") }}</span>
                   </div>
                 </div>
@@ -38,7 +38,7 @@
         {{- end }}
       </div>
     {{- else }}
-      <p class="empty-hint">No series yet</p>
+      <p class="empty-hint">{{ i18n "no_series" }}</p>
     {{- end }}
 
   {{- else -}}
@@ -54,12 +54,12 @@
         <div class="list-intro">{{ . }}</div>
       {{- end }}
       <div class="article-date-row series-meta-lines">
-        <span class="article-reading-time">{{ $count }} {{ cond (eq $count 1) "post" "posts" }}</span>
+        <span class="article-reading-time">{{ i18n "post_count" $count }}</span>
         {{- if not .Date.IsZero }}
-          <time datetime="{{ .Date.Format "2006-01-02" }}">Created {{ .Date.Format "2006-01-02" }}</time>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ i18n "created" }} {{ .Date.Format "2006-01-02" }}</time>
         {{- end }}
         {{- if not $updated.IsZero }}
-          <time datetime="{{ $updated.Format "2006-01-02" }}">Update {{ $updated.Format "2006-01-02" }}</time>
+          <time datetime="{{ $updated.Format "2006-01-02" }}">{{ i18n "updated" }} {{ $updated.Format "2006-01-02" }}</time>
         {{- end }}
       </div>
       {{- $categories := .GetTerms "categories" }}
@@ -73,7 +73,7 @@
 
     {{- if $chapters }}
       <details class="article-toc">
-        <summary class="article-toc-summary">TOC</summary>
+        <summary class="article-toc-summary">{{ i18n "toc" }}</summary>
         <div class="article-toc-body">
           <ul>
             {{- range $idx, $ch := $chapters }}
@@ -101,7 +101,7 @@
         {{- end }}
       </div>
     {{- else }}
-      <p class="empty-hint">No chapters yet</p>
+      <p class="empty-hint">{{ i18n "no_chapters" }}</p>
     {{- end }}
   {{- end -}}
 {{ end }}

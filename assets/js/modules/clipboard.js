@@ -7,10 +7,10 @@ const TOAST_MS = 1600;
 
 let toastTimer = null;
 
-const showToast = (message) => {
+const showCopiedToast = () => {
   const toast = document.getElementById('toast-notice');
   if (!toast) return;
-  toast.textContent = message;
+  toast.textContent = toast.dataset.copiedLatex;
   toast.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
@@ -42,7 +42,7 @@ const copyMath = async (formula) => {
 
   await navigator.clipboard.writeText(tex);
   flashCopied(formula, MATH_FEEDBACK_MS);
-  showToast('Copied LaTeX');
+  showCopiedToast();
 };
 
 export const initClipboard = () => {

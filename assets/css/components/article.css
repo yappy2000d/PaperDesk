@@ -82,8 +82,6 @@
   flex-wrap: wrap;
   gap: 4px 14px;
   margin-top: 36px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
 }
 
 .article-tag-link {
@@ -95,6 +93,49 @@
 
 .article-tag-link:hover {
   color: var(--accent);
+}
+
+/* The line and the space around it end the article; the cards below look like the post lists. */
+.article-related {
+  margin-top: 32px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.article-related-title {
+  margin: 0 0 14px;
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.related-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 14px 16px;
+}
+
+.related-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: color 0.15s ease;
+}
+
+/* Lines the dates up along the bottom of a row */
+.related-card .post-card-meta {
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 /* Previous / next */
@@ -138,6 +179,11 @@
   .article-title {
     font-size: 2.1rem;
     line-height: 1.2;
+  }
+
+  /* Always three columns, so a single card does not stretch */
+  .related-list {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .article-nav {

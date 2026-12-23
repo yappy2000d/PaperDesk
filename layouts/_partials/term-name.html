@@ -1,0 +1,9 @@
+{{- /*
+Returns the name of a term page: its title if it has a file of its own, else the author's
+spelling, because Hugo title-cases automatic titles.
+
+@example: {{ partial "term-name.html" . }}
+*/ -}}
+{{- $name := .Data.Term -}}
+{{- if and .File .Title }}{{ $name = .LinkTitle }}{{ end -}}
+{{- return $name -}}

@@ -64,14 +64,34 @@
 .drawer-header {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  margin-bottom: 4px;
+  gap: 8px;
+  margin-bottom: 14px;
   touch-action: none;
 }
 
+.drawer-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  margin-left: 4px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.drawer-search svg {
+  width: 18px;
+  height: 18px;
+}
+
 .drawer-close {
-  width: 32px;
-  height: 32px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
   margin-right: 4px;
   display: inline-flex;
   align-items: center;

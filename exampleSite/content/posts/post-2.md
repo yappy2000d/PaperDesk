@@ -4,7 +4,7 @@ date = 2026-12-12T14:30:00+08:00
 draft = false
 description = 'How to configure separate light and dark hero backgrounds, blur intensity, and syntax themes.'
 categories = ['Guide']
-tags = ['Theming', 'CSS']
+tags = ['Hugo', 'Theming', 'CSS']
 +++
 
 You can customize the home Hero banner independently for light and dark modes in `hugo.toml`:

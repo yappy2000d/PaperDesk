@@ -1,5 +1,12 @@
+{{- /* "photo.jpg#w=480" sets the display width. The file stays full size for the lightbox. */ -}}
 {{- $dest := .Destination -}}
+{{- $displayWidth := 0 -}}
+{{- with findRESubmatch `^(.+)#w=([1-9]\d*)$` $dest -}}
+  {{- $dest = index . 0 1 -}}
+  {{- $displayWidth = int (index . 0 2) -}}
+{{- end -}}
 {{- $size := "" -}}
+{{- with $displayWidth }}{{ $size = printf ` width="%d"` . }}{{ end -}}
 {{- with .Page.Resources.GetMatch $dest -}}
   {{- $dest = .RelPermalink -}}
   {{- if in (slice "jpeg" "png" "gif" "webp") .MediaType.SubType -}}
@@ -13,6 +20,10 @@
         {{- $width = $image.Height -}}
         {{- $height = $image.Width -}}
       {{- end -}}
+    {{- end -}}
+    {{- with $displayWidth -}}
+      {{- $height = math.Round (div (mul $height . 1.0) $width) | int -}}
+      {{- $width = . -}}
     {{- end -}}
     {{- $size = printf ` width="%d" height="%d"` $width $height -}}
   {{- end -}}

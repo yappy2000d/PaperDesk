@@ -7,6 +7,7 @@ const PRELOAD_MARGIN = '200px 0px';
 
 const fetchDocument = async (url) => {
   const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} returned ${response.status}`);
   return new DOMParser().parseFromString(await response.text(), 'text/html');
 };
 
@@ -15,13 +16,21 @@ export const initInfiniteScroll = () => {
   const sentinel = document.querySelector(SENTINEL_SELECTOR);
   if (!list || !sentinel) return;
 
+  const error = sentinel.querySelector('[data-infinite-error]');
+  const retryButton = sentinel.querySelector('[data-infinite-retry]');
   let loading = false;
+  let retrying = false;
 
   const appendCards = (cards) => {
     cards.forEach((card) => {
       list.appendChild(card);
       renderMath(card);
     });
+  };
+
+  // Hiding the retry button drops keyboard focus, so pass it on once the outcome is known.
+  const restoreFocus = (el) => {
+    if (retrying && document.activeElement === document.body) el?.focus({ preventScroll: true });
   };
 
   const loadNextPage = async () => {
@@ -33,7 +42,9 @@ export const initInfiniteScroll = () => {
     try {
       const page = await fetchDocument(nextUrl);
       // Copied first: appending a card removes it from the live children collection.
-      appendCards([...(page.querySelector(LIST_SELECTOR)?.children ?? [])]);
+      const cards = [...(page.querySelector(LIST_SELECTOR)?.children ?? [])];
+      appendCards(cards);
+      restoreFocus(cards[0]?.querySelector('a'));
 
       const upcomingUrl = page.querySelector(SENTINEL_SELECTOR)?.getAttribute(NEXT_URL_ATTR);
       if (upcomingUrl) {
@@ -46,9 +57,13 @@ export const initInfiniteScroll = () => {
         sentinel.remove();
       }
     } catch {
+      // Wait for the reader to retry instead of failing again on every scroll.
       observer.disconnect();
+      error.hidden = false;
+      restoreFocus(retryButton);
     } finally {
       loading = false;
+      retrying = false;
       sentinel.classList.remove('is-loading');
     }
   };
@@ -58,4 +73,11 @@ export const initInfiniteScroll = () => {
   }, { rootMargin: PRELOAD_MARGIN });
 
   observer.observe(sentinel);
+
+  retryButton.addEventListener('click', () => {
+    retrying = true;
+    error.hidden = true;
+    // Observing reports the visible sentinel at once, which loads the page.
+    observer.observe(sentinel);
+  });
 };

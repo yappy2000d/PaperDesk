@@ -41,8 +41,8 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-html.is-drawer-open,
-body.is-drawer-open {
+/* Only the root: a locked body would become the scroll container and unstick the sidebar. */
+html.is-drawer-open {
   overflow: hidden;
   overscroll-behavior: none;
 }
@@ -74,15 +74,4 @@ h3 {
 
 ::selection {
   background-color: var(--accent-line);
-}
-
-/* Use none, not a tiny duration: a duration would give every element a
-   transition, and Mermaid would then measure its labels at stale sizes. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
 }

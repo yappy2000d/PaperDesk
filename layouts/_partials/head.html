@@ -1,9 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" (partial "page-title.html" .) site.Title }}{{ end }}</title>
 {{- with partial "meta-description.html" . }}
 <meta name="description" content="{{ . }}">
 {{- end }}
+{{ partial "head/open-graph.html" . }}
 <script>
   (function () {
     var saved = localStorage.getItem('theme');
@@ -16,6 +17,12 @@
       document.documentElement.classList.add('is-sidebar-pinned');
     } else if (sidebarPin === 'unpinned') {
       document.documentElement.classList.add('is-sidebar-unpinned');
+    }
+
+    // Set when a link in the hovered sidebar was clicked; :hover only applies after the mouse moves.
+    if (sessionStorage.getItem('sidebar-held')) {
+      sessionStorage.removeItem('sidebar-held');
+      document.documentElement.classList.add('is-sidebar-held');
     }
   })();
 </script>

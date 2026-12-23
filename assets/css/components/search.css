@@ -1,0 +1,156 @@
+.search {
+  width: min(42rem, 100vw - 32px);
+  max-width: none;
+  max-height: none;
+  margin: 10dvh auto auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.search::backdrop {
+  background: var(--scrim);
+}
+
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 76dvh;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.search-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  color: var(--ink-muted);
+}
+
+.search-bar svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  /* The open panel already shows where typing goes */
+  outline: none;
+  appearance: none;
+}
+
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.search-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+}
+
+.search-close:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.search-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.search-status {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.search-status:empty {
+  display: none;
+}
+
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--border);
+}
+
+.search-results:empty {
+  display: none;
+}
+
+.search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: var(--surface-subtle);
+}
+
+.search-result:focus-visible {
+  outline-offset: -2px;
+}
+
+.search-result-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.search-result-text {
+  /* A wide formula must not make the list scroll sideways */
+  overflow: hidden;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.search-result-meta {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.search-result mark {
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Room for the on-screen keyboard */
+@media (max-width: 767.98px) {
+  .search {
+    margin-top: 12px;
+  }
+}

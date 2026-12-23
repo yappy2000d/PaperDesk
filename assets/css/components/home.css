@@ -187,4 +187,9 @@
   .hero-title {
     font-size: 1.75rem;
   }
+
+  /* The default links repeat what the sidebar already shows */
+  .home-suggest.is-default {
+    display: none;
+  }
 }

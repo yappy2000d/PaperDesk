@@ -33,6 +33,7 @@ enableRobotsTXT = true
   recentSummaryLength = 80
   recentMeta = 'priority' # Home Recent meta mode: 'priority' (first Category > Tag), 'all', 'date-only', 'none'
   profileUrl = '/about/'
+  # image = '/img/share.png' # Preview image for shared links to pages without a cover
 
   [params.author]
     name = 'Yappy'
@@ -40,6 +41,7 @@ enableRobotsTXT = true
     avatar = ''
 
   [params.hero]
+    title = 'PaperDesk' # Defaults to the author's name
     [params.hero.light]
       color = '#f3efe8'
       image = ''
@@ -70,6 +72,7 @@ enableRobotsTXT = true
     metaMode = 'no-tags' # List meta mode: 'all', 'no-tags', 'priority', 'date-only'
     showCover = true
     showToc = true
+    # showRelated = true # Posts that share a tag, below each article
     # showPostNav = true # Defaults to true for series chapters when unset
 
   [params.footer]

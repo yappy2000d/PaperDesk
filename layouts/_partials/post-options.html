@@ -3,7 +3,7 @@ Resolves the display options for a page: theme defaults, then site.Params.posts,
 then (for the show* switches only) the page's own front matter.
 
 @context {page} . The page to resolve options for.
-@returns {map} showCover, showToc, showPostNav, perPage, metaMode
+@returns {map} showCover, showToc, showPostNav, showRelated, perPage, metaMode
 
 @example: {{ $options := partial "post-options.html" . }}
 */ -}}
@@ -12,6 +12,7 @@ then (for the show* switches only) the page's own front matter.
   "showCover" true
   "showToc" true
   "showPostNav" (partial "is-chapter.html" .)
+  "showRelated" (not (partial "is-chapter.html" .))
   "perPage" 10
   "metaMode" ($siteCfg.metaMode | default "no-tags")
 -}}
@@ -21,7 +22,7 @@ then (for the show* switches only) the page's own front matter.
   {{- $options = merge $options (dict "perPage" (int $siteCfg.perPage)) -}}
 {{- end -}}
 {{- range $source := slice $siteCfg .Params -}}
-  {{- range $name := slice "showCover" "showToc" "showPostNav" -}}
+  {{- range $name := slice "showCover" "showToc" "showPostNav" "showRelated" -}}
     {{- $key := lower $name -}}
     {{- if isset $source $key -}}
       {{- $options = merge $options (dict $name (index $source $key)) -}}

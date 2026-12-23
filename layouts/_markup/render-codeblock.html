@@ -11,7 +11,7 @@
         <span class="code-title">{{ . }}</span>
       {{- end }}
     </span>
-    <button class="code-copy" type="button" data-code-copy aria-label="Copy code" title="Copy code">
+    <button class="code-copy" type="button" data-code-copy aria-label="{{ i18n "copy_code" }}" title="{{ i18n "copy_code" }}">
       {{ partial "icon.html" (dict "name" "copy" "class" "icon-copy") }}
       {{ partial "icon.html" (dict "name" "check" "class" "icon-check") }}
     </button>

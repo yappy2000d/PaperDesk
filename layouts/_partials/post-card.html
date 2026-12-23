@@ -1,8 +1,8 @@
 <article class="post-card">
   <a class="post-card-link" href="{{ .RelPermalink }}">
-    {{- with partial "resolve-cover.html" (dict "page" . "maxWidth" 800) }}
+    {{- with partial "resolve-cover.html" . }}
       <div class="post-card-cover">
-        <img src="{{ .src }}" alt="{{ .alt }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} style="object-position: {{ .position }};" loading="lazy" decoding="async">
+        <img src="{{ .src }}"{{ with .srcset }} srcset="{{ . }}" sizes="(min-width: 768px) 800px, 100vw"{{ end }} alt="{{ .alt }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} style="object-position: {{ .position }};" loading="lazy" decoding="async">
       </div>
     {{- end }}
     <div class="post-card-body">

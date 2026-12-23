@@ -3,9 +3,9 @@
   {{- $recentSections := site.Params.recentSections | default (slice "posts" "series") -}}
   {{- $posts := (where site.RegularPages "Section" "in" $recentSections).ByDate.Reverse -}}
   {{- $defaultSuggest := slice
-    (dict "name" "Browse All Series" "url" "/series/")
-    (dict "name" "Browse All Categories" "url" "/categories/")
-    (dict "name" "Browse All Tags" "url" "/tags/")
+    (dict "name" (i18n "browse_series") "url" "/series/")
+    (dict "name" (i18n "browse_categories") "url" "/categories/")
+    (dict "name" (i18n "browse_tags") "url" "/tags/")
   -}}
   {{- $suggestItems := site.Params.suggest | default $defaultSuggest -}}
 
@@ -14,7 +14,7 @@
   <section class="home-recent" aria-labelledby="recent-heading">
     <div class="section-card">
       <a class="section-header-link" href="{{ "posts/" | relURL }}" id="recent-heading">
-        <span>Recent</span>
+        <span>{{ i18n "recent" }}</span>
         {{ partial "icon.html" (dict "name" "chevron-right" "class" "chevron-icon") }}
       </a>
 
@@ -34,15 +34,15 @@
           {{- end }}
         </ul>
       {{- else }}
-        <p class="empty-hint">No posts yet</p>
+        <p class="empty-hint">{{ i18n "no_posts" }}</p>
       {{- end }}
     </div>
   </section>
 
-  <section class="home-suggest" aria-labelledby="suggest-heading">
+  <section class="home-suggest{{ if not site.Params.suggest }} is-default{{ end }}" aria-labelledby="suggest-heading">
     <div class="suggest-card">
       <h2 class="suggest-title" id="suggest-heading">
-        <span>Suggest</span>
+        <span>{{ i18n "suggest" }}</span>
       </h2>
       <ul class="suggest-list">
         {{- range $suggestItems }}

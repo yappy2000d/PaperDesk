@@ -5,6 +5,8 @@ import { initInfiniteScroll } from './modules/infinite-scroll.js';
 import { initMobileNav } from './modules/mobile-nav.js';
 import { initClipboard } from './modules/clipboard.js';
 import { initLightbox } from './modules/lightbox.js';
+import { initFloatingToc } from './modules/floating-toc.js';
+import { initSearch } from './modules/search.js';
 import { initTagFilter } from './modules/tag-filter.js';
 import { initFlowcharts } from './modules/flowchart.js';
 import { initMath } from './modules/math.js';
@@ -18,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initClipboard();
   initLightbox();
   initTagFilter();
+  initFloatingToc();
+  initSearch();
 
   // Third-party renderers go last so a failure there cannot disable the controls above.
   initFlowcharts();

@@ -20,7 +20,7 @@
         <h1 class="about-name">{{ $author.name | default site.Title }}</h1>
 
         {{- with site.Params.social }}
-          <div class="about-social-icons" aria-label="Social links">
+          <div class="about-social-icons" aria-label="{{ i18n "social_links" }}">
             {{- range . }}
               {{- $icon := index $socialIcons (.icon | default .name | lower) | default "globe" -}}
               {{- $isExternal := or (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://") -}}
@@ -39,7 +39,7 @@
   </header>
 
   {{- with .Content }}
-    <section class="about-body article-prose" aria-label="About content">
+    <section class="about-body article-prose" aria-label="{{ i18n "about_content" }}">
       {{ . }}
     </section>
   {{- end }}

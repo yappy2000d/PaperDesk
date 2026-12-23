@@ -1,4 +1,4 @@
 {{ define "main" }}
-  {{ partial "list-header.html" (dict "title" .Title "intro" .Content) }}
+  {{ partial "list-header.html" (dict "title" (partial "page-title.html" .) "intro" .Content) }}
   {{ partial "paginated-posts.html" (dict "page" . "pages" .RegularPagesRecursive.ByDate.Reverse) }}
 {{ end }}

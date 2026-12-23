@@ -36,6 +36,8 @@
     }
   }
 
+  /* Held open on the page that a click in the sidebar led to, until the mouse moves */
+  html.is-sidebar-held .desktop-sidebar,
   .desktop-sidebar.is-touch-expanded {
     --sidebar-label-opacity: 1;
     width: var(--sidebar-width);
@@ -59,6 +61,9 @@
     background: var(--scrim);
     opacity: 0;
     pointer-events: none;
+    /* iOS only sends clicks for elements that look clickable. */
+    cursor: pointer;
+    touch-action: none;
     transition: opacity 0.2s ease;
   }
 
@@ -166,8 +171,21 @@
   }
 }
 
+/* The pin button shows what it will do next */
+@media (max-width: 1279.98px) {
+  html.is-sidebar-pinned .when-unpinned,
+  html:not(.is-sidebar-pinned) .when-pinned {
+    display: none;
+  }
+}
+
 /* Wide screens start pinned until the reader unpins */
 @media (min-width: 1280px) {
+  html:not(.is-sidebar-unpinned) .when-unpinned,
+  html.is-sidebar-unpinned .when-pinned {
+    display: none;
+  }
+
   html:not(.is-sidebar-unpinned) .desktop-sidebar {
     --sidebar-label-opacity: 1;
     width: var(--sidebar-width);

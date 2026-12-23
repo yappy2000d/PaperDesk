@@ -7,22 +7,36 @@
   animation: vt-fade-in 0.2s var(--ease-out) both;
 }
 
-/* The sidebar persists across pages, so it must not take part in the fade. */
-::view-transition-group(desktop-sidebar),
-::view-transition-old(desktop-sidebar),
-::view-transition-new(desktop-sidebar) {
-  animation: none;
+/* The sidebar persists across pages: it glides to its new width while the new state fades in
+   over the old one, which stays opaque so that nothing flickers. */
+::view-transition-group(desktop-sidebar) {
+  overflow: clip;
+  animation-duration: 0.22s;
+  animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(desktop-sidebar),
 ::view-transition-new(desktop-sidebar) {
+  width: auto;
+  height: 100%;
   mix-blend-mode: normal;
 }
 
+::view-transition-old(desktop-sidebar) {
+  animation: none;
+}
+
+::view-transition-new(desktop-sidebar) {
+  animation: vt-fade-out 0.2s ease-out reverse both;
+}
+
+/* Reduced motion drops movement of the whole page and zooming. Short, local transitions such as
+   the sidebar opening stay: without them the interface jumps. */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
+  /* Cross-fade without the upward movement */
   ::view-transition-new(root) {
-    animation: none;
+    animation-name: vt-fade-out;
+    animation-direction: reverse;
   }
 }
 

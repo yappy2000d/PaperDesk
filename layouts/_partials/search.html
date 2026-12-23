@@ -1,0 +1,14 @@
+{{- $index := partialCached "search-index.html" . site.Language.Lang -}}
+<dialog class="search" id="search" aria-label="{{ i18n "search" }}" data-index="{{ $index.RelPermalink }}">
+  <div class="search-panel">
+    <div class="search-bar">
+      {{ partial "icon.html" (dict "name" "search") }}
+      <input class="search-input" type="search" placeholder="{{ i18n "search" }}" aria-label="{{ i18n "search" }}" autocomplete="off" spellcheck="false" enterkeyhint="search" data-search-input>
+      <button class="search-close" type="button" aria-label="{{ i18n "search_close" }}" data-search-close>
+        {{- partial "icon.html" (dict "name" "close") -}}
+      </button>
+    </div>
+    <p class="search-status" role="status" data-search-status data-empty="{{ i18n "search_empty" }}" data-failed="{{ i18n "search_failed" }}"></p>
+    <ol class="search-results" data-search-results></ol>
+  </div>
+</dialog>

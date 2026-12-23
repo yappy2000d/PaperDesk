@@ -5,7 +5,7 @@
 
 <section
   class="home-hero{{ if or $light.image $dark.image }} has-image{{ end }}"
-  aria-label="Author profile"
+  aria-label="{{ i18n "author_profile" }}"
   style="
     {{- range $theme := slice "light" "dark" }}
       {{- $cfg := cond (eq $theme "light") $light $dark }}
@@ -20,7 +20,7 @@
     <div class="hero-avatar">
       {{ partial "avatar.html" dict }}
     </div>
-    <h1 class="hero-title">{{ $author.name | default site.Title }}</h1>
+    <h1 class="hero-title">{{ site.Params.hero.title | default $author.name | default site.Title }}</h1>
     {{- with ($author.bio | default site.Params.description) }}
       <p class="hero-bio">{{ . }}</p>
     {{- end }}

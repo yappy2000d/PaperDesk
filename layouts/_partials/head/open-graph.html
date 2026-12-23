@@ -1,0 +1,29 @@
+{{- /* Previews for links shared in chat apps and social networks. */ -}}
+{{- $image := "" -}}
+{{- with partial "resolve-cover.html" . -}}
+  {{- $image = .src | absURL -}}
+  {{- with .resource -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+      {{- /* JPEG, because not every app can show WebP. */ -}}
+      {{- $image = (.Fill "1200x630 Center jpg q80").Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $image) site.Params.image -}}
+  {{- $image = strings.TrimPrefix "/" site.Params.image | absURL -}}
+{{- end -}}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ partial "page-title.html" . }}{{ end }}">
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+{{- with partial "meta-description.html" . }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+{{- if and .IsPage (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- with $image }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+<meta name="twitter:card" content="{{ cond (ne $image "") "summary_large_image" "summary" }}">

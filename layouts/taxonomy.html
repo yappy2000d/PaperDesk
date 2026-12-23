@@ -1,11 +1,11 @@
 {{ define "main" }}
-  {{ partial "list-header.html" (dict "title" .Title "intro" .Content) }}
+  {{ partial "list-header.html" (dict "title" (partial "page-title.html" .) "intro" .Content) }}
 
   {{- if eq .Data.Plural "tags" -}}
     {{- $terms := .Data.Terms.Alphabetical -}}
     {{- if $terms -}}
       <div class="tag-filter-wrap">
-        <input class="tag-filter-input" type="search" placeholder="Filter tags..." aria-label="Filter tags" data-tag-filter>
+        <input class="tag-filter-input" type="search" placeholder="{{ i18n "filter_tags" }}..." aria-label="{{ i18n "filter_tags" }}" data-tag-filter>
       </div>
 
       {{- $groups := slice -}}
@@ -49,9 +49,9 @@
           </section>
         {{- end -}}
       </div>
-      <p class="empty-hint" data-tag-empty hidden>No matching tags</p>
+      <p class="empty-hint" data-tag-empty hidden>{{ i18n "no_matching_tags" }}</p>
     {{- else -}}
-      <p class="empty-hint">No tags yet</p>
+      <p class="empty-hint">{{ i18n "no_tags" }}</p>
     {{- end -}}
 
   {{- else -}}
@@ -73,7 +73,7 @@
         </ul>
       </div>
     {{- else -}}
-      <p class="empty-hint">No items yet</p>
+      <p class="empty-hint">{{ i18n "no_items" }}</p>
     {{- end -}}
   {{- end -}}
 {{ end }}

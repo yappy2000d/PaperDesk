@@ -1,0 +1,38 @@
+{{- /*
+Returns up to three posts that share a tag with a page, best match first.
+Hugo's own .Related needs site configuration and skips newer posts by default.
+
+@example: {{ with partial "related-posts.html" . }}
+*/ -}}
+{{- $page := . -}}
+{{- $scores := newScratch -}}
+{{- $pages := newScratch -}}
+{{- range $page.GetTerms "tags" -}}
+  {{- range .Pages -}}
+    {{- if and .IsPage (ne .Path $page.Path) -}}
+      {{- $scores.Add .Path 2 -}}
+      {{- $pages.Set .Path . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Categories are often broad, so they only rank posts that already share a tag. */ -}}
+{{- range $page.GetTerms "categories" -}}
+  {{- range .Pages -}}
+    {{- if $pages.Get .Path }}{{ $scores.Add .Path 1 }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $candidates := slice -}}
+{{- range $path, $score := $scores.Values -}}
+  {{- with $pages.Get $path -}}
+    {{- /* The date only decides between equal scores. */ -}}
+    {{- $rank := add (mul $score 100000000000) .Date.Unix -}}
+    {{- $candidates = $candidates | append (dict "page" . "rank" $rank) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $related := slice -}}
+{{- range first 3 (sort $candidates "rank" "desc") -}}
+  {{- $related = $related | append .page -}}
+{{- end -}}
+{{- return $related -}}

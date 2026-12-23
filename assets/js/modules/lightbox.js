@@ -28,7 +28,41 @@ const cloneDiagram = (source) => {
   return diagram;
 };
 
+const ZOOMABLE_SELECTOR = '.article-prose img, .diagram-block';
+
+const makeFocusable = (label) => {
+  document.querySelectorAll(ZOOMABLE_SELECTOR).forEach((el) => {
+    // An image inside a link opens the link instead.
+    if (el.closest('a')) return;
+    el.tabIndex = 0;
+    if (el.matches('img')) {
+      el.setAttribute('role', 'button');
+      if (!el.alt) el.setAttribute('aria-label', label);
+    } else {
+      el.setAttribute('role', 'group');
+      el.setAttribute('aria-label', label);
+    }
+  });
+};
+
+// Makes everything on the page except el inert; returns a function that undoes it.
+const isolate = (el) => {
+  const isolated = [];
+  for (let node = el; node !== document.body; node = node.parentElement) {
+    [...node.parentElement.children].forEach((sibling) => {
+      if (sibling === node || sibling.inert) return;
+      sibling.inert = true;
+      isolated.push(sibling);
+    });
+  }
+  return () => isolated.forEach((sibling) => {
+    sibling.inert = false;
+  });
+};
+
 const createZoomable = (target) => {
+  if (target.closest('a')) return null;
+
   const image = target.closest('.article-prose img');
   if (image) return cloneImage(image);
 
@@ -42,7 +76,10 @@ export const initLightbox = () => {
   if (!stage) return;
 
   const resetButton = lightbox.querySelector('[data-lightbox-zoom="0"]');
+  const closeButton = lightbox.querySelector('[data-lightbox-close]');
   let panzoom = null;
+  let opener = null;
+  let releasePage = null;
   let historyPushed = false;
   let pressedOnBackdrop = false;
 
@@ -60,6 +97,9 @@ export const initLightbox = () => {
     lightbox.inert = false;
     lightbox.setAttribute('aria-hidden', 'false');
     lockScroll();
+    opener = document.activeElement;
+    releasePage = isolate(lightbox);
+    closeButton?.focus({ preventScroll: true });
 
     // Lets the back button close the lightbox instead of leaving the page.
     window.history.pushState({ diagramLightbox: true }, '');
@@ -81,6 +121,8 @@ export const initLightbox = () => {
     lightbox.inert = true;
     lightbox.setAttribute('aria-hidden', 'true');
     unlockScroll();
+    releasePage();
+    opener?.focus({ preventScroll: true });
     stage.replaceChildren();
 
     // Drop our own history entry, unless the back button already did.
@@ -89,7 +131,18 @@ export const initLightbox = () => {
     if (shouldGoBack) window.history.back();
   };
 
+  makeFocusable(lightbox.dataset.openLabel);
+
   document.addEventListener('click', (event) => {
+    const content = createZoomable(event.target);
+    if (content) open(content);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (!event.target.matches(ZOOMABLE_SELECTOR)) return;
+    // Keeps Space from scrolling and Enter from also pressing the newly focused button.
+    event.preventDefault();
     const content = createZoomable(event.target);
     if (content) open(content);
   });
@@ -111,7 +164,12 @@ export const initLightbox = () => {
     pressedOnBackdrop = false;
   });
 
-  lightbox.querySelector('[data-lightbox-close]')?.addEventListener('click', () => close());
+  // Opening moves focus to the close button, which a key still held down would press.
+  lightbox.addEventListener('keydown', (event) => {
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+  });
+
+  closeButton?.addEventListener('click', () => close());
   window.addEventListener('popstate', () => close({ fromPopState: true }));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') close();
