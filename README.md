@@ -118,3 +118,7 @@ Put the `avatar` image in `assets/` instead of `static/` (e.g. `assets/img/avata
 ### Colors & Shape
 
 Colors, corner radii, fonts, and layout widths are CSS custom properties in [`assets/css/base/tokens.css`](assets/css/base/tokens.css). To restyle the theme, copy that file to the same path in your site and edit it. For the accent color and square corners, `params.style` is enough.
+
+## License
+
+[MIT](LICENSE)
