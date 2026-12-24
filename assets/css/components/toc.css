@@ -23,13 +23,13 @@
   font-size: 0.88rem;
 }
 
-.article-toc-body ul {
+.article-toc-body :is(ul, ol) {
   list-style: none;
   margin: 4px 0 0;
   padding-left: 0;
 }
 
-.article-toc-body ul ul {
+.article-toc-body :is(ul, ol) :is(ul, ol) {
   margin-top: 0;
   padding-left: 14px;
   border-left: 1px solid var(--border);
@@ -54,6 +54,48 @@
 .article-toc-body a.is-current {
   color: var(--accent);
   font-weight: 600;
+}
+
+/* Numbers, for sites with markup.tableOfContents.ordered. Wrapped lines align with the text. */
+.article-toc-body ol,
+.floating-toc ol {
+  counter-reset: toc;
+}
+
+.article-toc-body ol > li,
+.floating-toc ol > li {
+  --number-width: 1.6em;
+  counter-increment: toc;
+}
+
+.article-toc-body ol ol > li,
+.floating-toc ol ol > li {
+  --number-width: 2.6em;
+}
+
+.article-toc-body ol ol ol > li,
+.floating-toc ol ol ol > li {
+  --number-width: 3.4em;
+}
+
+.article-toc-body ol > li > a {
+  padding-left: var(--number-width);
+}
+
+.article-toc-body ol > li > a,
+.floating-toc ol > li > a {
+  text-indent: calc(-1 * var(--number-width));
+}
+
+.article-toc-body ol > li > a::before,
+.floating-toc ol > li > a::before {
+  content: counters(toc, ".");
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: var(--number-width);
+  padding-right: 0.5em;
+  text-indent: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Series chapter list at the end of a chapter */

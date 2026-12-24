@@ -56,7 +56,7 @@
     transition: transform 0.25s var(--ease-out), height 0.25s var(--ease-out);
   }
 
-  .floating-toc ul {
+  .floating-toc :is(ul, ol) {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -69,12 +69,24 @@
     transition: color 0.15s ease;
   }
 
-  .floating-toc ul ul a {
+  .floating-toc :is(ul, ol) :is(ul, ol) a {
     padding-left: 30px;
   }
 
-  .floating-toc ul ul ul a {
+  .floating-toc :is(ul, ol) :is(ul, ol) :is(ul, ol) a {
     padding-left: 44px;
+  }
+
+  .floating-toc ol > li > a {
+    padding-left: calc(16px + var(--number-width));
+  }
+
+  .floating-toc ol ol > li > a {
+    padding-left: calc(28px + var(--number-width));
+  }
+
+  .floating-toc ol ol ol > li > a {
+    padding-left: calc(40px + var(--number-width));
   }
 
   .floating-toc a:hover,
