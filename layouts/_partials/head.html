@@ -9,6 +9,9 @@
 {{- with or (.OutputFormats.Get "rss") (site.Home.OutputFormats.Get "rss") }}
 <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">
+{{- end }}
 <script>
   (function () {
     var saved = localStorage.getItem('theme');

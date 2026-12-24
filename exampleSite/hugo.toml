@@ -9,6 +9,7 @@ hasCJKLanguage = true # Counts Chinese, Japanese, and Korean text correctly for 
 
 [outputs]
   home = ['html', 'rss', 'llms'] # 'llms' adds /llms.txt, an index for language models
+  page = ['html', 'markdown'] # 'markdown' adds the source text of each page as index.md
 
 # Leaves the folder names posts, series, and pages out of the addresses
 [permalinks]
@@ -56,6 +57,7 @@ hasCJKLanguage = true # Counts Chinese, Japanese, and Korean text correctly for 
   # defaultTheme = 'auto' # 'auto' follows the device; or 'light', 'dark'
   # dateFormat = '2006-01-02' # Go layout, or ':date_long' etc. for the site's language
   # search = true
+  # contentSignal = 'search=yes, ai-input=yes, ai-train=no' # In robots.txt: how AI may use the site; by default not stated
   # math = true # Formulas; can also be set for a single post
 
   # Home page

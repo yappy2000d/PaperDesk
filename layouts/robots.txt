@@ -1,4 +1,7 @@
 User-agent: *
+{{- with site.Params.contentSignal }}
+Content-Signal: {{ . }}
+{{- end }}
 Allow: /
 
 Sitemap: {{ "sitemap.xml" | absURL }}

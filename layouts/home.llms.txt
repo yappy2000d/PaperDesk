@@ -7,7 +7,9 @@
 {{- with .RegularPagesRecursive.ByDate.Reverse }}
 ## {{ $section.Title }}
 {{ range . }}
-- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . | replaceRE `\s+` " " | strings.TrimSpace }}{{ end }}
+{{- $url := .Permalink }}
+{{- with .OutputFormats.Get "markdown" }}{{ $url = .Permalink }}{{ end }}
+- [{{ .Title }}]({{ $url }}){{ with .Description }}: {{ . | replaceRE `\s+` " " | strings.TrimSpace }}{{ end }}
 {{- end }}
 {{ end }}
 {{- end -}}

@@ -87,13 +87,30 @@ Set `ai = true` in a post's front matter to tell readers that AI was used. A sma
 
 ### Search & Performance
 
-Every page gets a meta description from its `description`, its opening text, or `params.description`. Two files need a switch in your site's own `hugo.toml`, because Hugo does not take these settings from a theme:
+Every page gets a meta description from its `description`, its opening text, or `params.description`. These files need a switch in your site's own `hugo.toml`, because Hugo does not take these settings from a theme:
 
 ```toml
 enableRobotsTXT = true             # /robots.txt, pointing to the sitemap
 
 [outputs]
   home = ['html', 'rss', 'llms']   # /llms.txt, an optional index for language models
+  page = ['html', 'markdown']      # index.md beside each page, its source text; /llms.txt then links to it
+```
+
+To state in `robots.txt` how AI may use your content, set a [content signal](https://contentsignals.org/). It covers search results, answers that quote the site, and training. It is a request, not a block:
+
+```toml
+[params]
+  contentSignal = 'search=yes, ai-input=yes, ai-train=no'
+```
+
+The names of the CSS and JavaScript files change with their content, so browsers can keep them for a year. On Cloudflare Pages or Netlify, put this in `static/_headers` of your site:
+
+```
+/css/bundle.*
+  Cache-Control: public, max-age=31536000, immutable
+/js/main.*
+  Cache-Control: public, max-age=31536000, immutable
 ```
 
 Put the `avatar` image in `assets/` instead of `static/` (e.g. `assets/img/avatar.png`) to have it resized and converted to WebP.

@@ -3,7 +3,8 @@
     extended = false
     min = '0.158.0'
 
-# Sites opt in with: [outputs] home = ['html', 'rss', 'llms']
+# Sites opt in with: [outputs] home = ['html', 'rss', 'llms']. With page = ['html', 'markdown'] it
+# links to the Markdown source of each page.
 [outputFormats]
   [outputFormats.llms]
     baseName = 'llms'
